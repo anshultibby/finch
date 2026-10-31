@@ -289,9 +289,7 @@ _FALLBACK_SPEC = ModelSpec(
 SELECTABLE_MODELS: List[Dict[str, str]] = [
     {"id": "anthropic/claude-opus-5-5", "label": "Claude Opus 5.5", "provider": "Anthropic"},
     {"id": "anthropic/claude-sonnet-5-5", "label": "Claude Sonnet 5.5", "provider": "Anthropic"},
-    {"id": "anthropic/claude-opus-4-8", "label": "Claude Opus 4.8", "provider": "Anthropic"},
     {"id": "anthropic/claude-fable-5", "label": "Claude Fable 5", "provider": "Anthropic"},
-    {"id": "anthropic/claude-sonnet-4-6", "label": "Claude Sonnet 4.6", "provider": "Anthropic"},
     {"id": "anthropic/claude-haiku-5-5", "label": "Claude Haiku 5.5", "provider": "Anthropic"},
     {"id": "zai/glm-5.1", "label": "GLM-5.1", "provider": "Z.ai"},
     {"id": "gemini/gemini-3.1-pro-preview", "label": "Gemini 3.1 Pro", "provider": "Google"},

@@ -39,7 +39,7 @@ class Settings(BaseSettings):
     # LLM Configuration
     # =========================================================================
     AGENT_LLM_MODEL: str = Field(
-        default=Models.CLAUDE_SONNET_4_6,
+        default=Models.CLAUDE_SONNET_5_5,
         description="LLM model for the agent"
     )
     SUBAGENT_LLM_MODEL: str = Field(
