@@ -102,6 +102,35 @@ MODEL_SPECS: List[ModelSpec] = [
         default_effort="medium",
         pricing={"input": 10.0, "output": 50.0, "cache_read": 1.00, "cache_write": 12.50},
     ),
+    # ------------------------------------------------- Anthropic Claude Opus 5.5
+    # Must precede the general Opus spec (its prefix "claude-opus" also matches),
+    # which would cost-log it at $5/$25. Thinking is always on — `disabled` and
+    # budget_tokens both 400 — so effort is the only control (API default medium).
+    ModelSpec(
+        prefixes=("anthropic/claude-opus-5-5", "claude-opus-5-5"),
+        provider="anthropic",
+        api_key_setting="ANTHROPIC_API_KEY",
+        caching="anthropic",
+        stream_usage=True,
+        defaults={"caching": True, "max_tokens": 32000},
+        reasoning_style="anthropic_adaptive",
+        default_effort="medium",
+        pricing={"input": 4.0, "output": 20.0, "cache_read": 0.20, "cache_write": 5.00},
+    ),
+    # ----------------------------------------------- Anthropic Claude Sonnet 5.5
+    # Must precede the general Claude spec, whose anthropic_budget style sends
+    # budget_tokens — a 400 on Sonnet 5.5. Adaptive thinking + effort only.
+    ModelSpec(
+        prefixes=("anthropic/claude-sonnet-5-5", "claude-sonnet-5-5"),
+        provider="anthropic",
+        api_key_setting="ANTHROPIC_API_KEY",
+        caching="anthropic",
+        stream_usage=True,
+        defaults={"caching": True, "max_tokens": 32000},
+        reasoning_style="anthropic_adaptive",
+        default_effort="medium",
+        pricing={"input": 2.0, "output": 10.0, "cache_read": 0.20, "cache_write": 2.50},
+    ),
     # ----------------------------------------------------- Anthropic Claude Opus
     # More specific than the general Claude spec below (different pricing), so it
     # must come first. Opus 4.5+ is priced at the lower $5/$25 tier.
@@ -258,6 +287,8 @@ _FALLBACK_SPEC = ModelSpec(
 # Each entry is verified to work with the configured provider keys. `id` is the
 # LiteLLM model string stored on the chat row; `label` is shown in the picker.
 SELECTABLE_MODELS: List[Dict[str, str]] = [
+    {"id": "anthropic/claude-opus-5-5", "label": "Claude Opus 5.5", "provider": "Anthropic"},
+    {"id": "anthropic/claude-sonnet-5-5", "label": "Claude Sonnet 5.5", "provider": "Anthropic"},
     {"id": "anthropic/claude-opus-4-8", "label": "Claude Opus 4.8", "provider": "Anthropic"},
     {"id": "anthropic/claude-fable-5", "label": "Claude Fable 5", "provider": "Anthropic"},
     {"id": "anthropic/claude-sonnet-4-6", "label": "Claude Sonnet 4.6", "provider": "Anthropic"},

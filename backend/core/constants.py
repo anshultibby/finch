@@ -11,6 +11,11 @@ from enum import StrEnum
 
 class Models(StrEnum):
     # Claude
+    # Opus 5.5 / Sonnet 5.5 (Oct 2026): $4/$20 and $2/$10 per Mtok, 1M context.
+    # Adaptive thinking + effort only — thinking can't be disabled, and forced
+    # tool_choice ("any"/"tool") is rejected.
+    CLAUDE_OPUS_5_5 = "anthropic/claude-opus-5-5"
+    CLAUDE_SONNET_5_5 = "anthropic/claude-sonnet-5-5"
     CLAUDE_OPUS_4_8 = "anthropic/claude-opus-4-8"
     CLAUDE_SONNET_4_6 = "anthropic/claude-sonnet-4-6"
     CLAUDE_OPUS_4_6 = "anthropic/claude-opus-4-6"

@@ -25,6 +25,10 @@ MODEL_PRICING = {
     "claude-fable-5":    {"input": 10.0, "output": 50.0, "cache_read": 1.00, "cache_write": 12.50},
     # Haiku 5.5 (Oct 2026) — ~30x cheaper than Sonnet. Must precede claude-haiku-4-5
     # here too (substring scan), though neither is a substring of the other.
+    # Opus 5.5 / Sonnet 5.5 (Oct 2026). Without these, Opus 5.5 would fall
+    # through to the $3/$15 default.
+    "claude-opus-5-5":   {"input": 4.0, "output": 20.0, "cache_read": 0.20, "cache_write": 5.00},
+    "claude-sonnet-5-5": {"input": 2.0, "output": 10.0, "cache_read": 0.20, "cache_write": 2.50},
     "claude-haiku-5-5":  {"input": 0.10, "output": 0.50, "cache_read": 0.01, "cache_write": 0.125},
     "claude-haiku-4-5":  {"input": 1.0, "output": 5.0, "cache_read": 0.10, "cache_write": 1.25},
     # Claude 4 models
