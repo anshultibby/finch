@@ -156,28 +156,140 @@ def _to_openai_image_block(block: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     return None
 
 
-def normalize_images_for_provider(
+_THOUGHT_ID_SEPARATOR = "__thought__"
+
+
+def _is_native_gemini(model_name: str) -> bool:
+    """True when `model_name` routes through LiteLLM's native Gemini adapter
+    (as opposed to an explicit `openai/` OpenAI-compatible proxy route)."""
+    from core.model_registry import resolve as _resolve_model
+
+    return (
+        _resolve_model(model_name).provider == "gemini"
+        and not (model_name or "").lower().startswith("openai/")
+    )
+
+
+def normalize_tool_calls_for_provider(
     messages: List[Dict[str, Any]],
     model_name: str,
 ) -> List[Dict[str, Any]]:
-    """Normalize multimodal image blocks for non-Anthropic providers.
+    """Normalize provider-specific tool_call metadata across Gemini and non-Gemini models.
 
-    Tool execution (e.g. `read_chat_file` on a generated chart PNG) stores
-    images as Anthropic-style `{"type": "image", "source": {"type": "base64", ...}}`
-    blocks inside `role="tool"` messages. OpenAI-compatible endpoints — including
-    Google's `/v1beta/openai/` endpoint used by Gemini 4 Neon — reject both
-    `type: "image"` and `type: "image_url"` inside `role="tool"` with HTTP 400
-    (`Invalid content part type`).
-
-    For non-Anthropic providers, strip image blocks from `role="tool"` messages
-    (preserving text) and emit them as OpenAI `image_url` blocks in a `role="user"`
-    message immediately after that turn's contiguous `role="tool"` block. Also
-    converts any Anthropic-style image blocks inside `role="user"` messages.
+    1. **Targeting native Gemini:** Existing chats created while Gemini 4 Neon used
+       Google's `/v1beta/openai/` endpoint stored `thought_signature` under
+       `extra_content.google.thought_signature`, whereas LiteLLM's native Gemini
+       adapter reads `provider_specific_fields.thought_signature` (or `__thought__`
+       embedded in `id`). Promote legacy `extra_content` signatures into
+       `provider_specific_fields` so in-flight chats resume cleanly.
+    2. **Targeting non-Gemini (Anthropic, OpenAI, Z.ai):** Strip Gemini-only
+       `extra_content` / `provider_specific_fields` keys AND strip LiteLLM's
+       `__thought__<base64>` suffix from `tc["id"]` and matching `role="tool"`
+       `tool_call_id` values (base64 contains `+`, `/`, `=`, which Anthropic rejects
+       with HTTP 400 because `tool_use.id` must match `^[a-zA-Z0-9_-]+$`).
     """
     from core.model_registry import resolve as _resolve_model
 
     provider = _resolve_model(model_name).provider
-    if provider in ("anthropic", "agy"):
+    if provider == "gemini":
+        if not _is_native_gemini(model_name):
+            return messages
+        out: List[Dict[str, Any]] = []
+        for m in messages:
+            if m.get("role") == "assistant" and m.get("tool_calls"):
+                updated_tcs = []
+                changed = False
+                for tc in m["tool_calls"]:
+                    psf = tc.get("provider_specific_fields")
+                    has_psf_sig = isinstance(psf, dict) and bool(psf.get("thought_signature"))
+                    extra = tc.get("extra_content")
+                    legacy_sig = (
+                        extra.get("google", {}).get("thought_signature")
+                        if isinstance(extra, dict) and isinstance(extra.get("google"), dict)
+                        else None
+                    )
+                    if legacy_sig and not has_psf_sig:
+                        merged_psf = {**(psf if isinstance(psf, dict) else {}), "thought_signature": legacy_sig}
+                        tc = {**tc, "provider_specific_fields": merged_psf}
+                        changed = True
+                    updated_tcs.append(tc)
+                if changed:
+                    m = {**m, "tool_calls": updated_tcs}
+            out.append(m)
+        return out
+
+    # Non-Gemini target: strip thought metadata & sanitize `__thought__...` IDs.
+    id_map: Dict[str, str] = {}
+    used_ids: set[str] = {
+        tc["id"]
+        for m in messages
+        if m.get("role") == "assistant"
+        for tc in (m.get("tool_calls") or [])
+        if isinstance(tc.get("id"), str) and _THOUGHT_ID_SEPARATOR not in tc["id"]
+    }
+
+    def _clean_id(raw_id: Any) -> Any:
+        if not isinstance(raw_id, str) or _THOUGHT_ID_SEPARATOR not in raw_id:
+            return raw_id
+        if raw_id in id_map:
+            return id_map[raw_id]
+        base = raw_id.split(_THOUGHT_ID_SEPARATOR, 1)[0] or "call"
+        candidate = base
+        suffix = 2
+        while candidate in used_ids:
+            candidate = f"{base}_{suffix}"
+            suffix += 1
+        used_ids.add(candidate)
+        id_map[raw_id] = candidate
+        return candidate
+
+    cleaned: List[Dict[str, Any]] = []
+    for m in messages:
+        role = m.get("role")
+        if role == "assistant" and m.get("tool_calls"):
+            new_tcs = []
+            for tc in m["tool_calls"]:
+                stripped = {
+                    k: v
+                    for k, v in tc.items()
+                    if k not in ("extra_content", "provider_specific_fields")
+                }
+                if "id" in stripped:
+                    stripped["id"] = _clean_id(stripped["id"])
+                new_tcs.append(stripped)
+            cleaned.append({**m, "tool_calls": new_tcs})
+        elif role == "tool" and isinstance(m.get("tool_call_id"), str) and _THOUGHT_ID_SEPARATOR in m["tool_call_id"]:
+            cleaned.append({**m, "tool_call_id": _clean_id(m["tool_call_id"])})
+        else:
+            cleaned.append(m)
+    return cleaned
+
+
+def normalize_images_for_provider(
+    messages: List[Dict[str, Any]],
+    model_name: str,
+) -> List[Dict[str, Any]]:
+    """Normalize multimodal image blocks for providers that reject images in `role="tool"`.
+
+    Tool execution (e.g. `read_chat_file` on a generated chart PNG) stores
+    images as `{"type": "image", "source": {"type": "base64", ...}}` blocks
+    inside `role="tool"` messages.
+
+    - **Anthropic, AGY, and native Gemini** (`gemini/*` via LiteLLM >= 1.112.0)
+      handle multimodal images natively inside `role="tool"` (Anthropic `tool_result`
+      image blocks; Gemini `functionResponse.parts` `inline_data`), so messages pass
+      through untouched.
+    - **OpenAI, Z.ai, and explicit `openai/`-routed models** reject both
+      `type: "image"` and `type: "image_url"` inside `role="tool"` with HTTP 400.
+      For those providers, strip image blocks from `role="tool"` (preserving text)
+      and emit them as OpenAI `image_url` blocks in a `role="user"` message
+      immediately after that turn's contiguous `role="tool"` block, and convert
+      any Anthropic-style image blocks in `role="user"` messages to `image_url`.
+    """
+    from core.model_registry import resolve as _resolve_model
+
+    provider = _resolve_model(model_name).provider
+    if provider in ("anthropic", "agy") or _is_native_gemini(model_name):
         return messages
 
     out: List[Dict[str, Any]] = []
@@ -324,29 +436,15 @@ async def stream_llm_response(
     model_name = llm_kwargs["model"]
     cache_mode = caching_style(model_name)
 
-    # Gemini 3/4 requires `extra_content` / `provider_specific_fields` (thought_signature)
-    # on assistant tool_calls when replaying tool turns, whereas non-Gemini providers
-    # (Anthropic, OpenAI, Z.ai) reject unknown tool_call keys. Strip them when sending
-    # to non-Gemini providers so mid-chat model switches work cleanly.
-    from core.model_registry import resolve as _resolve_model
-    is_gemini_target = _resolve_model(model_name).provider == "gemini"
-    if not is_gemini_target:
-        cleaned_messages = []
-        for m in messages:
-            if m.get("role") == "assistant" and m.get("tool_calls"):
-                m = {
-                    **m,
-                    "tool_calls": [
-                        {k: v for k, v in tc.items() if k not in ("extra_content", "provider_specific_fields")}
-                        for tc in m["tool_calls"]
-                    ],
-                }
-            cleaned_messages.append(m)
-        messages = cleaned_messages
+    # Normalize Gemini thought_signature metadata / `__thought__` tool IDs across
+    # providers (promotes legacy `extra_content` for native Gemini, strips
+    # Gemini-only fields & base64 ID suffixes for Anthropic/OpenAI/Z.ai).
+    messages = normalize_tool_calls_for_provider(messages, model_name)
 
-    # Non-Anthropic OpenAI-compat providers (Gemini Neon, OpenAI, Z.ai) reject
-    # image blocks inside `role="tool"` messages with HTTP 400. Hoist them to
-    # OpenAI `image_url` blocks in a follow-up `role="user"` message.
+    # Providers using OpenAI Chat Completions (OpenAI, Z.ai, explicit `openai/`
+    # routes) reject image blocks inside `role="tool"` with HTTP 400; hoist them
+    # to `image_url` blocks in a follow-up `role="user"` message. Native Gemini,
+    # Anthropic, and AGY keep tool-result images inline natively.
     messages = normalize_images_for_provider(messages, model_name)
 
     llm_kwargs["messages"] = messages

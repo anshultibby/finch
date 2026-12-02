@@ -319,10 +319,15 @@ class LLMHandler:
                     response = await agy_acompletion(**kwargs)
                 else:
                     if isinstance(kwargs.get("messages"), list):
-                        from .llm_stream import normalize_images_for_provider
+                        from .llm_stream import (
+                            normalize_images_for_provider,
+                            normalize_tool_calls_for_provider,
+                        )
+                        norm_msgs = normalize_tool_calls_for_provider(kwargs["messages"], model)
+                        norm_msgs = normalize_images_for_provider(norm_msgs, model)
                         kwargs = {
                             **kwargs,
-                            "messages": normalize_images_for_provider(kwargs["messages"], model),
+                            "messages": norm_msgs,
                         }
                     response = await acompletion(**kwargs)
                 

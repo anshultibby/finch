@@ -228,10 +228,11 @@ MODEL_SPECS: List[ModelSpec] = [
         pricing={"input": 0.60, "output": 2.20, "cache_read": 0.11, "cache_write": 0.0},
     ),
     # ------------------------------------------------------------ Gemini 4 Neon
-    # Direct Gemini API via GEMINI_API_KEY using Google's official OpenAI-compat
-    # endpoint so `reasoning_effort="high"`, streaming usage, and multi-turn
-    # `thought_signature` tool calls all work cleanly on LiteLLM 1.80.9 without
-    # requiring the `agy` CLI binary on Railway.
+    # Direct native Gemini API via GEMINI_API_KEY (LiteLLM >= 1.112.0).
+    # Native `gemini/gemini-4-neon` supports `reasoning_effort="high"` (mapped to
+    # thinkingLevel=high + includeThoughts=True), streaming usage, multi-turn
+    # `thought_signature` preservation, and native multimodal `functionResponse`
+    # image parts inside `role="tool"` without the `/v1beta/openai/` workaround.
     ModelSpec(
         prefixes=("gemini/gemini-4-neon", "openai/gemini-4-neon", "gemini-4-neon"),
         provider="gemini",
@@ -241,8 +242,6 @@ MODEL_SPECS: List[ModelSpec] = [
         defaults={
             "caching": False,
             "max_tokens": 32000,
-            "api_base": "https://generativelanguage.googleapis.com/v1beta/openai/",
-            "allowed_openai_params": ["reasoning_effort"],
         },
         reasoning_style="openai_effort",
         default_effort="high",

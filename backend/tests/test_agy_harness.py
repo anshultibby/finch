@@ -81,10 +81,9 @@ def test_selectable_models_marks_neon_high_as_default():
     from modules.agent.llm_config import LLMConfig
     cfg = LLMConfig.from_config(model="gemini/gemini-4-neon", stream=True)
     kw = cfg.to_litellm_kwargs()
-    assert kw["model"] == "openai/gemini-4-neon"
-    assert "generativelanguage.googleapis.com/v1beta/openai/" in kw["api_base"]
+    assert kw["model"] == "gemini/gemini-4-neon"
+    assert "api_base" not in kw
     assert kw["reasoning_effort"] == "high"
-    assert "reasoning_effort" in kw["allowed_openai_params"]
 
 
 def test_neon_credits_pricing_and_usage_conversion():
