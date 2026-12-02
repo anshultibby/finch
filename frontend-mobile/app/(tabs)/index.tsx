@@ -289,7 +289,11 @@ export default function HomeScreen() {
       });
     }
     const signals = (recap?.events || [])
-      .filter(e => (e.event_type === 'alert' || e.event_type === 'insight') && e.data?.verdict !== 'noise');
+      .filter(e => {
+        const t = (e.title || '').toLowerCase();
+        const isHousekeeping = t.includes('stood down') || t.includes('paused for inactivity') || t.includes('automations paused');
+        return (e.event_type === 'alert' || e.event_type === 'insight') && e.data?.verdict !== 'noise' && !isHousekeeping;
+      });
     const shift = signals.find(e => e.data?.thesis_status === 'broken' || e.data?.thesis_status === 'weakened')
       || signals.find(e => e.data?.verdict === 'narrative_shift');
     const signal = shift || signals[0];

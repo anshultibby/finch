@@ -91,6 +91,13 @@ function TopBar() {
       // The API returns the primary US listing first, so first-wins is correct.
       const seenSym = new Set<string>();
       const seenName = new Set<string>();
+      const qUpper = q.trim().toUpperCase();
+      const isDerivativeEtf = (it: any) => {
+        const sym = String(it?.symbol || '').toUpperCase();
+        if (sym === qUpper) return false; // Always keep exact ticker matches
+        const name = String(it?.name || '').toLowerCase();
+        return /\b(yieldmax|yield shares|option income|daily income|growth & income etf|distribution target|2x|3x|ultra|inverse|leveraged|graniteshares|defiance|direxion|proshares|xetfs|rex )\b/.test(name);
+      };
       const deduped = arr.filter((it: any) => {
         const sym = it?.symbol;
         if (!sym || seenSym.has(sym)) return false;
@@ -100,7 +107,9 @@ function TopBar() {
         if (name) seenName.add(name);
         return true;
       });
-      setResults(deduped);
+      // Hide single-stock yield/leveraged ETF clutter when real equities match.
+      const clean = deduped.filter(it => !isDerivativeEtf(it));
+      setResults(clean.length > 0 ? clean : deduped);
     } catch { setResults([]); }
     finally { setLoading(false); }
   }, []);
@@ -263,8 +272,8 @@ function TopBar() {
         )}
       </div>
 
-      {/* Right spacer for symmetry */}
-      <div className="w-[80px] flex-shrink-0" />
+      {/* Right spacer for desktop symmetry only — let mobile search breathe full width */}
+      <div className="hidden sm:block w-[80px] flex-shrink-0" />
     </div>
   );
 }

@@ -394,9 +394,9 @@ export default function PortfolioWatchPanel({ initialTab = 'book' }: { initialTa
                                       e.stopPropagation();
                                       setThesisTarget({ symbol: sym, held: true });
                                     }}
-                                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-[12px] font-bold text-emerald-700 transition-colors"
+                                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-stone-200/80 hover:border-emerald-300 hover:bg-emerald-50 text-[12px] font-medium text-stone-500 hover:text-emerald-700 transition-colors"
                                   >
-                                    <Feather className="w-3 h-3" /> Add thesis
+                                    <Plus className="w-3 h-3" /> Thesis
                                   </button>
                                 )}
                               </div>

@@ -59,7 +59,16 @@ export default function ThesisCard({ symbol }: { symbol: string }) {
 
   useEffect(() => { load(); }, [load]);
 
-  if (!user || thesis === undefined) return null;
+  if (!user) return null;
+  if (thesis === undefined) {
+    return (
+      <div className="bg-white border border-stone-200/80 rounded-2xl p-4 animate-pulse space-y-2">
+        <div className="h-4 w-32 bg-stone-100 rounded" />
+        <div className="h-3.5 w-full bg-stone-100 rounded" />
+        <div className="h-3.5 w-2/3 bg-stone-100 rounded" />
+      </div>
+    );
+  }
 
   const startEdit = () => {
     setWhy(thesis?.why || '');

@@ -975,8 +975,8 @@ export default function StockPage({ symbol, initialTab }: { symbol: string; init
         <div className="px-4 sm:px-6 pt-5">
           {activeTab === 'overview' && (
             <>
-              {/* The user's own story on this stock — every move is judged against it. */}
-              <div className="mb-5"><ThesisCard symbol={symbol} /></div>
+              {/* Mobile/tablet thesis card (on lg+ desktop, ThesisCard lives pinned at the top of the right rail so it's always above the fold) */}
+              <div className="mb-5 lg:hidden"><ThesisCard symbol={symbol} /></div>
 
               {/* Finch's take — lead with the analyst's synthesis, not raw data */}
               {aiNotes.length > 0 ? (
@@ -1389,8 +1389,13 @@ export default function StockPage({ symbol, initialTab }: { symbol: string; init
         </div>
       </div>
 
-      {/* Desktop right sidebar — company info, analyst, earnings */}
-      <aside className={`${activeTab === 'financials' ? 'hidden' : 'hidden lg:flex'} flex-col w-[340px] shrink-0 border-l border-gray-100 overflow-y-auto`}>
+      {/* Desktop right sidebar — thesis first (always above the fold!), then analyst, earnings, company info */}
+      <aside className={`${activeTab === 'financials' ? 'hidden' : 'hidden lg:flex'} flex-col w-[350px] shrink-0 border-l border-gray-100 overflow-y-auto`}>
+        {/* Your thesis — pinned at top of the rail across Overview, Earnings, Analysis & News */}
+        <div className="p-4 border-b border-gray-100">
+          <ThesisCard symbol={symbol} />
+        </div>
+
         {/* Company Info Table */}
         {profile && (
           <div className="p-5 border-b border-gray-100">

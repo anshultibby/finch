@@ -113,7 +113,7 @@ export default function CalendarPanel({ embedded = false }: { embedded?: boolean
             <p className="text-[14px] text-stone-500">
               {scope === 'yours'
                 ? mine.size === 0
-                  ? 'Add stocks to Watching or connect a brokerage and their earnings show up here — with a preview from Finch the day before.'
+                  ? 'Add stocks to your watchlist or connect a brokerage and their earnings show up here — with a preview from Finch the day before.'
                   : 'None of your stocks report in the next two weeks.'
                 : 'No earnings scheduled.'}
             </p>

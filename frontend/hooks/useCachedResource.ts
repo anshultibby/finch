@@ -108,7 +108,7 @@ export function useCachedResource<T>(
   const revalidate = useCallback(async (): Promise<T | undefined> => {
     if (!key) return undefined;
     const existing = store.get(key) as Entry<T> | undefined;
-    if (existing?.promise) return existing.promise; // dedupe concurrent fetches
+    if (existing?.promise) return existing.promise.catch(() => undefined); // dedupe concurrent fetches without leaking rejections
 
     const promise = fetcherRef.current();
     store.set(key, { ...existing, ts: existing?.ts ?? 0, promise });
