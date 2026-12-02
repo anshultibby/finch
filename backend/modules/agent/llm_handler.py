@@ -312,8 +312,13 @@ class LLMHandler:
             timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
             
             try:
-                # Make LLM call
-                response = await acompletion(**kwargs)
+                # Make LLM call (route agy/* through the Antigravity CLI harness)
+                from core.model_registry import is_agy_model
+                if is_agy_model(model):
+                    from .agy_harness import agy_acompletion
+                    response = await agy_acompletion(**kwargs)
+                else:
+                    response = await acompletion(**kwargs)
                 
                 # Handle streaming vs non-streaming
                 if is_streaming:

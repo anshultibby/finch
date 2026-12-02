@@ -191,6 +191,42 @@ class BaseAgent:
         iteration = 0
         tool_call_counts: Dict[str, int] = {}
 
+        # Route agy/* models through the Antigravity CLI harness (Google AI / G1
+        # credits) with Finch's tools bridged via local MCP.
+        from core.model_registry import is_agy_model
+        if is_agy_model(llm_config.model):
+            from .agy_harness import run_agy_harness_streaming
+
+            if self.context.is_cancelled():
+                logger.info("🛑 Agent cancelled before AGY turn - stopping")
+                yield SSEEvent(
+                    event="cancelled",
+                    data=CancelledEvent(reason="User sent a new message").model_dump()
+                )
+                return
+
+            tools = tool_registry.get_openai_tools(tool_names=self.tool_names)
+            messages_for_llm, needs_compaction = prune_messages(messages)
+            if needs_compaction:
+                self._needs_early_compaction = True
+
+            async with self._agent_tracer.interaction(max_iterations):
+                async for event in run_agy_harness_streaming(
+                    messages=messages_for_llm,
+                    openai_tools=tools,
+                    model=llm_config.model,
+                    context=self.context,
+                    tool_executor=self._tool_executor,
+                    file_tracker=self._file_tracker,
+                    enable_tool_streaming=self.enable_tool_streaming,
+                    chat_logger=self._chat_logger,
+                    chat_history=chat_history,
+                    new_messages=self._new_messages,
+                    tool_calls_info=self._tool_calls_info,
+                ):
+                    yield event
+            return
+
         # Start overall agent interaction span (clean abstraction)
         async with self._agent_tracer.interaction(max_iterations):
             while iteration < max_iterations:

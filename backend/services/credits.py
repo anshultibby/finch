@@ -52,6 +52,7 @@ MODEL_PRICING = {
     # OpenAI Decisions API (gpt-6-luna): $0.10/Mtok in, no output/cache charge.
     "gpt-6-luna": {"input": 0.10, "output": 0.0, "cache_read": 0.0, "cache_write": 0.0},
     # Gemini models
+    "gemini-4-neon": {"input": 1.25, "output": 10.0, "cache_read": 0.125, "cache_write": 0.0},
     "gemini-2.0": {"input": 0.0, "output": 0.0, "cache_read": 0.0, "cache_write": 0.0},  # Free tier
     "gemini-2.5": {"input": 1.25, "output": 5.0, "cache_read": 0.125, "cache_write": 1.5625},
     # Flash keys MUST precede "gemini-3" — _get_model_pricing is a substring scan

@@ -86,6 +86,20 @@ class ModelSpec:
 
 # Ordered most-specific → least-specific. `resolve()` returns the first match.
 MODEL_SPECS: List[ModelSpec] = [
+    # ---------------------------------------------- Google Antigravity (AGY)
+    # Routed through the local `agy` CLI harness using Google AI / G1 credits
+    # instead of LiteLLM + API keys. Finch tools are bridged via local MCP.
+    ModelSpec(
+        prefixes=("agy/",),
+        provider="agy",
+        api_key_setting=None,
+        caching="automatic",
+        stream_usage=True,
+        defaults={"caching": True},
+        reasoning_style="auto",
+        default_effort="high",
+        pricing={"input": 1.25, "output": 10.0, "cache_read": 0.125, "cache_write": 0.0},
+    ),
     # ---------------------------------------------------- Anthropic Claude Fable
     # Must precede the general Claude spec: Fable 5 rejects budget_tokens-style
     # thinking (400) and is priced at $10/$50. Thinking is always on; an explicit
@@ -213,6 +227,27 @@ MODEL_SPECS: List[ModelSpec] = [
         # only for cost logging, not billing.
         pricing={"input": 0.60, "output": 2.20, "cache_read": 0.11, "cache_write": 0.0},
     ),
+    # ------------------------------------------------------------ Gemini 4 Neon
+    # Direct Gemini API via GEMINI_API_KEY using Google's official OpenAI-compat
+    # endpoint so `reasoning_effort="high"`, streaming usage, and multi-turn
+    # `thought_signature` tool calls all work cleanly on LiteLLM 1.80.9 without
+    # requiring the `agy` CLI binary on Railway.
+    ModelSpec(
+        prefixes=("gemini/gemini-4-neon", "openai/gemini-4-neon", "gemini-4-neon"),
+        provider="gemini",
+        api_key_setting="GEMINI_API_KEY",
+        caching="automatic",
+        stream_usage=True,
+        defaults={
+            "caching": False,
+            "max_tokens": 32000,
+            "api_base": "https://generativelanguage.googleapis.com/v1beta/openai/",
+            "allowed_openai_params": ["reasoning_effort"],
+        },
+        reasoning_style="openai_effort",
+        default_effort="high",
+        pricing={"input": 1.25, "output": 10.0, "cache_read": 0.125, "cache_write": 0.0},
+    ),
     # ------------------------------------------------------------- Gemini Flash
     # More specific than the general Gemini spec below (Flash is ~1/3 the price
     # of Pro), so it must come first — otherwise Flash calls are cost-logged at
@@ -287,6 +322,10 @@ _FALLBACK_SPEC = ModelSpec(
 # Each entry is verified to work with the configured provider keys. `id` is the
 # LiteLLM model string stored on the chat row; `label` is shown in the picker.
 SELECTABLE_MODELS: List[Dict[str, str]] = [
+    {"id": "gemini/gemini-4-neon", "label": "Gemini 4 Neon (High)", "provider": "Google"},
+    {"id": "agy/gemini-4-neon-high", "label": "Gemini 4 Neon (High · AGY)", "provider": "Google (AGY)"},
+    {"id": "agy/gemini-4-neon-xhigh", "label": "Gemini 4 Neon (XHigh · AGY)", "provider": "Google (AGY)"},
+    {"id": "agy/gemini-4-neon-medium", "label": "Gemini 4 Neon (Medium · AGY)", "provider": "Google (AGY)"},
     {"id": "anthropic/claude-opus-5-5", "label": "Claude Opus 5.5", "provider": "Anthropic"},
     {"id": "anthropic/claude-sonnet-5-5", "label": "Claude Sonnet 5.5", "provider": "Anthropic"},
     {"id": "anthropic/claude-fable-5", "label": "Claude Fable 5", "provider": "Anthropic"},
@@ -296,6 +335,18 @@ SELECTABLE_MODELS: List[Dict[str, str]] = [
 ]
 
 _SELECTABLE_IDS = {m["id"] for m in SELECTABLE_MODELS}
+
+
+def is_agy_model(model: Optional[str]) -> bool:
+    """Whether `model` runs through the Antigravity CLI (`agy`) harness."""
+    return bool(model) and model.lower().startswith("agy/")
+
+
+def agy_model_slug(model: str) -> str:
+    """Extract the `agy --model` slug from an `agy/<slug>` model id."""
+    if model.lower().startswith("agy/"):
+        return model.split("/", 1)[1]
+    return model
 
 
 def selectable_models() -> List[Dict[str, Any]]:

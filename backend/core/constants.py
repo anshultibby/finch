@@ -10,6 +10,13 @@ from enum import StrEnum
 
 
 class Models(StrEnum):
+    # Antigravity (AGY) CLI harness — routes through the local `agy` binary
+    # using Google AI subscription / G1 credits (no API key needed).
+    AGY_GEMINI_4_NEON_HIGH = "agy/gemini-4-neon-high"
+    AGY_GEMINI_4_NEON_XHIGH = "agy/gemini-4-neon-xhigh"
+    AGY_GEMINI_4_NEON_MEDIUM = "agy/gemini-4-neon-medium"
+    AGY_GEMINI_4_NEON_LOW = "agy/gemini-4-neon-low"
+
     # Claude
     # Opus 5.5 / Sonnet 5.5 (Oct 2026): $4/$20 and $2/$10 per Mtok, 1M context.
     # Adaptive thinking + effort only — thinking can't be disabled, and forced
@@ -29,7 +36,9 @@ class Models(StrEnum):
     # charge. Used as a cheap pre-flight screen, never as a chat coordinator.
     GPT_6_LUNA = "gpt-6-luna"
 
-    # Gemini (gemini-3-pro-preview was retired; 3.1 is the current pro preview)
+    # Gemini (direct Gemini API via GEMINI_API_KEY — works on Railway without `agy`)
+    GEMINI_4_NEON = "gemini/gemini-4-neon"
+    # (gemini-3-pro-preview was retired; 3.1 is the current pro preview)
     GEMINI_3_1_PRO = "gemini/gemini-3.1-pro-preview"
     # 3.6 — not 3.7 — is the insight-job workhorse: it's the newest Flash that
     # still accepts thinkingLevel MINIMAL. See `thinking_off_kwargs`.

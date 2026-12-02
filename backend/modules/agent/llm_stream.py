@@ -213,6 +213,26 @@ async def stream_llm_response(
     model_name = llm_kwargs["model"]
     cache_mode = caching_style(model_name)
 
+    # Gemini 3/4 requires `extra_content` / `provider_specific_fields` (thought_signature)
+    # on assistant tool_calls when replaying tool turns, whereas non-Gemini providers
+    # (Anthropic, OpenAI, Z.ai) reject unknown tool_call keys. Strip them when sending
+    # to non-Gemini providers so mid-chat model switches work cleanly.
+    from core.model_registry import resolve as _resolve_model
+    is_gemini_target = _resolve_model(model_name).provider == "gemini"
+    if not is_gemini_target:
+        cleaned_messages = []
+        for m in messages:
+            if m.get("role") == "assistant" and m.get("tool_calls"):
+                m = {
+                    **m,
+                    "tool_calls": [
+                        {k: v for k, v in tc.items() if k not in ("extra_content", "provider_specific_fields")}
+                        for tc in m["tool_calls"]
+                    ],
+                }
+            cleaned_messages.append(m)
+        messages = cleaned_messages
+
     llm_kwargs["messages"] = messages
     if tools:
         llm_kwargs["tools"] = tools
@@ -460,6 +480,14 @@ async def stream_llm_response(
                         })
                     if tc.id:
                         tool_calls[idx]["id"] = tc.id
+                    # Preserve Gemini 3/4 thought_signature metadata so multi-turn
+                    # tool loops echo it back on the next turn (required by Gemini API).
+                    extra_content = getattr(tc, "extra_content", None)
+                    if extra_content:
+                        tool_calls[idx]["extra_content"] = extra_content
+                    psf = getattr(tc, "provider_specific_fields", None)
+                    if psf:
+                        tool_calls[idx]["provider_specific_fields"] = psf
                     if hasattr(tc, 'function') and tc.function:
                         if tc.function.name:
                             if not tool_calls[idx]["function"]["name"]:

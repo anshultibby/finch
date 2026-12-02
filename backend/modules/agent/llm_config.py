@@ -61,8 +61,19 @@ class LLMConfig(BaseModel):
         """
         kwargs = {}
 
-        # Always include model
-        kwargs["model"] = self.model
+        # Always include model. When a Gemini model specifies Google's OpenAI-compat
+        # api_base, rewrite `gemini/<name>` -> `openai/<name>` for LiteLLM transport
+        # while keeping Finch's canonical `gemini/<name>` ID in config/logs/credits.
+        api_base = getattr(self, "api_base", None)
+        if (
+            isinstance(api_base, str)
+            and "generativelanguage.googleapis.com" in api_base
+            and "/openai" in api_base
+            and self.model.lower().startswith("gemini/")
+        ):
+            kwargs["model"] = "openai/" + self.model.split("/", 1)[1]
+        else:
+            kwargs["model"] = self.model
 
         # Add all non-None values (exclude internal flags not passed to litellm)
         for field_name, value in self.dict(exclude={"model", "caching"}).items():

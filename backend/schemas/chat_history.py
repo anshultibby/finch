@@ -54,6 +54,11 @@ class ToolCall(BaseModel):
     id: str
     type: Literal["function"] = "function"
     function: Dict[str, Any]  # {name: str, arguments: str}
+    # Provider-specific metadata required on multi-turn tool replay (e.g.
+    # Gemini 3/4 `thought_signature` returned in `extra_content` or
+    # `provider_specific_fields`). Omitted from serialized dicts when None.
+    extra_content: Optional[Dict[str, Any]] = None
+    provider_specific_fields: Optional[Dict[str, Any]] = None
 
 
 class ChatMessage(BaseModel):
@@ -91,7 +96,7 @@ class ChatMessage(BaseModel):
             msg["content"] = self.content
         
         if self.tool_calls:
-            msg["tool_calls"] = [tc.model_dump() for tc in self.tool_calls]
+            msg["tool_calls"] = [tc.model_dump(exclude_none=True) for tc in self.tool_calls]
         
         if self.tool_call_id:
             msg["tool_call_id"] = self.tool_call_id

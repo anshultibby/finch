@@ -39,8 +39,20 @@ class Settings(BaseSettings):
     # LLM Configuration
     # =========================================================================
     AGENT_LLM_MODEL: str = Field(
-        default=Models.CLAUDE_SONNET_5_5,
+        default=Models.GEMINI_4_NEON,
         description="LLM model for the agent"
+    )
+    AGY_CLI_BIN: str = Field(
+        default="agy",
+        description="Path to the Antigravity CLI (`agy`) executable for agy/* models"
+    )
+    AGY_USE_G1_CREDITS: bool = Field(
+        default=True,
+        description="Enable Google AI (G1) credits fallback (`useG1Credits: true`) in the agy harness"
+    )
+    AGY_PRINT_TIMEOUT: str = Field(
+        default="15m",
+        description="Max wall-clock timeout passed to `agy --print-timeout` per turn"
     )
     SUBAGENT_LLM_MODEL: str = Field(
         default=Models.CLAUDE_HAIKU_4_5,
