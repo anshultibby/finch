@@ -14,6 +14,7 @@ import { COLORS, formatCurrency, formatPct, formatRelativeTime } from '@/lib/con
 import ScreenHeader from '@/components/ui/ScreenHeader';
 import SignInPrompt from '@/components/SignInPrompt';
 import MiniSparkline from '@/components/shared/MiniSparkline';
+import ThesisModal from '@/components/insights/ThesisModal';
 
 // Everything Finch keeps an eye on, in one place: the stocks, the recurring
 // checks (each stated as a plain-English rule you can pause), and how often
@@ -80,6 +81,20 @@ export default function WatchingScreen() {
   const [refreshing, setRefreshing] = useState(false);
   const [custom, setCustom] = useState('');
   const [adding, setAdding] = useState<string | null>(null);
+  const [thesisTarget, setThesisTarget] = useState<{ symbol?: string; held?: boolean; existing?: Thesis | null } | null>(null);
+
+  const handleThesisSaved = useCallback((saved: Thesis) => {
+    setTheses(prev => {
+      const sym = saved.symbol.toUpperCase();
+      const idx = prev.findIndex(t => t.symbol.toUpperCase() === sym);
+      if (idx >= 0) {
+        const next = [...prev];
+        next[idx] = saved;
+        return next;
+      }
+      return [saved, ...prev];
+    });
+  }, []);
 
   const load = useCallback(async () => {
     if (!user) return;
@@ -177,7 +192,12 @@ export default function WatchingScreen() {
         keyboardShouldPersistTaps="handled"
       >
         {/* Theses — the user's own story per stock; every alert is judged against these */}
-        <Text style={[styles.section, { marginTop: 4 }]}>Your theses</Text>
+        <View style={[styles.stocksHead, { marginTop: 4 }]}>
+          <Text style={[styles.section, { marginTop: 0, marginBottom: 0 }]}>Your theses</Text>
+          <TouchableOpacity onPress={() => setThesisTarget({})} activeOpacity={0.7}>
+            <Text style={styles.link}>+ Add thesis</Text>
+          </TouchableOpacity>
+        </View>
         {theses.length === 0 ? (
           <View style={styles.emptyCard}>
             <Text style={styles.emptyText}>
@@ -215,7 +235,7 @@ export default function WatchingScreen() {
               <Text style={styles.jobMeta}>No thesis yet — tap to write one:</Text>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 6 }}>
                 {uncovered.slice(0, 10).map(sym => (
-                  <TouchableOpacity key={sym} onPress={() => router.push(`/stock/${sym}`)} activeOpacity={0.75}
+                  <TouchableOpacity key={sym} onPress={() => setThesisTarget({ symbol: sym, held: owned.includes(sym) })} activeOpacity={0.75}
                     style={{ paddingHorizontal: 10, paddingVertical: 5, borderRadius: 999, borderWidth: 1, borderColor: COLORS.gray200, backgroundColor: '#fff' }}>
                     <Text style={{ fontFamily: 'DMSans-Bold', fontSize: 12.5, color: COLORS.gray700 }}>+ {sym}{owned.includes(sym) ? ' · held' : ''}</Text>
                   </TouchableOpacity>
@@ -319,6 +339,15 @@ export default function WatchingScreen() {
           </View>
         )}
       </ScrollView>
+
+      <ThesisModal
+        visible={!!thesisTarget}
+        symbol={thesisTarget?.symbol}
+        held={thesisTarget?.held}
+        existing={thesisTarget?.existing}
+        onClose={() => setThesisTarget(null)}
+        onSaved={handleThesisSaved}
+      />
     </SafeAreaView>
   );
 }

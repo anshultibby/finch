@@ -12,7 +12,7 @@ export default function WidgetsPanel({ widgetId }: { widgetId?: string }) {
 
 // ── list ────────────────────────────────────────────────────────────────────
 function WidgetList() {
-  const { navigateTo } = useNavigation();
+  const { navigateTo, openChatWithPrompt } = useNavigation();
   const [widgets, setWidgets] = useState<WidgetSummary[] | null>(null);
 
   useEffect(() => {
@@ -27,12 +27,26 @@ function WidgetList() {
 
   if (widgets.length === 0) {
     return (
-      <div className="h-full flex flex-col items-center justify-center py-24 text-center px-6">
+      <div className="h-full flex flex-col items-center justify-center py-20 text-center px-6">
         <div className="text-4xl mb-3">📊</div>
-        <div className="text-lg font-semibold text-gray-900">No widgets yet</div>
-        <p className="text-sm text-gray-500 mt-1 max-w-sm">
-          Ask the agent to build one — “make me a tracker for oil and the Strait of Hormuz”, or “a widget for my portfolio”.
+        <div className="text-lg font-bold text-stone-900">No boards yet</div>
+        <p className="text-sm text-stone-500 mt-1 max-w-md">
+          Ask Finch to build a live dashboard for your holdings, a sector, or a macro theme — it refreshes automatically with sourced data.
         </p>
+        <div className="flex flex-wrap items-center justify-center gap-2 mt-5">
+          <button
+            onClick={() => openChatWithPrompt('Build me a live board tracking my holdings and watchlist: daily performance, valuation multiples, and upcoming earnings.', 'Build portfolio board')}
+            className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[13px] font-bold transition-colors"
+          >
+            Build my portfolio board
+          </button>
+          <button
+            onClick={() => openChatWithPrompt('Build me a live macro & rates monitor board tracking S&P 500, 10Y Treasury yield, VIX, oil, and gold.', 'Build macro board')}
+            className="px-4 py-2 rounded-xl bg-white border border-stone-200 hover:border-stone-300 text-stone-700 text-[13px] font-semibold transition-colors"
+          >
+            Build a macro &amp; rates monitor
+          </button>
+        </div>
       </div>
     );
   }

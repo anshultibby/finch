@@ -14,6 +14,7 @@ import {
 } from '@/lib/api';
 import { usePendingTrades } from '@/hooks/usePendingTrades';
 import TickerLogo from '@/components/ui/TickerLogo';
+import ThesisModal from '@/components/insights/ThesisModal';
 import {
   dayDiff, whenLabel, marketStatus, greeting, earningsPreviewPrompt,
   fmtUsd, fmtPct, shortWhen, EARNINGS_SLOT, ymd,
@@ -73,6 +74,20 @@ export default function ProactiveHome() {
   const [filter, setFilter] = useState<StockFilter>('all');
   const [addTicker, setAddTicker] = useState('');
   const [addingTicker, setAddingTicker] = useState(false);
+  const [thesisTarget, setThesisTarget] = useState<{ symbol: string; held: boolean; existing?: Thesis | null } | null>(null);
+
+  const handleThesisSaved = useCallback((saved: Thesis) => {
+    setTheses(prev => {
+      const sym = saved.symbol.toUpperCase();
+      const idx = prev.findIndex(t => t.symbol.toUpperCase() === sym);
+      if (idx >= 0) {
+        const next = [...prev];
+        next[idx] = saved;
+        return next;
+      }
+      return [saved, ...prev];
+    });
+  }, []);
 
   const loadWatchlist = useCallback(async () => {
     if (!user) return;
@@ -253,7 +268,7 @@ export default function ProactiveHome() {
           ? 'Write one line on why, and what would make you sell. Every alert on it gets judged against your words.'
           : 'Write one line on why, and what would make you buy. Every alert on it gets judged against your words.',
         cta: 'Write thesis',
-        onClick: () => openStock(firstUncovered),
+        onClick: () => setThesisTarget({ symbol: firstUncovered.toUpperCase(), held: !!heldUncovered }),
       });
     }
     return items.slice(0, 3);
@@ -387,7 +402,7 @@ export default function ProactiveHome() {
                       {fmtPct(digest.day_change_pct)}
                     </span>
                   </button>
-                ) : !loading && owned.length === 0 ? (
+                ) : !loading && owned.length === 0 && mySymbols.size > 0 ? (
                   <button
                     onClick={() => navigateTo({ type: 'portfolio', tab: 'book' })}
                     className="inline-flex items-center gap-1 text-[12px] text-emerald-200/80 hover:text-white bg-white/10 hover:bg-white/15 px-2.5 py-0.5 rounded-full transition-colors"
@@ -447,64 +462,87 @@ export default function ProactiveHome() {
               </div>
             </div>
 
-            {/* Right: Thesis Health & Coverage summary (replaces decorative radar) */}
+            {/* Right: Thesis Health & Coverage summary (or quick-start when empty) */}
             <div className="rounded-2xl bg-white/[0.07] border border-white/10 p-4 backdrop-blur-sm">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-[12px] font-semibold text-emerald-100/80 flex items-center gap-1.5">
-                  <Feather className="w-3.5 h-3.5 text-emerald-300" /> Thesis coverage
-                </span>
-                <button
-                  onClick={() => navigateTo({ type: 'portfolio', tab: 'book' })}
-                  className="text-[11.5px] font-semibold text-emerald-200/80 hover:text-white"
-                >
-                  View all →
-                </button>
-              </div>
-
-              <div className="flex items-baseline gap-1.5 tabular-nums">
-                <span className="text-[26px] font-bold text-white leading-none">{health.covered}</span>
-                <span className="text-[13px] text-emerald-100/60">of {health.total} stock{health.total === 1 ? '' : 's'}</span>
-              </div>
-
-              {/* Coverage bar */}
-              <div className="h-1.5 rounded-full bg-white/10 overflow-hidden mt-2.5">
-                <div
-                  className="h-full rounded-full bg-emerald-400 transition-all duration-500"
-                  style={{ width: `${health.total > 0 ? Math.round((health.covered / health.total) * 100) : 0}%` }}
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-2 mt-3.5 text-[12px]">
-                <button
-                  onClick={() => setFilter('all')}
-                  className="flex items-center gap-1.5 rounded-xl bg-white/[0.06] hover:bg-white/10 px-2.5 py-2 text-left transition-colors"
-                >
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-300 flex-shrink-0" />
-                  <div className="min-w-0">
-                    <div className="font-bold text-white tabular-nums">{health.intact}</div>
-                    <div className="text-[11px] text-emerald-100/60">Intact</div>
+              {health.total === 0 ? (
+                <>
+                  <div className="text-[12px] font-semibold text-emerald-100/80 flex items-center gap-1.5 mb-2.5">
+                    <Feather className="w-3.5 h-3.5 text-emerald-300" /> How Finch works
                   </div>
-                </button>
-                <button
-                  onClick={() => setFilter(health.attention > 0 ? 'all' : 'needs-thesis')}
-                  className="flex items-center gap-1.5 rounded-xl bg-white/[0.06] hover:bg-white/10 px-2.5 py-2 text-left transition-colors"
-                >
-                  <AlertTriangle className={`w-3.5 h-3.5 flex-shrink-0 ${health.attention > 0 ? 'text-amber-300' : 'text-emerald-200/60'}`} />
-                  <div className="min-w-0">
-                    <div className="font-bold text-white tabular-nums">
-                      {health.attention > 0 ? health.attention : health.uncovered}
-                    </div>
-                    <div className="text-[11px] text-emerald-100/60">
-                      {health.attention > 0 ? 'Needs review' : 'No thesis'}
-                    </div>
+                  <ol className="space-y-2 text-[12.5px] text-emerald-50/85">
+                    <li className="flex items-start gap-2">
+                      <span className="w-4 h-4 rounded-full bg-emerald-400/20 text-emerald-200 text-[10.5px] font-bold flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
+                      <span>Add stocks below or sync a brokerage</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="w-4 h-4 rounded-full bg-emerald-400/20 text-emerald-200 text-[10.5px] font-bold flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
+                      <span>Write one line on why you own each name</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="w-4 h-4 rounded-full bg-emerald-400/20 text-emerald-200 text-[10.5px] font-bold flex items-center justify-center flex-shrink-0 mt-0.5">3</span>
+                      <span>Finch ignores noise and alerts when the story shifts</span>
+                    </li>
+                  </ol>
+                </>
+              ) : (
+                <>
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-[12px] font-semibold text-emerald-100/80 flex items-center gap-1.5">
+                      <Feather className="w-3.5 h-3.5 text-emerald-300" /> Thesis coverage
+                    </span>
+                    <button
+                      onClick={() => navigateTo({ type: 'portfolio', tab: 'book' })}
+                      className="text-[11.5px] font-semibold text-emerald-200/80 hover:text-white"
+                    >
+                      View all →
+                    </button>
                   </div>
-                </button>
-              </div>
 
-              {!loading && recap?.next_run?.run_at && (
-                <div className="mt-3 pt-3 border-t border-white/10 text-[11.5px] text-emerald-100/60 truncate">
-                  Next check: {recap.next_run.name.toLowerCase()} · {shortWhen(recap.next_run.run_at)}
-                </div>
+                  <div className="flex items-baseline gap-1.5 tabular-nums">
+                    <span className="text-[26px] font-bold text-white leading-none">{health.covered}</span>
+                    <span className="text-[13px] text-emerald-100/60">of {health.total} stock{health.total === 1 ? '' : 's'}</span>
+                  </div>
+
+                  <div className="h-1.5 rounded-full bg-white/10 overflow-hidden mt-2.5">
+                    <div
+                      className="h-full rounded-full bg-emerald-400 transition-all duration-500"
+                      style={{ width: `${Math.round((health.covered / health.total) * 100)}%` }}
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2 mt-3.5 text-[12px]">
+                    <button
+                      onClick={() => setFilter('all')}
+                      className="flex items-center gap-1.5 rounded-xl bg-white/[0.06] hover:bg-white/10 px-2.5 py-2 text-left transition-colors"
+                    >
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-300 flex-shrink-0" />
+                      <div className="min-w-0">
+                        <div className="font-bold text-white tabular-nums">{health.intact}</div>
+                        <div className="text-[11px] text-emerald-100/60">Intact</div>
+                      </div>
+                    </button>
+                    <button
+                      onClick={() => setFilter(health.attention > 0 ? 'all' : 'needs-thesis')}
+                      className="flex items-center gap-1.5 rounded-xl bg-white/[0.06] hover:bg-white/10 px-2.5 py-2 text-left transition-colors"
+                    >
+                      <AlertTriangle className={`w-3.5 h-3.5 flex-shrink-0 ${health.attention > 0 ? 'text-amber-300' : 'text-emerald-200/60'}`} />
+                      <div className="min-w-0">
+                        <div className="font-bold text-white tabular-nums">
+                          {health.attention > 0 ? health.attention : health.uncovered}
+                        </div>
+                        <div className="text-[11px] text-emerald-100/60">
+                          {health.attention > 0 ? 'Needs review' : 'No thesis'}
+                        </div>
+                      </div>
+                    </button>
+                  </div>
+
+                  {!loading && recap?.next_run?.run_at && (
+                    <div className="mt-3 pt-3 border-t border-white/10 text-[11.5px] text-emerald-100/60 truncate">
+                      Next check: {recap.next_run.name.toLowerCase()} · {shortWhen(recap.next_run.run_at)}
+                    </div>
+                  )}
+                </>
               )}
             </div>
           </div>
@@ -579,7 +617,7 @@ export default function ProactiveHome() {
             <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3.5 border-b border-stone-100">
               <div className="flex items-center gap-2 flex-wrap">
                 <h2 className="text-[15px] font-bold text-stone-900 mr-1">Your stocks</h2>
-                {([
+                {mySymbols.size > 0 && ([
                   ['all', `All (${mySymbols.size})`],
                   ...(owned.length > 0 ? [['held', `Held (${owned.length})`]] : []),
                   ['needs-thesis', `No thesis (${health.uncovered})`],
@@ -701,9 +739,16 @@ export default function ProactiveHome() {
                             <span className="text-[12.5px] text-stone-600 truncate">{row.thesis.why}</span>
                           </div>
                         ) : (
-                          <span className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-emerald-700 group-hover:underline">
+                          <button
+                            type="button"
+                            onClick={e => {
+                              e.stopPropagation();
+                              setThesisTarget({ symbol: row.symbol, held: row.held });
+                            }}
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-[12px] font-bold text-emerald-700 transition-colors"
+                          >
                             <Feather className="w-3 h-3" /> Write thesis
-                          </span>
+                          </button>
                         )}
                       </div>
 
@@ -892,6 +937,16 @@ export default function ProactiveHome() {
           </aside>
         </div>
       </div>
+
+      {thesisTarget && (
+        <ThesisModal
+          symbol={thesisTarget.symbol}
+          held={thesisTarget.held}
+          existing={thesisTarget.existing}
+          onClose={() => setThesisTarget(null)}
+          onSaved={handleThesisSaved}
+        />
+      )}
     </div>
   );
 }

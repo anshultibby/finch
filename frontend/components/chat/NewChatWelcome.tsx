@@ -77,29 +77,29 @@ export default function NewChatWelcome({ onSendMessage, disabled = false, prefil
     return [
       {
         icon: TrendingUp,
-        label: hasHoldings ? 'Book check' : 'Watchlist check',
+        title: hasHoldings ? 'What changed in my portfolio this week?' : 'What changed across my watchlist this week?',
         prompt: hasHoldings
           ? 'What changed in my portfolio this week — separate routine noise from real narrative shifts, and tell me what deserves attention.'
           : 'What changed across my watchlist this week — separate routine noise from real narrative shifts.',
       },
       {
         icon: Feather,
-        label: `Write ${s} thesis`,
+        title: `Help me write my thesis on ${s}`,
         prompt: `Help me write my thesis on ${s} — why I own or watch it and a concrete, checkable trigger that would make me wrong.`,
       },
       {
         icon: Scale,
-        label: `Bull vs. bear · ${s}`,
+        title: `Bull vs. bear case on ${s} — pick a side`,
         prompt: `Give me the strongest bull case and bear case on ${s}, backed by numbers from the financials — and pick a side.`,
       },
       {
         icon: FileText,
-        label: `Read ${s} 10-K`,
+        title: `Read ${s}’s latest 10-K for risks and footnotes`,
         prompt: `Read ${s}'s latest 10-K and tell me what changed vs. last year, the 3 biggest risks, and anything buried in the footnotes.`,
       },
       {
         icon: LineChart,
-        label: 'Screen stocks',
+        title: 'Screen for profitable 20%+ revenue growers',
         prompt: 'Find profitable mid-to-large cap software companies growing revenue over 20% with expanding margins.',
       },
     ];
@@ -312,9 +312,9 @@ export default function NewChatWelcome({ onSendMessage, disabled = false, prefil
         <div className="mt-5">
           <div className="text-[12px] font-bold uppercase tracking-wider text-stone-400 mb-2">Try asking</div>
           <div className="bg-white border border-stone-200/80 rounded-2xl overflow-hidden divide-y divide-stone-100">
-            {suggestions.map(({ icon: Icon, label, prompt }) => (
+            {suggestions.map(({ icon: Icon, title, prompt }) => (
               <button
-                key={label}
+                key={title}
                 onClick={() => !disabled && onSendMessage(prompt)}
                 disabled={disabled}
                 className="group w-full flex items-center gap-3 text-left px-4 py-3 hover:bg-stone-50 transition-colors disabled:opacity-50"
@@ -323,7 +323,7 @@ export default function NewChatWelcome({ onSendMessage, disabled = false, prefil
                   <Icon className="w-3.5 h-3.5" strokeWidth={2} />
                 </span>
                 <div className="flex-1 min-w-0">
-                  <span className="text-[13.5px] text-stone-800 group-hover:text-stone-950 block truncate">{prompt}</span>
+                  <span className="text-[14px] font-medium text-stone-800 group-hover:text-stone-950 block">{title}</span>
                 </div>
                 <ArrowUpRight className="w-4 h-4 text-stone-300 group-hover:text-emerald-600 flex-shrink-0 transition-colors" />
               </button>

@@ -19,6 +19,7 @@ import { syncBadgeCount } from '@/lib/pushNotifications';
 import { COLORS, formatCurrency, formatPct } from '@/lib/constants';
 import FinchLogo from '@/components/FinchLogo';
 import AskBar from '@/components/chat/AskBar';
+import ThesisModal from '@/components/insights/ThesisModal';
 import { Skeleton } from '@/components/ui/Skeleton';
 
 // ── Today (Home) ─────────────────────────────────────────────────────────────
@@ -118,6 +119,20 @@ export default function HomeScreen() {
   const [pulse, setPulse] = useState<Record<string, any>>({});
   const [quotes, setQuotes] = useState<Record<string, QuoteRow>>({});
   const [filter, setFilter] = useState<StockFilter>('all');
+  const [thesisTarget, setThesisTarget] = useState<{ symbol?: string; held?: boolean; existing?: Thesis | null } | null>(null);
+
+  const handleThesisSaved = useCallback((saved: Thesis) => {
+    setTheses(prev => {
+      const sym = saved.symbol.toUpperCase();
+      const idx = prev.findIndex(t => t.symbol.toUpperCase() === sym);
+      if (idx >= 0) {
+        const next = [...prev];
+        next[idx] = saved;
+        return next;
+      }
+      return [saved, ...prev];
+    });
+  }, []);
 
   const fetchQuotesFor = useCallback((syms: string[]) => {
     if (!syms.length) return;
@@ -325,7 +340,7 @@ export default function HomeScreen() {
           ? 'Write one line on why, and what would make you sell. Every alert on it gets judged against your words.'
           : 'Write one line on why, and what would make you buy. Every alert on it gets judged against your words.',
         cta: 'Write thesis',
-        onPress: () => router.push(`/stock/${firstUncovered}`),
+        onPress: () => setThesisTarget({ symbol: firstUncovered.toUpperCase(), held: !!heldUncovered }),
       });
     }
     return items.slice(0, 3);
@@ -531,10 +546,15 @@ export default function HomeScreen() {
                           {r.thesis ? (
                             <Text style={styles.thesisLine} numberOfLines={1}>{r.thesis.why}</Text>
                           ) : (
-                            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 2 }}>
+                            <TouchableOpacity
+                              onPress={() => setThesisTarget({ symbol: r.symbol, held: r.held })}
+                              hitSlop={{ top: 6, bottom: 6, left: 4, right: 12 }}
+                              style={{ flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 3, alignSelf: 'flex-start', backgroundColor: '#ecfdf5', paddingHorizontal: 8, paddingVertical: 2, borderRadius: 999 }}
+                              activeOpacity={0.7}
+                            >
                               <Feather size={11} color="#047857" />
                               <Text style={styles.writeThesis}>Write thesis</Text>
-                            </View>
+                            </TouchableOpacity>
                           )}
                         </View>
                         <View style={{ alignItems: 'flex-end', marginLeft: 10 }}>
@@ -606,6 +626,15 @@ export default function HomeScreen() {
 
         <AskBar placeholder="Ask Finch about your holdings or a thesis…" />
       </KeyboardAvoidingView>
+
+      <ThesisModal
+        visible={!!thesisTarget}
+        symbol={thesisTarget?.symbol}
+        held={thesisTarget?.held}
+        existing={thesisTarget?.existing}
+        onClose={() => setThesisTarget(null)}
+        onSaved={handleThesisSaved}
+      />
     </SafeAreaView>
   );
 }

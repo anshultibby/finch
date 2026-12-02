@@ -16,6 +16,7 @@ import type { PortfolioResponse, Brokerage } from '@/lib/types';
 import { usePendingTrades } from '@/hooks/usePendingTrades';
 import PageHeader from '@/components/ui/PageHeader';
 import TickerLogo from '@/components/ui/TickerLogo';
+import ThesisModal from '@/components/insights/ThesisModal';
 import WatchlistImportModal from '@/components/home/WatchlistImportModal';
 import CalendarPanel from './CalendarPanel';
 import TraderPanel from './TraderPanel';
@@ -50,6 +51,20 @@ export default function PortfolioWatchPanel({ initialTab = 'book' }: { initialTa
   const [owned, setOwned] = useState<string[]>([]);
   const [addSymbol, setAddSymbol] = useState('');
   const [showImport, setShowImport] = useState(false);
+  const [thesisTarget, setThesisTarget] = useState<{ symbol?: string; held?: boolean; existing?: Thesis | null } | null>(null);
+
+  const handleThesisSaved = useCallback((saved: Thesis) => {
+    setTheses(prev => {
+      const sym = saved.symbol.toUpperCase();
+      const idx = prev.findIndex(t => t.symbol.toUpperCase() === sym);
+      if (idx >= 0) {
+        const next = [...prev];
+        next[idx] = saved;
+        return next;
+      }
+      return [saved, ...prev];
+    });
+  }, []);
 
   // SnapTrade connect flow
   const [showBrokerPicker, setShowBrokerPicker] = useState(false);
@@ -219,14 +234,12 @@ export default function PortfolioWatchPanel({ initialTab = 'book' }: { initialTa
                   <Sparkles className="w-3.5 h-3.5 text-emerald-600" /> Review my book
                 </button>
               )}
-              {hasBrokerage === false && (
-                <button
-                  onClick={openBrokerPicker}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 text-[13px] font-semibold transition-colors"
-                >
-                  <Link2 className="w-3.5 h-3.5" /> Connect brokerage
-                </button>
-              )}
+              <button
+                onClick={() => setThesisTarget({})}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-stone-900 text-white hover:bg-stone-800 text-[13px] font-semibold transition-colors"
+              >
+                <Feather className="w-3.5 h-3.5" /> Add thesis
+              </button>
             </div>
           </div>
 
@@ -346,10 +359,13 @@ export default function PortfolioWatchPanel({ initialTab = 'book' }: { initialTa
                           const gl = p.gain_loss || 0;
                           const glPct = p.gain_loss_percent || 0;
                           return (
-                            <button
+                            <div
                               key={`${sym}-${i}`}
                               onClick={() => openStock(sym)}
-                              className={ui.row}
+                              role="button"
+                              tabIndex={0}
+                              onKeyDown={e => e.key === 'Enter' && openStock(sym)}
+                              className={`${ui.row} cursor-pointer`}
                             >
                               <TickerLogo symbol={sym} size={30} />
                               <div className="w-28 flex-shrink-0 min-w-0">
@@ -372,9 +388,16 @@ export default function PortfolioWatchPanel({ initialTab = 'book' }: { initialTa
                                     <span className="text-[12.5px] text-stone-500 truncate">{t.why}</span>
                                   </div>
                                 ) : (
-                                  <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-emerald-700">
+                                  <button
+                                    type="button"
+                                    onClick={e => {
+                                      e.stopPropagation();
+                                      setThesisTarget({ symbol: sym, held: true });
+                                    }}
+                                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-[12px] font-bold text-emerald-700 transition-colors"
+                                  >
                                     <Feather className="w-3 h-3" /> Add thesis
-                                  </span>
+                                  </button>
                                 )}
                               </div>
                               <div className="text-right flex-shrink-0 tabular-nums">
@@ -383,7 +406,7 @@ export default function PortfolioWatchPanel({ initialTab = 'book' }: { initialTa
                                   {gl >= 0 ? '+' : ''}{fmtUsd(gl)} ({fmtPct(glPct)})
                                 </div>
                               </div>
-                            </button>
+                            </div>
                           );
                         })}
                         {positions.length > 12 && (
@@ -404,10 +427,26 @@ export default function PortfolioWatchPanel({ initialTab = 'book' }: { initialTa
 
               {/* Theses */}
               <section>
-                <h2 className="text-[15px] font-bold text-stone-900 mb-2.5">Your theses</h2>
+                <div className="flex items-center justify-between mb-2.5">
+                  <h2 className="text-[15px] font-bold text-stone-900">Your theses</h2>
+                  <button
+                    onClick={() => setThesisTarget({})}
+                    className="inline-flex items-center gap-1 text-[12.5px] font-bold text-emerald-700 hover:underline"
+                  >
+                    <Plus className="w-3.5 h-3.5" /> Add thesis
+                  </button>
+                </div>
                 {theses.length === 0 ? (
-                  <div className={`${ui.card} p-4 text-[13.5px] text-stone-500`}>
-                    Write down why you own or watch each stock and what would make you sell. Finch judges every move, earnings report, and news item against your words.
+                  <div className={`${ui.card} p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3`}>
+                    <p className="text-[13.5px] text-stone-500">
+                      Write down why you own or watch each stock and what would make you sell. Finch judges every move, earnings report, and news item against your words.
+                    </p>
+                    <button
+                      onClick={() => setThesisTarget({})}
+                      className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-800 hover:bg-emerald-100 text-[13px] font-bold transition-colors"
+                    >
+                      <Feather className="w-3.5 h-3.5 text-emerald-600" /> Write first thesis
+                    </button>
                   </div>
                 ) : (
                   <div className={`${ui.card} overflow-hidden mb-2.5`}>
@@ -453,7 +492,11 @@ export default function PortfolioWatchPanel({ initialTab = 'book' }: { initialTa
                       <p className="text-[12.5px] text-stone-500 mb-1.5">No thesis yet — click to write one:</p>
                       <div className="flex flex-wrap gap-1.5">
                         {uncovered.slice(0, 12).map(sym => (
-                          <button key={sym} onClick={() => openStock(sym)} className={`${ui.chip} ${ui.chipOff} font-bold`}>
+                          <button
+                            key={sym}
+                            onClick={() => setThesisTarget({ symbol: sym, held: owned.includes(sym) })}
+                            className={`${ui.chip} ${ui.chipOff} font-bold`}
+                          >
                             + {sym}{owned.includes(sym) ? ' · held' : ''}
                           </button>
                         ))}
@@ -670,6 +713,16 @@ export default function PortfolioWatchPanel({ initialTab = 'book' }: { initialTa
             </div>
           </div>
         </div>
+      )}
+
+      {thesisTarget && (
+        <ThesisModal
+          symbol={thesisTarget.symbol}
+          held={thesisTarget.held}
+          existing={thesisTarget.existing}
+          onClose={() => setThesisTarget(null)}
+          onSaved={handleThesisSaved}
+        />
       )}
 
       <SnapTradeReact
