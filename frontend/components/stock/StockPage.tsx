@@ -109,15 +109,13 @@ function NewsCard({ item }: { item: any }) {
 
 // ─── Main ────────────────────────────────────────────────────────────────────
 
-type StockTab = 'overview' | 'earnings' | 'financials' | 'news' | 'related' | 'analysis' | 'trades';
-const STOCK_TABS: { key: StockTab; label: string }[] = [
+type StockTab = 'overview' | 'financials' | 'earnings' | 'analysis' | 'news' | 'trades';
+const BASE_STOCK_TABS: { key: StockTab; label: string }[] = [
   { key: 'overview', label: 'Overview' },
-  { key: 'earnings', label: 'Earnings' },
   { key: 'financials', label: 'Financials' },
-  { key: 'news', label: 'News' },
-  { key: 'related', label: 'Related' },
+  { key: 'earnings', label: 'Earnings' },
   { key: 'analysis', label: 'Analysis' },
-  { key: 'trades', label: 'Trades' },
+  { key: 'news', label: 'News' },
 ];
 
 type FinancialStatement = 'key-stats' | 'income-statement' | 'balance-sheet' | 'cash-flow' | 'ratios';
@@ -744,8 +742,9 @@ export default function StockPage({ symbol, initialTab }: { symbol: string; init
   const [hoverPct, setHoverPct] = useState<number | null>(null);
   const [periodPct, setPeriodPct] = useState<number | null>(null);
   const [chartDays, setChartDays] = useState(1);
+  const validTabs: StockTab[] = ['overview', 'financials', 'earnings', 'analysis', 'news', 'trades'];
   const [activeTab, setActiveTab] = useState<StockTab>(
-    (initialTab && STOCK_TABS.some(t => t.key === initialTab) ? initialTab : 'overview') as StockTab
+    (initialTab && validTabs.includes(initialTab as StockTab) ? initialTab : 'overview') as StockTab
   );
   const [analyst, setAnalyst] = useState<any>(null);
   const [earningsHistory, setEarningsHistory] = useState<any[]>([]);
@@ -755,7 +754,7 @@ export default function StockPage({ symbol, initialTab }: { symbol: string; init
   const [expandedNote, setExpandedNote] = useState<string | null>(null);
 
   useEffect(() => {
-    if (initialTab && STOCK_TABS.some(t => t.key === initialTab)) {
+    if (initialTab && validTabs.includes(initialTab as StockTab)) {
       setActiveTab(initialTab as StockTab);
     }
   }, [initialTab, symbol]);
@@ -850,25 +849,34 @@ export default function StockPage({ symbol, initialTab }: { symbol: string; init
               <div className="text-xs text-gray-400">{symbol}{profile?.exchange ? ` · ${profile.exchange}` : ''}</div>
             </div>
           </div>
-          <button onClick={async () => {
-            if (!user || watchlistLoading) return;
-            setWatchlistLoading(true);
-            try {
-              if (watchlisted) { await watchlistApi.removeSymbol(user.id, symbol); setWatchlisted(false); }
-              else { await watchlistApi.addSymbol(user.id, symbol); setWatchlisted(true); }
-            } catch {} finally { setWatchlistLoading(false); }
-          }}
-            className={`p-2 rounded-lg transition-colors ${watchlisted ? 'text-amber-500' : 'text-gray-300 hover:text-gray-500'}`}>
-            <svg className="w-5 h-5" fill={watchlisted ? 'currentColor' : 'none'} stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z" />
-            </svg>
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => openChatAbout(symbol, `Walk me through ${symbol} right now — what matters most for a long-term investor?`, { page: 'stock', symbol, name })}
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-xs font-bold transition-colors"
+            >
+              Ask Finch
+            </button>
+            <button onClick={async () => {
+              if (!user || watchlistLoading) return;
+              setWatchlistLoading(true);
+              try {
+                if (watchlisted) { await watchlistApi.removeSymbol(user.id, symbol); setWatchlisted(false); }
+                else { await watchlistApi.addSymbol(user.id, symbol); setWatchlisted(true); }
+              } catch {} finally { setWatchlistLoading(false); }
+            }}
+              title={watchlisted ? 'Remove from watchlist' : 'Add to watchlist'}
+              className={`p-2 rounded-lg transition-colors ${watchlisted ? 'text-amber-500' : 'text-gray-300 hover:text-gray-500'}`}>
+              <svg className="w-5 h-5" fill={watchlisted ? 'currentColor' : 'none'} stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z" />
+              </svg>
+            </button>
+          </div>
         </div>
 
-        {/* Tab bar — below name, spans full width */}
+        {/* Tab bar — 5 core tabs; Trades shown only when held or explicitly opened */}
         <div className="border-b border-gray-200">
           <nav className="flex gap-6 -mb-px overflow-x-auto scrollbar-hide">
-            {STOCK_TABS.map(tab => (
+            {[...BASE_STOCK_TABS, ...(position || activeTab === 'trades' ? [{ key: 'trades' as StockTab, label: 'Trades' }] : [])].map(tab => (
               <button key={tab.key} onClick={() => setActiveTab(tab.key)}
                 className={`whitespace-nowrap py-2.5 text-sm font-medium border-b-2 transition-colors ${
                   activeTab === tab.key
@@ -1077,6 +1085,33 @@ export default function StockPage({ symbol, initialTab }: { symbol: string; init
                 </div>
               )}
 
+              {/* Related Peers — folded into Overview to eliminate a sparse extra tab */}
+              {peers.length > 0 && (
+                <div className="mb-5">
+                  <div className="text-base font-bold text-gray-900 mb-3">Peers</div>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                    {peers.map(p => (
+                      <button key={p.symbol} onClick={() => openStock(p.symbol)}
+                        className="text-left rounded-xl border border-gray-200 hover:border-emerald-300 hover:bg-emerald-50/30 p-3 transition-colors">
+                        <div className="flex items-center gap-2 mb-1.5">
+                          <TickerLogo symbol={p.symbol} size={26} />
+                          <div className="min-w-0">
+                            <div className="text-sm font-bold text-gray-900">{p.symbol}</div>
+                            {p.name && <div className="text-xs text-gray-400 truncate">{p.name}</div>}
+                          </div>
+                        </div>
+                        <div className="flex items-baseline justify-between gap-2">
+                          <span className="text-sm font-semibold text-gray-900 tabular-nums">{p.price != null ? fmt(p.price, symbol) : '--'}</span>
+                          {p.marketCap != null && (
+                            <span className="text-xs font-medium text-gray-400 tabular-nums">{fmtB(p.marketCap, symbol)}</span>
+                          )}
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
             </>
           )}
 
@@ -1105,35 +1140,6 @@ export default function StockPage({ symbol, initialTab }: { symbol: string; init
                 </>
               ) : (
                 <div className="text-sm text-gray-400 py-8 text-center">No recent news</div>
-              )}
-            </div>
-          )}
-
-          {activeTab === 'related' && (
-            <div className="mb-5">
-              {peers.length > 0 ? (
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                  {peers.map(p => (
-                    <button key={p.symbol} onClick={() => openStock(p.symbol)}
-                      className="text-left rounded-xl border border-gray-200 hover:border-emerald-300 hover:bg-emerald-50/30 p-3 hover-lift">
-                      <div className="flex items-center gap-2 mb-1.5">
-                        <TickerLogo symbol={p.symbol} size={28} />
-                        <div className="min-w-0">
-                          <div className="text-sm font-bold text-gray-900">{p.symbol}</div>
-                          {p.name && <div className="text-xs text-gray-400 truncate">{p.name}</div>}
-                        </div>
-                      </div>
-                      <div className="flex items-baseline justify-between gap-2">
-                        <span className="text-sm font-semibold text-gray-900 tabular-nums">{p.price != null ? fmt(p.price, symbol) : '--'}</span>
-                        {p.marketCap != null && (
-                          <span className="text-xs font-medium text-gray-400 tabular-nums">{fmtB(p.marketCap, symbol)}</span>
-                        )}
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              ) : (
-                <div className="text-sm text-gray-400 py-8 text-center">No related stocks found</div>
               )}
             </div>
           )}

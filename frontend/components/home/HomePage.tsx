@@ -1682,208 +1682,112 @@ export default function HomePage() {
     );
   }
 
+  // Filter out leveraged/inverse ETFs and penny tickers so Top Movers shows
+  // real equities instead of 2x/3x daily-target noise.
+  const isCleanEquity = (item: any) => {
+    const price = Number(item?.price ?? 0);
+    const name = String(item?.name || '').toLowerCase();
+    if (price < 5) return false;
+    if (/\b(2x|3x|daily|ultra|short|inverse|leveraged|graniteshares|defiance|direxion|proshares|yieldmax)\b/.test(name)) return false;
+    return true;
+  };
+
+  const cleanGainers = movers.gainers.filter(isCleanEquity);
+  const cleanLosers = movers.losers.filter(isCleanEquity);
+
   return (
-    <div className="flex flex-col h-full bg-white">
-      {/* ── Top Nav Bar ─────────────────────────────────────────────── */}
-      <TopNavBar market={market} onMarketChange={setMarket} activeTab={activeTab} onTabChange={handleTabChange} />
+    <div className="flex flex-col h-full bg-[#fafaf9]">
+      {/* Clean Markets Header — US/India switcher only (Portfolio, Earnings, Watchlist live in Portfolio) */}
+      <div className="shrink-0 border-b border-stone-200/80 bg-white px-5">
+        <div className="max-w-5xl mx-auto flex items-center justify-between h-12">
+          <div className="flex items-center gap-4">
+            <MarketDropdown market={market} onChange={setMarket} />
+            <span className="text-xs text-stone-400 hidden sm:inline">Broad market context &amp; headlines</span>
+          </div>
+          <button
+            onClick={() => openChatWithPrompt('Give me a concise market overview: major indices, sector leadership, rates/macro drivers, and what matters for equity investors today.', 'Market overview')}
+            className="text-xs font-semibold text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-full transition-colors"
+          >
+            Ask Finch for market recap →
+          </button>
+        </div>
+      </div>
 
-      <div className="flex flex-1 min-h-0">
-          {/* ── Left: Main Content ─────────────────────────────────────── */}
-          <div className="flex-1 min-w-0 px-5 pt-4 overflow-y-auto flex flex-col">
-            {activeTab === 'markets' && (
-              <>
-                {/* The briefing block — the agent accounts for itself (ledger,
-                    approvals) and tells the story of the user's day (digest)
-                    before any generic market data. */}
-                <WhileYouWereGone hasBrokerage={hasBrokerage} onConnect={openConnectModal} />
-                <TodayDigest userId={user!.id} onSelectSymbol={openStock} className="mb-6" />
-
-                {/* Top Assets — 2x2 grid */}
-                <div className="mb-6">
-                  <h2 className="text-sm font-semibold text-gray-900 mb-3">Top Assets</h2>
-                  {marketsError ? (
-                    <DataError message="Couldn't load market data" onRetry={loadMarkets} />
-                  ) : (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      {indices.map(idx => (
-                        <IndexCard
-                          key={idx.symbol}
-                          symbol={idx.symbol}
-                          label={idx.label}
-                          quote={indexQuotes[idx.symbol]}
-                          onClick={() => openStock((idx as any).navSymbol || idx.symbol)}
-                        />
-                      ))}
-                    </div>
-                  )}
-                </div>
-
-                {/* Market movers — compact horizontal list */}
-                {movers.gainers.length > 0 && market === 'us' && (
-                  <div className="mb-6">
-                    <h2 className="text-sm font-semibold text-gray-900 mb-3">Top Movers</h2>
-                    <div className="flex gap-2 overflow-x-auto scrollbar-none pb-1">
-                      {movers.gainers.slice(0, 6).map((item, i) => {
-                        const isUp = (item.changesPercentage || 0) >= 0;
-                        return (
-                          <button key={i} onClick={() => openStock(item.symbol)}
-                            className="flex-shrink-0 flex items-center gap-2 px-3 py-2 rounded-xl border border-gray-100 hover:border-gray-200 transition-all bg-white">
-                            <span className="text-sm font-bold text-gray-900">{item.symbol}</span>
-                            <span className={`text-xs font-semibold tabular-nums ${isUp ? 'text-emerald-600' : 'text-red-500'}`}>
-                              {fmtPct(item.changesPercentage || 0)}
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
-
-                {/* Market Summary / News */}
-                <MarketSummarySection news={news} onStockClick={openStock} />
-              </>
+      <div className="flex-1 min-h-0 overflow-y-auto">
+        <div className="max-w-5xl mx-auto px-5 py-6">
+          {/* Major Indices — 2x2 grid */}
+          <div className="mb-7">
+            <h2 className="text-[15px] font-bold text-stone-900 mb-3">Indices</h2>
+            {marketsError ? (
+              <DataError message="Couldn't load market data" onRetry={loadMarkets} />
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                {indices.map(idx => (
+                  <IndexCard
+                    key={idx.symbol}
+                    symbol={idx.symbol}
+                    label={idx.label}
+                    quote={indexQuotes[idx.symbol]}
+                    onClick={() => openStock((idx as any).navSymbol || idx.symbol)}
+                  />
+                ))}
+              </div>
             )}
-
-            {activeTab === 'earnings' && (
-              <EarningsCalendar onStockClick={(s) => openStock(s, 'earnings')} market={market} />
-            )}
-
-            {activeTab === 'watchlist' && (
-              <WatchlistTabView
-                userId={user!.id}
-                onStockClick={openStock}
-              />
-            )}
-
-            {activeTab === 'portfolio' && (
-              <PortfolioTabView
-                userId={user!.id}
-                externalPortfolio={externalPortfolio}
-                hasBrokerage={hasBrokerage}
-                onStockClick={openStock}
-                selectedAccountId={selectedAccountId}
-                onClearAccount={() => setSelectedAccountId(null)}
-                onSelectAccount={setSelectedAccountId}
-                onConnect={openConnectModal}
-              />
-            )}
-
-            {activeTab === 'agent' && (
-              <AgentTabView userId={user!.id} onStockClick={openStock} />
-            )}
-
-            <div className="flex-grow" />
-
-            {/* ── Bottom Chat Bar ──────────────────────────────────────── */}
-            <div className="sticky bottom-0 z-10 px-3 sm:px-4 pt-6 pb-1 bg-gradient-to-t from-white via-white/95 to-transparent">
-              <ChatInput
-                onSimpleSend={handleChatSend}
-                placeholder="Ask about stocks, portfolio, markets..."
-              />
-            </div>
           </div>
 
-          {/* ── Right: Sidebar ──────────────────────────────────────────── */}
-          <div className="hidden lg:block w-[340px] border-l border-gray-100 overflow-y-auto flex-shrink-0 pr-2">
-            {/* Accounts */}
-            <AccountsSidebar
-              hasBrokerage={hasBrokerage}
-              externalPortfolio={externalPortfolio}
-              onConnect={openConnectModal}
-              onDisconnect={handleDisconnectAccount}
-              onViewPortfolio={() => { setSelectedAccountId(null); setActiveTab('portfolio'); }}
-              onSelectAccount={(id) => { setSelectedAccountId(id); setActiveTab('portfolio'); }}
-              selectedAccountId={selectedAccountId}
-            />
-
-            {/* Robinhood agentic trading account */}
-            <div className="px-5 pb-5">
-              <RobinhoodAgentCard onView={() => setActiveTab('agent')} />
-            </div>
-
-            {/* Watchlist — hide when watchlist tab is active to avoid duplication */}
-            {activeTab !== 'watchlist' && (
-            <div className="p-4 border-b border-gray-100">
-              <div className="flex items-center justify-between mb-2">
-                <h2 className="text-sm font-semibold text-gray-900">Watchlist</h2>
-                <button onClick={() => setActiveTab('watchlist')}
-                  className="text-xs text-gray-400 hover:text-gray-600 transition-colors">
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M10.5 6h9.75M10.5 6a1.5 1.5 0 1 1-3 0m3 0a1.5 1.5 0 1 0-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-9.75 0h9.75" />
-                  </svg>
-                </button>
-              </div>
-
-              {watchlist.length > 0 ? (
-                <div className="-mx-4">
-                  {watchlist.slice(0, 8).map((item, i) => (
-                    <WatchlistItem key={item.symbol || i} item={item} onClick={() => openStock(item.symbol)} />
-                  ))}
-                  {watchlist.length > 8 && (
-                    <button onClick={() => setActiveTab('watchlist')}
-                      className="w-full py-2 text-xs text-gray-400 hover:text-gray-600 text-center transition-colors">
-                      View all ({watchlist.length})
-                    </button>
-                  )}
+          {/* Filtered Market Movers (Gainers & Losers) */}
+          {(cleanGainers.length > 0 || cleanLosers.length > 0) && market === 'us' && (
+            <div className="mb-7 grid grid-cols-1 md:grid-cols-2 gap-4">
+              {cleanGainers.length > 0 && (
+                <div className="bg-white border border-stone-200/80 rounded-2xl p-4">
+                  <h2 className="text-[14px] font-bold text-stone-900 mb-2.5">Notable gainers</h2>
+                  <div className="divide-y divide-stone-100">
+                    {cleanGainers.slice(0, 5).map((item, i) => (
+                      <button key={i} onClick={() => openStock(item.symbol)}
+                        className="w-full flex items-center gap-3 py-2 text-left hover:bg-stone-50 rounded-lg px-1.5 -mx-1.5 transition-colors">
+                        <TickerLogo symbol={item.symbol} size={26} />
+                        <div className="flex-1 min-w-0">
+                          <div className="text-[13.5px] font-bold text-stone-900">{item.symbol}</div>
+                          <div className="text-[12px] text-stone-400 truncate">{item.name}</div>
+                        </div>
+                        <div className="text-right tabular-nums">
+                          <div className="text-[13px] font-semibold text-stone-900">{fmt(item.price || 0, item.symbol)}</div>
+                          <div className="text-[12px] font-semibold text-emerald-600">{fmtPct(item.changesPercentage || 0)}</div>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
                 </div>
-              ) : (
-                <div className="text-center py-6">
-                  <div className="text-xs text-gray-400 mb-2">No stocks in watchlist</div>
-                  <button onClick={() => setActiveTab('watchlist')}
-                    className="text-xs font-medium text-gray-600 hover:text-gray-900 transition-colors">
-                    Add stocks
-                  </button>
+              )}
+              {cleanLosers.length > 0 && (
+                <div className="bg-white border border-stone-200/80 rounded-2xl p-4">
+                  <h2 className="text-[14px] font-bold text-stone-900 mb-2.5">Notable decliners</h2>
+                  <div className="divide-y divide-stone-100">
+                    {cleanLosers.slice(0, 5).map((item, i) => (
+                      <button key={i} onClick={() => openStock(item.symbol)}
+                        className="w-full flex items-center gap-3 py-2 text-left hover:bg-stone-50 rounded-lg px-1.5 -mx-1.5 transition-colors">
+                        <TickerLogo symbol={item.symbol} size={26} />
+                        <div className="flex-1 min-w-0">
+                          <div className="text-[13.5px] font-bold text-stone-900">{item.symbol}</div>
+                          <div className="text-[12px] text-stone-400 truncate">{item.name}</div>
+                        </div>
+                        <div className="text-right tabular-nums">
+                          <div className="text-[13px] font-semibold text-stone-900">{fmt(item.price || 0, item.symbol)}</div>
+                          <div className="text-[12px] font-semibold text-rose-500">{fmtPct(item.changesPercentage || 0)}</div>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
                 </div>
               )}
             </div>
-            )}
+          )}
 
-            {/* Quick Actions */}
-            <div className="p-4">
-              <h2 className="text-sm font-semibold text-gray-900 mb-3">Quick Actions</h2>
-              <div className="space-y-2">
-                {hasBrokerage && (
-                  <button onClick={() => openChatWithPrompt('Review my recent trades — pull them into a table and help me pick one to dig into.', 'Review my trades')}
-                    className="w-full flex items-center gap-2 px-3 py-2.5 rounded-xl border border-gray-100 hover:border-gray-200 hover:bg-gray-50 transition-all text-left text-sm text-gray-700">
-                    <svg className="w-4 h-4 text-amber-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25m18 0A2.25 2.25 0 0 0 18.75 3H5.25A2.25 2.25 0 0 0 3 5.25m18 0V12a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 12V5.25" />
-                    </svg>
-                    Review my trades
-                  </button>
-                )}
-                {hasBrokerage && (
-                  <button onClick={() => openChatWithPrompt(PORTFOLIO_REVIEW_PROMPT, 'Review my portfolio')}
-                    className="w-full flex items-center gap-2 px-3 py-2.5 rounded-xl border border-gray-100 hover:border-gray-200 hover:bg-gray-50 transition-all text-left text-sm text-gray-700">
-                    <svg className="w-4 h-4 text-violet-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" />
-                    </svg>
-                    Review portfolio
-                  </button>
-                )}
-                <button onClick={() => openChatWithPrompt('Show me trading strategies I could try, and help me adopt one for my goal.', 'Explore strategies')}
-                  className="w-full flex items-center gap-2 px-3 py-2.5 rounded-xl border border-gray-100 hover:border-gray-200 hover:bg-gray-50 transition-all text-left text-sm text-gray-700">
-                  <svg className="w-4 h-4 text-indigo-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
-                  </svg>
-                  Explore strategies
-                </button>
-                <button onClick={() => openChatWithPrompt('What are the top stock picks for today? Analyze current market conditions and suggest 3-5 actionable trades.', 'Find trades')}
-                  className="w-full flex items-center gap-2 px-3 py-2.5 rounded-xl border border-gray-100 hover:border-gray-200 hover:bg-gray-50 transition-all text-left text-sm text-gray-700">
-                  <svg className="w-4 h-4 text-emerald-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941" />
-                  </svg>
-                  Find trade ideas
-                </button>
-                <button onClick={() => openChatWithPrompt('Give me a market overview. What are the major indices doing? Any notable earnings, economic data, or news moving the market today?', 'Market overview')}
-                  className="w-full flex items-center gap-2 px-3 py-2.5 rounded-xl border border-gray-100 hover:border-gray-200 hover:bg-gray-50 transition-all text-left text-sm text-gray-700">
-                  <svg className="w-4 h-4 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-1.605.42-3.113 1.157-4.418" />
-                  </svg>
-                  Market overview
-                </button>
-              </div>
-            </div>
+          {/* Market Headlines */}
+          <div className="bg-white border border-stone-200/80 rounded-2xl p-5">
+            <MarketSummarySection news={news} onStockClick={openStock} />
           </div>
+        </div>
       </div>
 
       {showConnectModal && <HomeConnectModal

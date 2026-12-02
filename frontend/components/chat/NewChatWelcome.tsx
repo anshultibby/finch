@@ -1,9 +1,12 @@
 'use client';
 
-import React, { useState, KeyboardEvent, useRef, useEffect, DragEvent } from 'react';
-import { TrendingUp, Scale, Landmark, Trophy, Search, LineChart, Plus, X, FileText, Loader2 } from 'lucide-react';
+import React, { useState, KeyboardEvent, useRef, useEffect, DragEvent, useMemo } from 'react';
+import {
+  TrendingUp, Scale, Feather, FileText, LineChart, Plus, X, Loader2, ArrowUpRight, Sparkles,
+} from 'lucide-react';
 import type { ModelOption, ImageAttachment, FileAttachment } from '@/lib/types';
-import { chatFilesApi } from '@/lib/api';
+import { chatFilesApi, ideasApi, thesesApi, watchlistApi, type TradeIdea } from '@/lib/api';
+import { useAuth } from '@/contexts/AuthContext';
 import ModelPicker from './ModelPicker';
 
 interface NewChatWelcomeProps {
@@ -16,33 +19,44 @@ interface NewChatWelcomeProps {
   onModelChange?: (id: string) => void;
 }
 
-// Example prompts shown as one-click starters. Mirrors the landing page so the
-// empty chat feels alive and teaches what Finch can do.
-const SUGGESTIONS: { icon: React.ElementType; label: string; prompt: string }[] = [
-  { icon: TrendingUp, label: 'Valuation check', prompt: 'Is NVDA overvalued right now?' },
-  { icon: Scale, label: 'Compare companies', prompt: 'Compare Apple and Microsoft margins over the last 5 years' },
-  { icon: Search, label: 'Insider activity', prompt: 'Which insiders bought their own stock this week?' },
-  { icon: Landmark, label: 'Macro & rates', prompt: 'What are prediction markets pricing for the next Fed decision?' },
-  { icon: Trophy, label: 'My portfolio', prompt: 'Show me my biggest winners this month' },
-  { icon: LineChart, label: 'Build a screen', prompt: 'Find profitable small-cap tech stocks growing revenue over 20%' },
-];
-
 const DOCUMENT_TYPES = ['application/pdf', 'text/csv', 'application/vnd.ms-excel',
   'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'];
 
 export default function NewChatWelcome({ onSendMessage, disabled = false, prefillMessage, prefillLabel, models, model, onModelChange }: NewChatWelcomeProps) {
+  const { user } = useAuth();
   const [message, setMessage] = useState('');
   const [images, setImages] = useState<ImageAttachment[]>([]);
   const [files, setFiles] = useState<FileAttachment[]>([]);
   const [uploading, setUploading] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
+  const [ideas, setIdeas] = useState<TradeIdea[]>([]);
+  const [focusSymbol, setFocusSymbol] = useState<string>('NVDA');
+  const [hasHoldings, setHasHoldings] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
-  // A stable id used only to address the per-user sandbox for uploads made before
-  // the first message creates the real chat. The backend falls back to the
-  // authenticated user when no chat row exists, and the sandbox is per-user, so
-  // files land in /home/user/uploads regardless and are visible in the new chat.
   const draftChatIdRef = useRef<string>(typeof crypto !== 'undefined' ? crypto.randomUUID() : 'draft');
+
+  // Personalize the chat landing around the user's real stocks & open ideas.
+  useEffect(() => {
+    if (!user) return;
+    let alive = true;
+    ideasApi.list(10)
+      .then(d => alive && setIdeas((d.ideas || []).filter(i => i.status === 'proposed' && i.outcome === 'pending')))
+      .catch(() => {});
+    Promise.all([
+      thesesApi.list().catch(() => ({ theses: [], owned: [] as string[] })),
+      watchlistApi.getWatchlist(user.id).catch(() => ({ symbols: [] })),
+    ]).then(([t, wl]) => {
+      if (!alive) return;
+      const owned = t.owned || [];
+      setHasHoldings(owned.length > 0);
+      const wlRaw = wl?.symbols || wl?.watchlist || [];
+      const firstWl = wlRaw[0] ? (typeof wlRaw[0] === 'string' ? wlRaw[0] : wlRaw[0].symbol) : undefined;
+      const pick = owned[0] || firstWl;
+      if (pick) setFocusSymbol(String(pick).toUpperCase());
+    });
+    return () => { alive = false; };
+  }, [user]);
 
   useEffect(() => {
     if (prefillMessage) {
@@ -57,6 +71,39 @@ export default function NewChatWelcome({ onSendMessage, disabled = false, prefil
       }, 50);
     }
   }, [prefillMessage]);
+
+  const suggestions = useMemo(() => {
+    const s = focusSymbol;
+    return [
+      {
+        icon: TrendingUp,
+        label: hasHoldings ? 'Book check' : 'Watchlist check',
+        prompt: hasHoldings
+          ? 'What changed in my portfolio this week — separate routine noise from real narrative shifts, and tell me what deserves attention.'
+          : 'What changed across my watchlist this week — separate routine noise from real narrative shifts.',
+      },
+      {
+        icon: Feather,
+        label: `Write ${s} thesis`,
+        prompt: `Help me write my thesis on ${s} — why I own or watch it and a concrete, checkable trigger that would make me wrong.`,
+      },
+      {
+        icon: Scale,
+        label: `Bull vs. bear · ${s}`,
+        prompt: `Give me the strongest bull case and bear case on ${s}, backed by numbers from the financials — and pick a side.`,
+      },
+      {
+        icon: FileText,
+        label: `Read ${s} 10-K`,
+        prompt: `Read ${s}'s latest 10-K and tell me what changed vs. last year, the 3 biggest risks, and anything buried in the footnotes.`,
+      },
+      {
+        icon: LineChart,
+        label: 'Screen stocks',
+        prompt: 'Find profitable mid-to-large cap software companies growing revenue over 20% with expanding margins.',
+      },
+    ];
+  }, [focusSymbol, hasHoldings]);
 
   const processFile = async (file: File) => {
     if (file.type.startsWith('image/')) {
@@ -121,10 +168,14 @@ export default function NewChatWelcome({ onSendMessage, disabled = false, prefil
   const canSend = (message.trim() || images.length > 0 || files.length > 0) && !disabled && !uploading;
 
   return (
-    <div className="flex flex-col h-full items-center justify-center px-5">
-      <div className="w-full max-w-3xl -mt-20">
-        <h1 className="text-4xl font-light text-gray-800 text-center mb-2 tracking-tight">Finch</h1>
-        <p className="text-sm text-gray-400 text-center mb-8">Research smarter. Invest better.</p>
+    <div className="flex flex-col h-full overflow-y-auto items-center justify-center px-5 py-10 bg-[#fafaf9]">
+      <div className="w-full max-w-2xl">
+        <div className="text-center mb-6">
+          <h1 className="text-[28px] font-bold text-stone-900 tracking-tight">Ask Finch</h1>
+          <p className="text-[13.5px] text-stone-500 mt-1">
+            Your research analyst — knows your book, tracks your theses, and takes a stance.
+          </p>
+        </div>
 
         <input
           ref={fileInputRef}
@@ -137,7 +188,7 @@ export default function NewChatWelcome({ onSendMessage, disabled = false, prefil
 
         <div
           className={`rounded-2xl border bg-white shadow-sm transition-all ${
-            isDragging ? 'border-gray-400 bg-gray-50' : 'border-gray-200 focus-within:border-gray-300 focus-within:shadow-md'
+            isDragging ? 'border-emerald-400 bg-emerald-50/20' : 'border-stone-200 focus-within:border-emerald-400 focus-within:shadow-md'
           }`}
           onDragOver={handleDragOver}
           onDragLeave={handleDragLeave}
@@ -150,30 +201,30 @@ export default function NewChatWelcome({ onSendMessage, disabled = false, prefil
                   <img
                     src={`data:${img.media_type};base64,${img.data}`}
                     alt={`Attachment ${idx + 1}`}
-                    className="h-14 w-14 object-cover rounded-lg border border-gray-200"
+                    className="h-14 w-14 object-cover rounded-lg border border-stone-200"
                   />
                   <button
                     onClick={() => setImages(prev => prev.filter((_, i) => i !== idx))}
-                    className="absolute -top-1.5 -right-1.5 bg-gray-800 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs leading-none hover:bg-gray-900 transition-colors"
+                    className="absolute -top-1.5 -right-1.5 bg-stone-800 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs leading-none hover:bg-stone-900 transition-colors"
                   >
                     ×
                   </button>
                 </div>
               ))}
               {files.map((f, idx) => (
-                <div key={`file-${idx}`} className="flex items-center gap-1.5 bg-gray-100 rounded-lg px-2.5 py-1.5 text-sm text-gray-700">
+                <div key={`file-${idx}`} className="flex items-center gap-1.5 bg-stone-100 rounded-lg px-2.5 py-1.5 text-sm text-stone-700">
                   <FileText className="w-4 h-4 text-red-500 flex-shrink-0" />
                   <span className="truncate max-w-[150px]">{f.name}</span>
                   <button
                     onClick={() => setFiles(prev => prev.filter((_, i) => i !== idx))}
-                    className="text-gray-400 hover:text-gray-600 ml-0.5"
+                    className="text-stone-400 hover:text-stone-600 ml-0.5"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
                 </div>
               ))}
               {uploading && (
-                <div className="flex items-center gap-1.5 bg-gray-50 rounded-lg px-2.5 py-1.5 text-sm text-gray-400">
+                <div className="flex items-center gap-1.5 bg-stone-50 rounded-lg px-2.5 py-1.5 text-sm text-stone-400">
                   <Loader2 className="w-4 h-4 animate-spin" />
                   Uploading...
                 </div>
@@ -191,11 +242,11 @@ export default function NewChatWelcome({ onSendMessage, disabled = false, prefil
               t.style.height = Math.min(t.scrollHeight, 200) + 'px';
             }}
             onKeyDown={handleKeyDown}
-            placeholder={isDragging ? 'Drop file here...' : 'Ask anything...'}
+            placeholder={isDragging ? 'Drop filings, PDFs, or CSVs here...' : 'Ask about a stock, your portfolio, or drop a 10-K...'}
             disabled={disabled}
             rows={2}
             autoFocus
-            className="w-full resize-none bg-transparent px-5 py-4 text-gray-900 placeholder-gray-400 focus:outline-none text-[15px] leading-relaxed disabled:cursor-not-allowed"
+            className="w-full resize-none bg-transparent px-5 py-4 text-stone-900 placeholder-stone-400 focus:outline-none text-[15px] leading-relaxed disabled:cursor-not-allowed"
             style={{ minHeight: '64px', maxHeight: '200px' }}
           />
           <div className="flex items-center justify-between px-3 py-2 gap-2">
@@ -203,8 +254,8 @@ export default function NewChatWelcome({ onSendMessage, disabled = false, prefil
               <button
                 onClick={() => fileInputRef.current?.click()}
                 disabled={disabled}
-                title="Attach file"
-                className="flex items-center justify-center w-8 h-8 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 disabled:opacity-40 transition-all"
+                title="Attach PDF, CSV, or image"
+                className="flex items-center justify-center w-8 h-8 rounded-lg text-stone-400 hover:text-stone-600 hover:bg-stone-100 disabled:opacity-40 transition-all"
               >
                 <Plus className="w-4 h-4" />
               </button>
@@ -216,7 +267,7 @@ export default function NewChatWelcome({ onSendMessage, disabled = false, prefil
               <button
                 onClick={handleSubmit}
                 disabled={!canSend}
-                className="p-2 bg-gray-900 hover:bg-gray-800 disabled:bg-gray-200 disabled:text-gray-400 text-white rounded-full transition-colors"
+                className="p-2 bg-emerald-600 hover:bg-emerald-700 disabled:bg-stone-200 disabled:text-stone-400 text-white rounded-full transition-colors"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 12h14M12 5l7 7-7 7" />
@@ -226,24 +277,58 @@ export default function NewChatWelcome({ onSendMessage, disabled = false, prefil
           </div>
         </div>
 
-        {/* One-click starters */}
-        <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          {SUGGESTIONS.map(({ icon: Icon, label, prompt }) => (
-            <button
-              key={label}
-              onClick={() => !disabled && onSendMessage(prompt)}
-              disabled={disabled}
-              className="group flex items-center gap-3 text-left rounded-xl border border-gray-200 bg-white px-4 py-3 transition-all hover:border-emerald-300 hover:shadow-sm hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              <span className="flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 group-hover:bg-emerald-100 transition-colors">
-                <Icon className="w-4 h-4" strokeWidth={2} />
-              </span>
-              <span className="min-w-0">
-                <span className="block text-[11px] font-semibold uppercase tracking-wide text-gray-400 group-hover:text-emerald-600 transition-colors">{label}</span>
-                <span className="block text-[13px] text-gray-700 truncate">{prompt}</span>
-              </span>
-            </button>
-          ))}
+        {/* Finch's open ideas (only shown when present) */}
+        {ideas.length > 0 && (
+          <div className="mt-6">
+            <div className="text-[12px] font-bold uppercase tracking-wider text-stone-400 mb-2 flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5 text-emerald-600" /> Open ideas from Finch
+            </div>
+            <div className="bg-white border border-stone-200/80 rounded-2xl overflow-hidden divide-y divide-stone-100">
+              {ideas.slice(0, 3).map(i => (
+                <button
+                  key={i.id}
+                  onClick={() => !disabled && onSendMessage(
+                    `Walk me through your ${i.direction} idea on ${i.symbol}: "${i.catalyst_summary}". What's the thesis, the bear case, and how would you size it for me?`,
+                  )}
+                  className="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-stone-50 transition-colors"
+                >
+                  <div className="flex-1 min-w-0">
+                    <div className="text-[14px] font-bold text-stone-900">
+                      <span className={i.direction === 'long' ? 'text-emerald-600' : 'text-rose-500'}>
+                        {i.direction === 'long' ? '▲ ' : '▼ '}
+                      </span>
+                      {i.symbol}
+                    </div>
+                    <div className="text-[12.5px] text-stone-500 line-clamp-1">{i.catalyst_summary}</div>
+                  </div>
+                  <ArrowUpRight className="w-4 h-4 text-stone-400 flex-shrink-0" />
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Personalized thesis-first starters */}
+        <div className="mt-5">
+          <div className="text-[12px] font-bold uppercase tracking-wider text-stone-400 mb-2">Try asking</div>
+          <div className="bg-white border border-stone-200/80 rounded-2xl overflow-hidden divide-y divide-stone-100">
+            {suggestions.map(({ icon: Icon, label, prompt }) => (
+              <button
+                key={label}
+                onClick={() => !disabled && onSendMessage(prompt)}
+                disabled={disabled}
+                className="group w-full flex items-center gap-3 text-left px-4 py-3 hover:bg-stone-50 transition-colors disabled:opacity-50"
+              >
+                <span className="flex-shrink-0 flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600">
+                  <Icon className="w-3.5 h-3.5" strokeWidth={2} />
+                </span>
+                <div className="flex-1 min-w-0">
+                  <span className="text-[13.5px] text-stone-800 group-hover:text-stone-950 block truncate">{prompt}</span>
+                </div>
+                <ArrowUpRight className="w-4 h-4 text-stone-300 group-hover:text-emerald-600 flex-shrink-0 transition-colors" />
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </div>

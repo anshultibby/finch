@@ -4,7 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter, useFocusEffect } from 'expo-router';
 import { SquarePen, ArrowUpRight, ChevronRight, ListChecks, LayoutGrid, Bot } from 'lucide-react-native';
 import { useAuth } from '@/contexts/AuthContext';
-import { chatApi, ideasApi, watchlistApi, type TradeIdea } from '@/lib/api';
+import { chatApi, ideasApi, thesesApi, watchlistApi, type TradeIdea } from '@/lib/api';
 import type { UserChatsResponse } from '@/lib/types';
 import { useStartChat } from '@/hooks/useStartChat';
 import { COLORS, formatRelativeTime } from '@/lib/constants';
@@ -21,11 +21,11 @@ type ChatRow = UserChatsResponse['chats'][number];
 function prompts(sym?: string) {
   const s = sym || 'NVDA';
   return [
-    'What changed in my portfolio this week, and what should I do about it?',
-    `Give me a bull vs. bear case on ${s} — and pick a side`,
+    'What changed in my portfolio this week — separate routine noise from real narrative shifts',
     `Help me write my thesis on ${s} — why I own it and what would make me wrong`,
-    'Review my recent trades and tell me what I keep getting wrong',
-    'Show me strategies that fit my goal, and help me adopt one',
+    `Give me a bull vs. bear case on ${s} — backed by numbers, and pick a side`,
+    `Read ${s}'s latest 10-K and flag the biggest changes and risks`,
+    'Find profitable companies growing revenue 20%+ with expanding margins',
   ];
 }
 
@@ -45,10 +45,15 @@ export default function AssistantScreen() {
       ideasApi.list(20).then(d => setIdeas((d.ideas || []).filter(i => i.status === 'proposed' && i.outcome === 'pending'))).catch(() => {}),
       chatApi.getUserChats(user.id).then(d => setChats(d.chats || [])).catch(() => {}),
       chatApi.getUserChats(user.id, { source: 'automation' }).then(d => setRuns(d.chats || [])).catch(() => {}),
-      watchlistApi.getWatchlist(user.id).then(d => {
-        const first = (d.symbols || d.watchlist || [])[0];
-        setTopSymbol(first ? (typeof first === 'string' ? first : first.symbol) : undefined);
-      }).catch(() => {}),
+      Promise.all([
+        thesesApi.list().catch(() => ({ theses: [], owned: [] as string[] })),
+        watchlistApi.getWatchlist(user.id).catch(() => ({ symbols: [] })),
+      ]).then(([t, d]) => {
+        const ownedFirst = (t.owned || [])[0];
+        const firstWl = (d.symbols || d.watchlist || [])[0];
+        const pick = ownedFirst || (firstWl ? (typeof firstWl === 'string' ? firstWl : firstWl.symbol) : undefined);
+        setTopSymbol(pick ? String(pick).toUpperCase() : undefined);
+      }),
     ]);
   }, [user]);
 

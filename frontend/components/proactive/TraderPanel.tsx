@@ -19,7 +19,7 @@ import { fmtUsd, fmtPct, ui } from './shared';
 // were taken, and one switch pauses every automation.
 // Mirrors frontend-mobile/app/trader.tsx.
 
-export default function TraderPanel() {
+export default function TraderPanel({ embedded = false }: { embedded?: boolean }) {
   const { user } = useAuth();
   const { openStock, openChatWithPrompt, loadChat } = useNavigation();
   const { trades: pending, refresh: refreshPending } = usePendingTrades(!!user);
@@ -67,10 +67,9 @@ export default function TraderPanel() {
     load();
   };
 
-  return (
-    <div className="h-full overflow-y-auto bg-[#fafaf9]">
-      <div className={ui.page}>
-        <PageHeader title="Trader" subtitle={requireApproval === false ? 'Unattended trading is on' : 'Nothing executes without you'} />
+  const body = (
+      <div className={embedded ? 'max-w-4xl mx-auto px-5 sm:px-6 py-6' : ui.page}>
+        {!embedded && <PageHeader title="Trader" subtitle={requireApproval === false ? 'Unattended trading is on' : 'Nothing executes without you'} />}
 
         {/* Kill switch */}
         <div className={`${ui.card} flex items-center gap-3.5 p-4`}>
@@ -169,8 +168,10 @@ export default function TraderPanel() {
           </>
         )}
       </div>
-    </div>
   );
+
+  if (embedded) return body;
+  return <div className="h-full overflow-y-auto bg-[#fafaf9]">{body}</div>;
 }
 
 function Stat({ label, value, tone }: { label: string; value: string; tone?: string }) {

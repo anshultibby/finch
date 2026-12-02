@@ -14,16 +14,9 @@ import StockPage from '@/components/stock/StockPage';
 import ChatPage from '@/components/chat/ChatPage';
 import HomePage from '@/components/home/HomePage';
 import ProactiveHome from '@/components/proactive/ProactiveHome';
-import AssistantPanel from '@/components/proactive/AssistantPanel';
+import PortfolioWatchPanel from '@/components/proactive/PortfolioWatchPanel';
 import ScreenerPanel from '@/components/proactive/ScreenerPanel';
-import TraderPanel from '@/components/proactive/TraderPanel';
-import ResearchPanel from '@/components/proactive/ResearchPanel';
-import CalendarPanel from '@/components/proactive/CalendarPanel';
-import WatchingPanel from '@/components/proactive/WatchingPanel';
-import WidgetsPanel from '@/components/widgets/WidgetsPanel';
-import MemoryStorePanel from '@/components/memory/MemoryStorePanel';
-import TasksPanel from '@/components/tasks/TasksPanel';
-import JobsPanel from '@/components/JobsPanel';
+import WorkspacePanel from '@/components/proactive/WorkspacePanel';
 import CreditsModal from '@/components/CreditsModal';
 import { marketApi, widgetsApi } from '@/lib/api';
 
@@ -33,20 +26,25 @@ import { marketApi, widgetsApi } from '@/lib/api';
 
 function viewLabel(view: View): string {
   switch (view.type) {
-    case 'home': return 'Home';
-    case 'assistant': return 'Ask Finch';
+    case 'home': return 'Today';
+    case 'portfolio':
+    case 'watching':
+    case 'calendar':
+    case 'trader':
+    case 'jobs':
+    case 'research':
+      return 'Portfolio';
     case 'screener': return 'Screener';
-    case 'trader': return 'Trader';
-    case 'research': return 'Financials';
-    case 'calendar': return 'Calendar';
-    case 'watching': return 'Watching';
+    case 'workspace':
+    case 'widgets':
+    case 'tasks':
+    case 'memory-store':
+      return 'Workspace';
     case 'markets': return 'Markets';
     case 'stock': return view.symbol;
-    case 'chat': return 'Chat';
-    case 'widgets': return 'Widgets';
-    case 'memory-store': return 'Memory Store';
-    case 'tasks': return 'Tasks';
-    case 'jobs': return 'Automations';
+    case 'chat':
+    case 'assistant':
+      return 'Ask Finch';
     default: return '';
   }
 }
@@ -66,7 +64,21 @@ function TopBar() {
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   const debounceRef = useRef<ReturnType<typeof setTimeout>>();
+
+  // Global Cmd/Ctrl+K shortcut to jump straight to any stock or company.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        inputRef.current?.focus();
+        setOpen(true);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   const search = useCallback(async (q: string) => {
     if (!q.trim()) { setResults([]); return; }
@@ -169,6 +181,7 @@ function TopBar() {
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
           <input
+            ref={inputRef}
             value={query}
             onChange={e => handleChange(e.target.value)}
             onFocus={() => setOpen(true)}
@@ -176,18 +189,28 @@ function TopBar() {
               if (e.key === 'Escape') {
                 setQuery(''); setResults([]); setOpen(false);
                 (e.target as HTMLInputElement).blur();
+              } else if (e.key === 'Enter') {
+                if (results[0]?.symbol) {
+                  handleSelect(results[0].symbol);
+                } else if (/^[A-Za-z]{1,6}([.-][A-Za-z]{1,3})?$/.test(query.trim())) {
+                  handleSelect(query.trim().toUpperCase());
+                }
               }
             }}
-            placeholder="Search for stocks, crypto, and more..."
-            className="w-full pl-10 pr-4 py-2 text-sm bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-gray-300 focus:bg-white focus:border-gray-300 transition-all"
+            placeholder="Search any stock, company, or financials..."
+            className="w-full pl-10 pr-14 py-2 text-sm bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-200 focus:bg-white focus:border-emerald-300 transition-all"
           />
-          {query && (
+          {query ? (
             <button onClick={() => { setQuery(''); setResults([]); setOpen(false); }}
               className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
               <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
+          ) : (
+            <kbd className="hidden sm:inline-flex items-center absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[11px] font-medium text-gray-400 bg-white border border-gray-200 rounded-md pointer-events-none">
+              ⌘K
+            </kbd>
           )}
         </div>
 
@@ -333,36 +356,40 @@ function AppLayoutInner() {
 
   if (!user) return null;
 
+  const isChatView = currentView.type === 'chat' || currentView.type === 'assistant';
+
   // Render current view (excluding chat — chat is always mounted for stream persistence)
   const renderNonChatView = () => {
     switch (currentView.type) {
       case 'home':
         return <ProactiveHome />;
-      case 'assistant':
-        return <AssistantPanel />;
+      case 'portfolio':
+        return <PortfolioWatchPanel initialTab={currentView.tab || 'book'} />;
+      case 'watching':
+      case 'research':
+        return <PortfolioWatchPanel initialTab="book" />;
+      case 'calendar':
+        return <PortfolioWatchPanel initialTab="earnings" />;
+      case 'jobs':
+        return <PortfolioWatchPanel initialTab="checks" />;
+      case 'trader':
+        return <PortfolioWatchPanel initialTab="trading" />;
       case 'screener':
         return <ScreenerPanel />;
-      case 'trader':
-        return <TraderPanel />;
-      case 'research':
-        return <ResearchPanel />;
-      case 'calendar':
-        return <CalendarPanel />;
-      case 'watching':
-        return <WatchingPanel />;
+      case 'workspace':
+        return <WorkspacePanel initialTab={currentView.tab || 'boards'} widgetId={currentView.widgetId} />;
+      case 'widgets':
+        return <WorkspacePanel initialTab="boards" widgetId={currentView.widgetId} />;
+      case 'tasks':
+        return <WorkspacePanel initialTab="tasks" />;
+      case 'memory-store':
+        return <WorkspacePanel initialTab="memory" />;
       case 'markets':
         return <HomePage />;
       case 'stock':
         return <StockPage symbol={currentView.symbol} initialTab={currentView.tab} />;
-      case 'widgets':
-        return <WidgetsPanel widgetId={currentView.widgetId} />;
-      case 'memory-store':
-        return <MemoryStorePanel />;
-      case 'tasks':
-        return <TasksPanel />;
-      case 'jobs':
-        return <JobsPanel />;
       case 'chat':
+      case 'assistant':
         return null;
       default:
         return null;
@@ -391,14 +418,14 @@ function AppLayoutInner() {
         <StripeReturnBanner />
 
         <ChatModeProvider>
-          {currentView.type !== 'chat' && (
+          {!isChatView && (
             <div className="flex-1 overflow-hidden">
               {renderNonChatView()}
             </div>
           )}
 
           {/* ChatPage always mounted so streams survive navigation */}
-          <div className={currentView.type === 'chat' ? 'flex-1 min-h-0 overflow-hidden' : 'hidden'}>
+          <div className={isChatView ? 'flex-1 min-h-0 overflow-hidden' : 'hidden'}>
             <ChatPage
               sidebarRef={sidebarRef}
               onCreatingChatChange={setIsCreatingChat}

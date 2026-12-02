@@ -44,13 +44,22 @@ export default function MarketsScreen() {
     setRefreshing(false);
   }, [load]);
 
+  // Filter out leveraged/inverse ETFs and penny tickers so movers show real equities.
+  const isCleanEquity = (item: any) => {
+    const price = Number(item?.price ?? 0);
+    const name = String(item?.name || '').toLowerCase();
+    if (price < 5) return false;
+    if (/\b(2x|3x|daily|ultra|short|inverse|leveraged|graniteshares|defiance|direxion|proshares|yieldmax)\b/.test(name)) return false;
+    return true;
+  };
+
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
       <ScreenHeader title="Markets" />
       <MarketsTab
-        gainers={movers?.gainers?.slice(0, 8) || []}
-        losers={movers?.losers?.slice(0, 8) || []}
-        actives={movers?.most_active?.slice(0, 8) || []}
+        gainers={(movers?.gainers || []).filter(isCleanEquity).slice(0, 8)}
+        losers={(movers?.losers || []).filter(isCleanEquity).slice(0, 8)}
+        actives={(movers?.most_active || []).filter(isCleanEquity).slice(0, 8)}
         news={news}
         loading={loading}
         error={error}

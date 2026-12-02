@@ -11,23 +11,27 @@ unless there's a platform-specific reason not to.
 **Shared API layer.** Both call the same backend; function names in `lib/api.ts` should
 match across web and mobile.
 
-## Proactive home (Oct 2026 redesign)
+## Thesis-driven investor workspace (Dec 2026 redesign)
 
-One page: a ranked "Finch noticed" brief (hidden filler-free) + six cards, each a tool
-with a live status line. Shipped on both (web: `components/proactive/`; the Mission
-cockpit was removed and the old tabbed dashboard lives on as the `markets` view).
+Anchored around thesis-driven investors rather than a 6-card launcher or split day-trader/terminal UI:
+- **Today** opens directly onto Finch's ranked brief + thesis coverage + live scannable **Your stocks** list (held + watched, with 1D move, thesis status pills, and 1-click thesis writing) + **Your upcoming earnings** (with 1-click thesis-aware previews).
+- **Web sidebar** provides direct 1-click navigation to 4 core destinations (`Today`, `Portfolio`, `Screener`, `Workspace`) + unified `New chat`, retiring pogo-sticking through Home and removing redundant `Ask Finch` / `Financials` / legacy 5-tab `Markets` surfaces.
+- **Mobile Home** mirrors Today with a compact horizontal quick-nav strip (`Portfolio`, `Theses & Checks`, `Screener`, `Earnings`, `Boards`, `Chats`, plus `Approvals` only when pending) above the brief, live stocks & theses list, and upcoming earnings.
+- **Onboarding (`MeetFinch`)** asks investing style + starter tickers to watch instead of starting-capital / aggressive-profit prompts.
+- **Markets** filters out leveraged/inverse ETFs and sub-$5 noise from movers on both web and mobile.
 
 | Feature | Web | Mobile | Notes |
 |---------|-----|--------|-------|
-| Home: brief + 6 cards (no drawer/tabs) | ✅ | ✅ | `app/(tabs)/index.tsx` |
-| Ask Finch (ideas + prompts + recents) | ✅ | ✅ | Web keeps recents in the sidebar; mobile in `app/(tabs)/chat/index.tsx` |
+| Today: brief + thesis coverage + live stocks & theses + upcoming earnings | ✅ | ✅ | Web: `components/proactive/ProactiveHome.tsx`; Mobile: `app/(tabs)/index.tsx` |
+| Direct navigation (4-item web sidebar / compact mobile nav strip) | ✅ | ✅ | No 6-card launcher grid; `Trader` approvals surface only when needed or via Portfolio → Trading |
+| Unified Ask Finch / New chat (personalized to holdings + open ideas) | ✅ | ✅ | Web: `NewChatWelcome.tsx`; Mobile: `app/(tabs)/chat/index.tsx` |
+| Portfolio & Watch hub (Book & Theses / Earnings / Checks / Trading) | ✅ | ✅ | Web: `PortfolioWatchPanel.tsx`; Mobile: `/portfolio`, `/watching`, `/calendar`, `/trader` |
+| Workspace hub (Boards / Tasks / Memory) | ✅ | ✅ | Web: `WorkspacePanel.tsx`; Mobile: `/widgets`, `/tasks` |
 | Screener (filters + plain-English + watch screen) | ✅ | ✅ | `GET /market/screener`; `marketApi.screen` |
-| Trader (approvals, Finch's calls scorecard, pause-all) | ✅ | ✅ | `ideasApi`, `jobsApi.pauseAll` |
-| Financials entry (search → stock `?tab=financials`) | ✅ | ✅ | `app/research.tsx` |
-| Calendar (your earnings + Finch's schedule) | ✅ | ✅ | `app/calendar.tsx` |
-| Watching (checks as plain-English rules, check-ins) | ✅ | ✅ | `app/watching.tsx`; template checks via `jobsApi.create` |
+| Thesis-first Stock page (5 core tabs: Overview, Financials, Earnings, Analysis, News) | ✅ | ✅ | Related peers folded into Overview; Trades tab on web only when held |
+| Thesis-driven onboarding (`MeetFinch`: style + starter tickers) | ✅ | ✅ | Web & Mobile `components/onboarding/MeetFinch.tsx` |
+| Clean Markets view (noise-filtered movers + indices + headlines) | ✅ | ✅ | Web: `HomePage.tsx`; Mobile: `app/markets.tsx` |
 | Theses: "Your thesis" card on stock page (write / draft with Finch / today's check / story log) | ✅ | ✅ | `ThesisCard`; backend `services/theses.py`, files in memory store `store/theses/` |
-| Theses list in Watching | ✅ | ✅ | |
 | "Why is it moving" verdict + measured context | ✅ | ✅ | `WhyChip` / `WhyMoveCard` |
 | Brief labels (verdict / thesis weakened-broken) | ✅ | ✅ | |
 

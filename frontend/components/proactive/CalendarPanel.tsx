@@ -22,7 +22,7 @@ function dayHeading(dateStr: string) {
   return diff === 0 ? `Today · ${label}` : diff === 1 ? `Tomorrow · ${label}` : label;
 }
 
-export default function CalendarPanel() {
+export default function CalendarPanel({ embedded = false }: { embedded?: boolean }) {
   const { user } = useAuth();
   const { openStock, openChatWithPrompt, navigateTo } = useNavigation();
   const [scope, setScope] = useState<Scope>('yours');
@@ -73,17 +73,16 @@ export default function CalendarPanel() {
       .slice(0, 6);
   }, [jobs]);
 
-  return (
-    <div className="h-full overflow-y-auto bg-[#fafaf9]">
-      <div className={ui.page}>
-        <PageHeader title="Calendar" subtitle="Next two weeks" />
+  const body = (
+      <div className={embedded ? 'max-w-4xl mx-auto px-5 sm:px-6 py-6' : ui.page}>
+        {!embedded && <PageHeader title="Calendar" subtitle="Next two weeks" />}
 
         {schedule.length > 0 && (
           <>
             <div className={`${ui.section} mt-0`}>Finch&apos;s schedule</div>
             <div className={`${ui.card} overflow-hidden mb-2`}>
               {schedule.map(j => (
-                <button key={j.id} onClick={() => navigateTo({ type: 'watching' })} className={ui.row}>
+                <button key={j.id} onClick={() => navigateTo({ type: 'portfolio', tab: 'checks' })} className={ui.row}>
                   <Clock className="w-4 h-4 text-emerald-600" />
                   <span className="flex-1 text-[14px] font-medium text-gray-900 truncate">{j.name}</span>
                   <span className="text-[12.5px] text-stone-500">{shortWhen(j.run_at)}</span>
@@ -155,6 +154,8 @@ export default function CalendarPanel() {
           ))
         )}
       </div>
-    </div>
   );
+
+  if (embedded) return body;
+  return <div className="h-full overflow-y-auto bg-[#fafaf9]">{body}</div>;
 }

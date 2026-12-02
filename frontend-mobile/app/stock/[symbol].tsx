@@ -21,10 +21,10 @@ type StockTab = 'overview' | 'earnings' | 'financials' | 'news' | 'analysis';
 
 const TABS: { key: StockTab; label: string }[] = [
   { key: 'overview', label: 'Overview' },
-  { key: 'earnings', label: 'Earnings' },
   { key: 'financials', label: 'Financials' },
-  { key: 'news', label: 'News' },
+  { key: 'earnings', label: 'Earnings' },
   { key: 'analysis', label: 'Analysis' },
+  { key: 'news', label: 'News' },
 ];
 
 export default function StockDetailScreen() {

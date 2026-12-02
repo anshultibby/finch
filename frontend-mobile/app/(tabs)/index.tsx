@@ -1,10 +1,11 @@
 import React, { useCallback, useMemo, useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, RefreshControl, StyleSheet, KeyboardAvoidingView, Platform, useWindowDimensions } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, RefreshControl, StyleSheet, KeyboardAvoidingView, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter, useFocusEffect } from 'expo-router';
 import * as Haptics from 'expo-haptics';
 import {
-  Sparkles, SlidersHorizontal, Zap, FileText, CalendarDays, Eye, Bell, Settings, ChevronRight, Search,
+  Briefcase, SlidersHorizontal, Bell, Settings, ChevronRight, Search,
+  Feather, CalendarDays, LayoutGrid, Plus, Eye, MessageSquare, Zap,
 } from 'lucide-react-native';
 import { useAuth } from '@/contexts/AuthContext';
 import {
@@ -20,17 +21,23 @@ import FinchLogo from '@/components/FinchLogo';
 import AskBar from '@/components/chat/AskBar';
 import { Skeleton } from '@/components/ui/Skeleton';
 
-// ── Home ─────────────────────────────────────────────────────────────────────
-// One page. Finch speaks first (the brief: what changed for *you*, ranked, and
-// hidden when there's nothing worth saying), then six cards — one per tool —
-// each carrying a live line about what Finch did with that tool while you were
-// away. The cards are the navigation; there is no drawer and no tab bar.
+// ── Today (Home) ─────────────────────────────────────────────────────────────
+// Mirrors the redesigned thesis-driven Web Today workspace:
+//   1. Finch's Brief (approvals, thesis shifts, imminent earnings, book digest)
+//      + thesis coverage strip
+//   2. Your Stocks & Theses (scannable owned + watched list with live quotes,
+//      thesis status badges, and 1-tap thesis writing)
+//   3. Upcoming Earnings for your stocks (with 1-tap thesis-aware preview)
+//   4. Compact destination strip (Portfolio, Screener, Checks, Boards, Chat)
+//   5. Quiet market pulse strip + persistent AskBar
 
 const PULSE = [
   { symbol: 'SPY', label: 'S&P 500' },
   { symbol: 'QQQ', label: 'Nasdaq' },
   { symbol: 'DIA', label: 'Dow' },
 ];
+
+const QUICK_ADD = ['AAPL', 'NVDA', 'MSFT', 'META', 'AMZN'];
 
 type BriefItem = {
   key: string;
@@ -43,14 +50,8 @@ type BriefItem = {
   onPress: () => void;
 };
 
-type CardSpec = {
-  key: string;
-  title: string;
-  line: string;
-  attention?: boolean;
-  icon: React.ComponentType<{ size?: number; color?: string; strokeWidth?: number }>;
-  href: string;
-};
+type StockFilter = 'all' | 'held' | 'needs-thesis';
+type QuoteRow = { price?: number; changePct?: number; name?: string };
 
 function greeting(d = new Date()) {
   const h = d.getHours();
@@ -60,8 +61,6 @@ function greeting(d = new Date()) {
   return 'Good evening';
 }
 
-// US regular session, evaluated in New York time. Holidays aren't modelled —
-// this is a header hint, not a trading gate.
 function marketStatus(): string {
   try {
     const ny = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' }));
@@ -103,7 +102,6 @@ export default function HomeScreen() {
   const { user } = useAuth();
   const router = useRouter();
   const startChat = useStartChat();
-  const { width } = useWindowDimensions();
 
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -111,8 +109,6 @@ export default function HomeScreen() {
   const [pending, setPending] = useState<PendingTradeItem[]>([]);
   const [recap, setRecap] = useState<ActivityRecap | null>(null);
   const [digest, setDigest] = useState<PortfolioDigest | null>(null);
-  // null = not loaded yet, so card lines never claim "0 stocks" or "No reports"
-  // before the data has actually arrived.
   const [earnings, setEarnings] = useState<any[] | null>(null);
   const [watchlist, setWatchlist] = useState<string[] | null>(null);
   const [jobs, setJobs] = useState<ScheduledJob[] | null>(null);
@@ -120,10 +116,23 @@ export default function HomeScreen() {
   const [owned, setOwned] = useState<string[]>([]);
   const [ideas, setIdeas] = useState<TradeIdea[]>([]);
   const [pulse, setPulse] = useState<Record<string, any>>({});
+  const [quotes, setQuotes] = useState<Record<string, QuoteRow>>({});
+  const [filter, setFilter] = useState<StockFilter>('all');
 
-  // The brief renders as soon as the fast, decisive sources land (approvals,
-  // the user's symbols, the earnings calendar). Slower sources — the activity
-  // recap, ideas, and the LLM-written digest — join it when they arrive.
+  const fetchQuotesFor = useCallback((syms: string[]) => {
+    if (!syms.length) return;
+    marketApi.getBatchQuotes(syms.slice(0, 30)).then(rows => {
+      if (!Array.isArray(rows)) return;
+      const m: Record<string, QuoteRow> = {};
+      rows.forEach((q: any) => {
+        if (q?.symbol) {
+          m[q.symbol.toUpperCase()] = { price: q.price, changePct: q.changesPercentage, name: q.name };
+        }
+      });
+      setQuotes(prev => ({ ...prev, ...m }));
+    }).catch(() => {});
+  }, []);
+
   const load = useCallback(async () => {
     const core: Promise<unknown>[] = [
       marketApi.getEarnings().then(d => setEarnings(Array.isArray(d) ? d : d?.earnings || [])).catch(() => setEarnings([])),
@@ -134,33 +143,44 @@ export default function HomeScreen() {
       rows.forEach((q: any) => { if (q?.symbol) m[q.symbol] = q; });
       setPulse(m);
     }).catch(() => {});
+
     if (user) {
+      let wlSyms: string[] = [];
+      let ownedSyms: string[] = [];
       core.push(
         pendingTradesApi.list().then(d => setPending(
           (d.pending_trades || []).filter(t => !t.expires_at || new Date(t.expires_at).getTime() > Date.now())
         )).catch(() => {}),
         watchlistApi.getWatchlist(user.id).then(d => {
           const raw = d.symbols || d.watchlist || [];
-          setWatchlist(raw.map((i: any) => (typeof i === 'string' ? i : i.symbol)).filter(Boolean));
+          wlSyms = raw.map((i: any) => (typeof i === 'string' ? i : i.symbol)).filter(Boolean).map((s: string) => s.toUpperCase());
+          setWatchlist(wlSyms);
         }).catch(() => setWatchlist([])),
+        thesesApi.list().then(d => {
+          setTheses(d.theses || []);
+          ownedSyms = (d.owned || []).map((s: string) => s.toUpperCase());
+          setOwned(ownedSyms);
+        }).catch(() => {}),
       );
       insightsApi.getPortfolioDigest(user.id).then(setDigest).catch(() => {});
       activityApi.getRecap().then(setRecap).catch(() => {});
       jobsApi.list().then(d => setJobs(d.jobs || [])).catch(() => setJobs([]));
       ideasApi.list(20).then(d => setIdeas(d.ideas || [])).catch(() => {});
-      thesesApi.list().then(d => { setTheses(d.theses || []); setOwned(d.owned || []); }).catch(() => {});
       notificationsApi.getUnreadCount().then(d => {
         const n = d.unread_count || 0;
         setUnread(n);
         syncBadgeCount(n);
       }).catch(() => {});
-    }
-    await Promise.all(core);
-    setLoading(false);
-  }, [user]);
 
-  // Approvals are time-boxed, so they're re-checked on every focus; the rest
-  // refetches only when older than a minute.
+      await Promise.all(core);
+      const merged = Array.from(new Set([...ownedSyms, ...wlSyms]));
+      fetchQuotesFor(merged);
+    } else {
+      await Promise.all(core);
+    }
+    setLoading(false);
+  }, [user, fetchQuotesFor]);
+
   useFocusEffect(useCallback(() => {
     const key = `home:${user?.id ?? 'guest'}`;
     if (!isCacheFresh(key, 60_000)) load().then(() => touchCache(key));
@@ -178,10 +198,11 @@ export default function HomeScreen() {
     setRefreshing(false);
   }, [load]);
 
-  // The user's own symbols: holdings Finch already priced in the digest, plus the watchlist.
+  const ownedSet = useMemo(() => new Set(owned.map(x => x.toUpperCase())), [owned]);
   const mySymbols = useMemo(() => {
-    const s = new Set<string>((watchlist || []).map(x => x.toUpperCase()));
+    const s = new Set<string>();
     owned.forEach(x => s.add(x.toUpperCase()));
+    (watchlist || []).forEach(x => s.add(x.toUpperCase()));
     (digest?.movers || []).forEach(m => s.add(m.symbol.toUpperCase()));
     return s;
   }, [watchlist, digest, owned]);
@@ -189,15 +210,56 @@ export default function HomeScreen() {
   const myEarnings = useMemo(
     () => (earnings || [])
       .filter(e => e?.symbol && mySymbols.has(String(e.symbol).toUpperCase()))
-      .filter(e => { const d = dayDiff(e.date || e.reportDate); return d >= 0 && d <= 7; })
-      .sort((a, b) => String(a.date).localeCompare(String(b.date))),
+      .filter(e => { const d = dayDiff(e.date || e.reportDate); return d >= 0 && d <= 14; })
+      .sort((a, b) => String(a.date || a.reportDate).localeCompare(String(b.date || b.reportDate))),
     [earnings, mySymbols],
   );
 
-  const thesisBySymbol = useMemo(() => new Map(theses.map(t => [t.symbol, t])), [theses]);
+  const thesisBySymbol = useMemo(() => new Map(theses.map(t => [t.symbol.toUpperCase(), t])), [theses]);
   const openIdeas = ideas.filter(i => i.status === 'proposed' && i.outcome === 'pending');
 
-  // ── The brief: ranked, capped at three, never filler ──
+  const thesisStatusOf = useCallback((t?: Thesis): ThesisStatus | null => {
+    if (!t) return null;
+    const last = [...(t.log || [])].reverse().find(e => e.status);
+    return last?.status || 'intact';
+  }, []);
+
+  const coveredCount = useMemo(() => {
+    let n = 0;
+    mySymbols.forEach(s => { if (thesisBySymbol.has(s)) n++; });
+    return n;
+  }, [mySymbols, thesisBySymbol]);
+
+  const stockRows = useMemo(() => {
+    const rank = (sym: string) => {
+      const st = thesisStatusOf(thesisBySymbol.get(sym));
+      if (st === 'broken') return 0;
+      if (st === 'weakened') return 1;
+      if (ownedSet.has(sym)) return 2;
+      return 3;
+    };
+    const rows = Array.from(mySymbols).map(sym => {
+      const t = thesisBySymbol.get(sym);
+      const q = quotes[sym];
+      return {
+        symbol: sym,
+        price: q?.price,
+        changePct: q?.changePct,
+        held: ownedSet.has(sym),
+        thesis: t,
+        status: thesisStatusOf(t),
+      };
+    });
+    rows.sort((a, b) => {
+      const r = rank(a.symbol) - rank(b.symbol);
+      if (r !== 0) return r;
+      return Math.abs(b.changePct ?? 0) - Math.abs(a.changePct ?? 0);
+    });
+    if (filter === 'held') return rows.filter(r => r.held);
+    if (filter === 'needs-thesis') return rows.filter(r => !r.thesis);
+    return rows;
+  }, [mySymbols, thesisBySymbol, thesisStatusOf, quotes, ownedSet, filter]);
+
   const brief: BriefItem[] = useMemo(() => {
     if (!user) return [];
     const items: BriefItem[] = [];
@@ -211,12 +273,8 @@ export default function HomeScreen() {
         onPress: () => router.push('/trader'),
       });
     }
-    // Agent signals that cleared the bar. Routine noise stays in the ledger,
-    // and a story change outranks everything but an approval.
     const signals = (recap?.events || [])
       .filter(e => (e.event_type === 'alert' || e.event_type === 'insight') && e.data?.verdict !== 'noise');
-    // A thesis the user wrote that's now weakened/broken is the most personal
-    // signal there is; then a market-level story change.
     const shift = signals.find(e => e.data?.thesis_status === 'broken' || e.data?.thesis_status === 'weakened')
       || signals.find(e => e.data?.verdict === 'narrative_shift');
     const signal = shift || signals[0];
@@ -231,18 +289,18 @@ export default function HomeScreen() {
         : signal.data?.symbol ? router.push(`/stock/${signal.data.symbol}`) : router.push('/activity')),
     };
     if (signalItem && shift) items.push(signalItem);
-    const soon = myEarnings.filter(e => dayDiff(e.date || e.reportDate) <= 2)[0];
+
+    const soon = myEarnings.find(e => dayDiff(e.date || e.reportDate) <= 2);
     if (soon) {
       const t = thesisBySymbol.get(String(soon.symbol).toUpperCase());
       items.push({
         key: `earn-${soon.symbol}`,
         tone: 'heads-up',
         title: `${soon.symbol} reports ${whenLabel(soon.date || soon.reportDate, soon.time)}`,
-        // With a thesis, the heads-up is about *their* line in the sand.
         body: t?.breaks
           ? `You said you'd ${t.stance === 'own' ? 'sell' : 'reconsider'} if: ${t.breaks}`
           : 'Want the setup — what the street expects, the implied move, and what it means for you?',
-        cta: 'Preview it',
+        cta: 'Preview earnings',
         onPress: () => startChat(earningsPreviewPrompt(soon.symbol, t)),
       });
     }
@@ -256,8 +314,7 @@ export default function HomeScreen() {
         onPress: () => router.push(digest.mode === 'portfolio' ? '/portfolio' : '/watching'),
       });
     }
-    // Held stocks first — a thesis matters most where real money is.
-    const heldUncovered = owned.find(sym => !thesisBySymbol.has(sym));
+    const heldUncovered = owned.find(sym => !thesisBySymbol.has(sym.toUpperCase()));
     const firstUncovered = heldUncovered || (watchlist || []).find(sym => !thesisBySymbol.has(sym.toUpperCase()));
     if (theses.length === 0 && firstUncovered && items.length < 3) {
       items.push({
@@ -267,60 +324,20 @@ export default function HomeScreen() {
         body: heldUncovered
           ? 'Write one line on why, and what would make you sell. Every alert on it gets judged against your words.'
           : 'Write one line on why, and what would make you buy. Every alert on it gets judged against your words.',
-        cta: 'Write it',
+        cta: 'Write thesis',
         onPress: () => router.push(`/stock/${firstUncovered}`),
       });
     }
     return items.slice(0, 3);
   }, [user, pending, myEarnings, recap, digest, router, startChat, thesisBySymbol, theses, watchlist, owned]);
 
-  // ── Six cards, each with a live line ──
-  // Next of the user's own reports, as "NFLX Tue, META Wed".
-  const nextReports = myEarnings.slice(0, 2).map(e => {
-    const d = new Date(`${e.date || e.reportDate}T12:00:00`);
-    return `${e.symbol} ${d.toLocaleDateString('en-US', { weekday: 'short' })}`;
-  }).join(', ');
-  const loaded = !!user && watchlist !== null && jobs !== null;
+  const quickAddStock = async (sym: string) => {
+    if (!user) return;
+    Haptics.selectionAsync();
+    await watchlistApi.addSymbol(user.id, sym).catch(() => {});
+    load();
+  };
 
-  // Each tile's second line is live state — what's there right now — rather
-  // than a tagline describing the tool.
-  const cards: CardSpec[] = [
-    {
-      key: 'assistant', title: 'Ask Finch', icon: Sparkles, href: '/(tabs)/chat',
-      line: openIdeas.length > 0 ? `${openIdeas.length} idea${openIdeas.length > 1 ? 's' : ''} waiting` : 'Ask about anything',
-      attention: openIdeas.length > 0,
-    },
-    {
-      key: 'screener', title: 'Screener', icon: SlidersHorizontal, href: '/screener',
-      line: 'Describe the stocks you want',
-    },
-    {
-      key: 'trader', title: 'Trader', icon: Zap, href: '/trader',
-      line: pending.length > 0
-        ? `${pending.length} trade${pending.length > 1 ? 's' : ''} to approve`
-        : jobs === null ? 'Approvals and automations' : 'Nothing to approve',
-      attention: pending.length > 0,
-    },
-    {
-      key: 'financials', title: 'Financials', icon: FileText, href: '/research',
-      line: 'Statements and filings',
-    },
-    {
-      key: 'calendar', title: 'Calendar', icon: CalendarDays, href: '/calendar',
-      line: earnings === null || (user && watchlist === null)
-        ? 'Earnings and Finch’s schedule'
-        : nextReports || `${earnings.length || 'No'} reports this week`,
-      attention: myEarnings.some(e => dayDiff(e.date || e.reportDate) <= 1),
-    },
-    {
-      key: 'watching', title: 'Watching', icon: Eye, href: '/watching',
-      line: loaded
-        ? `${watchlist!.length} stock${watchlist!.length === 1 ? '' : 's'}, ${theses.length} thes${theses.length === 1 ? 'is' : 'es'}`
-        : 'Stocks, theses and checks',
-    },
-  ];
-
-  const cols = width >= 700 ? 3 : 2;
   const firstName = (user?.user_metadata?.full_name || user?.user_metadata?.name || '').split(' ')[0];
   const status = marketStatus();
 
@@ -360,11 +377,24 @@ export default function HomeScreen() {
             </TouchableOpacity>
           </View>
 
-          {/* Book strip — the one number that matters, if Finch has it */}
+          {/* Compact navigation chips — direct access without a 6-card launcher */}
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.navStrip}>
+            <NavChip icon={Briefcase} label="Portfolio" onPress={() => router.push('/portfolio')} />
+            <NavChip icon={Eye} label="Theses & Checks" onPress={() => router.push('/watching')} />
+            <NavChip icon={SlidersHorizontal} label="Screener" onPress={() => router.push('/screener')} />
+            <NavChip icon={CalendarDays} label="Earnings" onPress={() => router.push('/calendar')} />
+            <NavChip icon={LayoutGrid} label="Boards" onPress={() => router.push('/widgets')} />
+            <NavChip icon={MessageSquare} label="Chats" badge={openIdeas.length || undefined} onPress={() => router.push('/(tabs)/chat')} />
+            {pending.length > 0 && (
+              <NavChip icon={Zap} label={`${pending.length} approval${pending.length > 1 ? 's' : ''}`} accent onPress={() => router.push('/trader')} />
+            )}
+          </ScrollView>
+
+          {/* Book strip */}
           {user && digest?.mode === 'portfolio' && digest.total_value != null && (
             <TouchableOpacity onPress={() => router.push('/portfolio')} activeOpacity={0.8} style={styles.book}>
               <View>
-                <Text style={styles.bookLabel}>Your book</Text>
+                <Text style={styles.bookLabel}>Your book · {coveredCount}/{mySymbols.size} with thesis</Text>
                 <Text style={styles.bookValue}>{formatCurrency(digest.total_value)}</Text>
               </View>
               <View style={{ alignItems: 'flex-end' }}>
@@ -376,19 +406,18 @@ export default function HomeScreen() {
             </TouchableOpacity>
           )}
 
-          {/* The brief */}
+          {/* Finch's Brief */}
           {!user ? (
             <View style={styles.guest}>
-              <Text style={styles.guestTitle}>Finch watches your stocks so you don't have to.</Text>
+              <Text style={styles.guestTitle}>Finch watches your stocks against your thesis.</Text>
               <Text style={styles.guestBody}>
-                It reads the news, earnings and filings for what you own, tells you what matters before it moves, and only acts with your approval.
+                Write one line on why you own each company. Finch reads the news, earnings, and filings — and tells you only when the story changes.
               </Text>
               <TouchableOpacity onPress={() => router.push('/(auth)/login')} style={styles.guestBtn} activeOpacity={0.85}>
                 <Text style={styles.guestBtnText}>Get started</Text>
               </TouchableOpacity>
             </View>
           ) : (
-            // The one bold surface on the page: Finch speaking. Everything below is quiet.
             <View style={styles.brief}>
               <View style={styles.briefMark}><FinchLogo size={26} /></View>
               <View style={{ flex: 1 }}>
@@ -400,8 +429,8 @@ export default function HomeScreen() {
                 ) : brief.length === 0 ? (
                   <Text style={styles.quiet}>
                     {mySymbols.size > 0
-                      ? `Nothing needs you right now. I'm watching ${mySymbols.size} stock${mySymbols.size === 1 ? '' : 's'} and will tell you if something changes.`
-                      : 'Add a few stocks to Watching or connect a brokerage, and I\'ll start keeping an eye on them for you.'}
+                      ? `All quiet across your ${mySymbols.size} stock${mySymbols.size === 1 ? '' : 's'}. Nothing threatens your theses right now.`
+                      : 'Add a few stocks below or connect a brokerage, write one line on why you own them, and Finch will watch for anything that changes the story.'}
                   </Text>
                 ) : (
                   brief.map((b, i) => (
@@ -430,33 +459,135 @@ export default function HomeScreen() {
             </View>
           )}
 
-          {/* The six tools: one quiet panel, hairline dividers, monochrome icons.
-              Emerald only where something needs the user. */}
-          <View style={styles.panel}>
-            {cards.map((c, i) => {
-              const Icon = c.icon;
-              const lastRow = i >= cards.length - (cards.length % cols || cols);
-              const lastCol = (i + 1) % cols === 0;
-              return (
-                <TouchableOpacity
-                  key={c.key}
-                  testID={`home-card-${c.key}`}
-                  onPress={() => { Haptics.selectionAsync(); router.push(c.href as any); }}
-                  activeOpacity={0.6}
-                  style={[styles.tile, { width: `${100 / cols}%` as any }, !lastRow && styles.tileBottom, !lastCol && styles.tileRight]}
-                >
-                  <View style={styles.tileHead}>
-                    <Icon size={17} color={c.attention ? COLORS.emerald : '#57534e'} strokeWidth={1.9} />
-                    {c.attention && <View style={styles.attnDot} />}
-                  </View>
-                  <Text style={styles.tileTitle}>{c.title}</Text>
-                  <Text style={[styles.tileLine, c.attention && styles.tileLineOn]} numberOfLines={2}>{c.line}</Text>
+          {/* Your Stocks & Theses — the functional core */}
+          {user && (
+            <View style={{ marginBottom: 16 }}>
+              <View style={styles.sectionHead}>
+                <Text style={styles.sectionTitle}>Your stocks</Text>
+                <TouchableOpacity onPress={() => router.push('/watching')} activeOpacity={0.6}>
+                  <Text style={styles.sectionLink}>Manage →</Text>
                 </TouchableOpacity>
-              );
-            })}
-          </View>
+              </View>
 
-          {/* Market line — a glance; tap for the full markets view */}
+              {mySymbols.size > 0 && (
+                <View style={styles.filterRow}>
+                  {([
+                    ['all', `All (${mySymbols.size})`],
+                    ...(owned.length > 0 ? [['held', `Held (${owned.length})`]] : []),
+                    ['needs-thesis', `No thesis (${Math.max(0, mySymbols.size - coveredCount)})`],
+                  ] as [StockFilter, string][]).map(([k, label]) => (
+                    <TouchableOpacity
+                      key={k}
+                      onPress={() => { Haptics.selectionAsync(); setFilter(k); }}
+                      style={[styles.filterPill, filter === k && styles.filterPillOn]}
+                    >
+                      <Text style={[styles.filterPillText, filter === k && styles.filterPillTextOn]}>{label}</Text>
+                    </TouchableOpacity>
+                  ))}
+                </View>
+              )}
+
+              <View style={styles.card}>
+                {mySymbols.size === 0 ? (
+                  <View style={{ padding: 16 }}>
+                    <Text style={styles.emptyTitle}>Pick a few stocks to track</Text>
+                    <Text style={styles.emptySub}>Tap to start watching, or connect your brokerage in Portfolio.</Text>
+                    <View style={styles.quickRow}>
+                      {QUICK_ADD.map(sym => (
+                        <TouchableOpacity key={sym} onPress={() => quickAddStock(sym)} style={styles.quickChip} activeOpacity={0.7}>
+                          <Plus size={13} color={COLORS.emerald} />
+                          <Text style={styles.quickChipText}>{sym}</Text>
+                        </TouchableOpacity>
+                      ))}
+                    </View>
+                  </View>
+                ) : stockRows.length === 0 ? (
+                  <Text style={styles.emptyRow}>
+                    {filter === 'needs-thesis' ? 'Every stock you track has a thesis.' : 'No stocks match this filter.'}
+                  </Text>
+                ) : (
+                  stockRows.slice(0, 10).map((r, i) => {
+                    const meta = r.status ? THESIS_STATUS_META[r.status] : null;
+                    const isUp = (r.changePct ?? 0) >= 0;
+                    return (
+                      <TouchableOpacity
+                        key={r.symbol}
+                        onPress={() => router.push(`/stock/${r.symbol}`)}
+                        activeOpacity={0.65}
+                        style={[styles.stockRow, i > 0 && styles.rowDivider]}
+                      >
+                        <View style={{ flex: 1, minWidth: 0 }}>
+                          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                            <Text style={styles.stockSym}>{r.symbol}</Text>
+                            {r.held && <View style={styles.heldTag}><Text style={styles.heldTagText}>Held</Text></View>}
+                            {meta && (
+                              <View style={[styles.statusTag, { backgroundColor: meta.bg }]}>
+                                <Text style={[styles.statusTagText, { color: meta.fg }]}>
+                                  {r.status === 'intact' ? 'Intact' : meta.label}
+                                </Text>
+                              </View>
+                            )}
+                          </View>
+                          {r.thesis ? (
+                            <Text style={styles.thesisLine} numberOfLines={1}>{r.thesis.why}</Text>
+                          ) : (
+                            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 2 }}>
+                              <Feather size={11} color="#047857" />
+                              <Text style={styles.writeThesis}>Write thesis</Text>
+                            </View>
+                          )}
+                        </View>
+                        <View style={{ alignItems: 'flex-end', marginLeft: 10 }}>
+                          <Text style={styles.stockPrice}>{r.price != null ? formatCurrency(r.price) : '—'}</Text>
+                          <Text style={[styles.stockChg, { color: r.changePct == null ? COLORS.gray400 : isUp ? COLORS.emerald : COLORS.red }]}>
+                            {r.changePct == null ? '—' : formatPct(r.changePct)}
+                          </Text>
+                        </View>
+                      </TouchableOpacity>
+                    );
+                  })
+                )}
+              </View>
+            </View>
+          )}
+
+          {/* Upcoming earnings for your stocks */}
+          {user && myEarnings.length > 0 && (
+            <View style={{ marginBottom: 16 }}>
+              <View style={styles.sectionHead}>
+                <Text style={styles.sectionTitle}>Your upcoming earnings</Text>
+                <TouchableOpacity onPress={() => router.push('/calendar')} activeOpacity={0.6}>
+                  <Text style={styles.sectionLink}>Calendar →</Text>
+                </TouchableOpacity>
+              </View>
+              <View style={styles.card}>
+                {myEarnings.slice(0, 4).map((e, i) => {
+                  const sym = String(e.symbol).toUpperCase();
+                  const dt = e.date || e.reportDate;
+                  const t = thesisBySymbol.get(sym);
+                  return (
+                    <View key={`${sym}-${i}`} style={[styles.stockRow, i > 0 && styles.rowDivider]}>
+                      <TouchableOpacity onPress={() => router.push(`/stock/${sym}`)} style={{ flex: 1 }} activeOpacity={0.7}>
+                        <Text style={styles.stockSym}>{sym}</Text>
+                        <Text style={styles.thesisLine}>
+                          {new Date(`${dt}T12:00:00`).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}
+                        </Text>
+                      </TouchableOpacity>
+                      <TouchableOpacity
+                        onPress={() => startChat(earningsPreviewPrompt(sym, t))}
+                        style={styles.previewBtn}
+                        activeOpacity={0.75}
+                      >
+                        <Text style={styles.previewBtnText}>Preview</Text>
+                      </TouchableOpacity>
+                    </View>
+                  );
+                })}
+              </View>
+            </View>
+          )}
+
+          {/* Market line — a glance; tap for full markets */}
           <TouchableOpacity onPress={() => router.push('/markets')} activeOpacity={0.6} style={styles.pulse}>
             {PULSE.map(p => {
               const chg = pulse[p.symbol]?.changesPercentage;
@@ -473,41 +604,69 @@ export default function HomeScreen() {
           </TouchableOpacity>
         </ScrollView>
 
-        <AskBar placeholder="Ask Finch anything…" />
+        <AskBar placeholder="Ask Finch about your holdings or a thesis…" />
       </KeyboardAvoidingView>
     </SafeAreaView>
+  );
+}
+
+function NavChip({ icon: Icon, label, badge, accent, onPress }: {
+  icon: React.ComponentType<{ size?: number; color?: string; strokeWidth?: number }>;
+  label: string;
+  badge?: number;
+  accent?: boolean;
+  onPress: () => void;
+}) {
+  return (
+    <TouchableOpacity
+      onPress={() => { Haptics.selectionAsync(); onPress(); }}
+      activeOpacity={0.7}
+      style={[styles.navChip, accent && styles.navChipAccent]}
+    >
+      <Icon size={14} color={accent ? '#047857' : '#57534e'} strokeWidth={2} />
+      <Text style={[styles.navChipText, accent && styles.navChipTextAccent]}>{label}</Text>
+      {badge ? <View style={styles.navChipDot}><Text style={styles.navChipDotText}>{badge}</Text></View> : null}
+    </TouchableOpacity>
   );
 }
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: '#fafaf9' },
   scroll: { paddingHorizontal: 16, paddingBottom: 24 },
-  header: { flexDirection: 'row', alignItems: 'center', paddingTop: 8, paddingBottom: 14 },
+  header: { flexDirection: 'row', alignItems: 'center', paddingTop: 8, paddingBottom: 10 },
   status: { fontFamily: 'DMSans-Medium', fontSize: 12, color: COLORS.gray500 },
-  hello: { fontFamily: 'DMSans-Bold', fontSize: 28, color: '#1c1917', letterSpacing: -0.7, marginTop: 4 },
+  hello: { fontFamily: 'DMSans-Bold', fontSize: 28, color: '#1c1917', letterSpacing: -0.7, marginTop: 2 },
   iconBtn: { width: 38, height: 38, alignItems: 'center', justifyContent: 'center' },
   badge: { position: 'absolute', top: 4, right: 3, minWidth: 16, height: 16, borderRadius: 8, backgroundColor: COLORS.red, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 3 },
   badgeText: { color: '#fff', fontSize: 9.5, fontFamily: 'DMSans-Bold' },
 
-  book: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', backgroundColor: '#fff', borderRadius: 16, borderWidth: 1, borderColor: COLORS.gray100, paddingHorizontal: 16, paddingVertical: 14, marginBottom: 10 },
+  navStrip: { gap: 8, paddingBottom: 14 },
+  navChip: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: '#fff', borderWidth: 1, borderColor: '#e7e5e4', borderRadius: 999, paddingHorizontal: 12, paddingVertical: 7 },
+  navChipAccent: { backgroundColor: '#ecfdf5', borderColor: '#a7f3d0' },
+  navChipText: { fontFamily: 'DMSans-Medium', fontSize: 13, color: '#292524' },
+  navChipTextAccent: { fontFamily: 'DMSans-Bold', color: '#047857' },
+  navChipDot: { minWidth: 16, height: 16, borderRadius: 8, backgroundColor: '#10b981', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 },
+  navChipDotText: { color: '#fff', fontSize: 10, fontFamily: 'DMSans-Bold' },
+
+  book: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', backgroundColor: '#fff', borderRadius: 16, borderWidth: 1, borderColor: COLORS.gray100, paddingHorizontal: 16, paddingVertical: 14, marginBottom: 12 },
   bookLabel: { fontFamily: 'DMSans-Medium', fontSize: 12, color: COLORS.gray500 },
-  bookValue: { fontFamily: 'DMSans-Bold', fontSize: 26, color: COLORS.gray900, letterSpacing: -0.6, marginTop: 2, fontVariant: ['tabular-nums'] },
+  bookValue: { fontFamily: 'DMSans-Bold', fontSize: 24, color: COLORS.gray900, letterSpacing: -0.5, marginTop: 2, fontVariant: ['tabular-nums'] },
   bookChange: { fontFamily: 'DMSans-Bold', fontSize: 16, fontVariant: ['tabular-nums'] },
   bookSub: { fontFamily: 'DMSans', fontSize: 11.5, color: COLORS.gray400 },
 
-  brief: { flexDirection: 'row', gap: 12, backgroundColor: '#fff', borderRadius: 22, padding: 18, marginBottom: 18,
-    shadowColor: '#1c1917', shadowOpacity: 0.06, shadowRadius: 18, shadowOffset: { width: 0, height: 6 }, elevation: 2 },
+  brief: { flexDirection: 'row', gap: 12, backgroundColor: '#fff', borderRadius: 20, padding: 16, marginBottom: 18,
+    shadowColor: '#1c1917', shadowOpacity: 0.05, shadowRadius: 14, shadowOffset: { width: 0, height: 4 }, elevation: 2 },
   briefMark: { paddingTop: 2 },
-  briefItem: { paddingVertical: 10 },
+  briefItem: { paddingVertical: 8 },
   briefDivider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: '#e7e5e4' },
-  tag: { fontFamily: 'DMSans-Bold', fontSize: 12.5, marginBottom: 2 },
-  briefTitle: { fontFamily: 'DMSans-Bold', fontSize: 17, color: '#1c1917', lineHeight: 23, letterSpacing: -0.2 },
-  briefBody: { fontFamily: 'DMSans', fontSize: 14.5, color: '#57534e', lineHeight: 21, marginTop: 3 },
-  cta: { alignSelf: 'flex-start', paddingHorizontal: 14, paddingVertical: 7, borderRadius: 999, backgroundColor: '#ecfdf5', marginTop: 10 },
+  tag: { fontFamily: 'DMSans-Bold', fontSize: 12, marginBottom: 2 },
+  briefTitle: { fontFamily: 'DMSans-Bold', fontSize: 16.5, color: '#1c1917', lineHeight: 22, letterSpacing: -0.2 },
+  briefBody: { fontFamily: 'DMSans', fontSize: 14, color: '#57534e', lineHeight: 20, marginTop: 3 },
+  cta: { alignSelf: 'flex-start', paddingHorizontal: 13, paddingVertical: 6, borderRadius: 999, backgroundColor: '#ecfdf5', marginTop: 9 },
   ctaAction: { backgroundColor: COLORS.emerald },
-  ctaText: { fontFamily: 'DMSans-Bold', fontSize: 13, color: '#047857' },
-  quiet: { fontFamily: 'DMSans-Medium', fontSize: 16, color: '#1c1917', lineHeight: 23, paddingVertical: 4 },
-  nextRun: { fontFamily: 'DMSans', fontSize: 12.5, color: '#a8a29e', marginTop: 10 },
+  ctaText: { fontFamily: 'DMSans-Bold', fontSize: 12.5, color: '#047857' },
+  quiet: { fontFamily: 'DMSans-Medium', fontSize: 15.5, color: '#1c1917', lineHeight: 22, paddingVertical: 4 },
+  nextRun: { fontFamily: 'DMSans', fontSize: 12, color: '#a8a29e', marginTop: 8 },
 
   guest: { backgroundColor: '#fff', borderRadius: 18, borderWidth: 1, borderColor: '#d1fae5', padding: 18, marginBottom: 14 },
   guestTitle: { fontFamily: 'DMSans-Bold', fontSize: 18, color: COLORS.gray900, lineHeight: 24, letterSpacing: -0.3 },
@@ -515,16 +674,39 @@ const styles = StyleSheet.create({
   guestBtn: { alignSelf: 'flex-start', backgroundColor: COLORS.emerald, borderRadius: 999, paddingHorizontal: 18, paddingVertical: 10, marginTop: 14 },
   guestBtnText: { color: '#fff', fontFamily: 'DMSans-Bold', fontSize: 14 },
 
-  panel: { flexDirection: 'row', flexWrap: 'wrap', backgroundColor: '#fff', borderRadius: 18, borderWidth: StyleSheet.hairlineWidth, borderColor: '#e7e5e4', overflow: 'hidden' },
-  tile: { paddingHorizontal: 16, paddingVertical: 16, minHeight: 104 },
-  tileBottom: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: '#e7e5e4' },
-  tileRight: { borderRightWidth: StyleSheet.hairlineWidth, borderRightColor: '#e7e5e4' },
-  tileHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  attnDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: '#10b981' },
-  tileTitle: { fontFamily: 'DMSans-Bold', fontSize: 15.5, color: '#1c1917', marginTop: 12, letterSpacing: -0.1 },
-  tileLine: { fontFamily: 'DMSans', fontSize: 13, color: '#78716c', marginTop: 2, lineHeight: 18 },
-  tileLineOn: { color: '#047857', fontFamily: 'DMSans-Medium' },
+  sectionHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 },
+  sectionTitle: { fontFamily: 'DMSans-Bold', fontSize: 15.5, color: '#1c1917' },
+  sectionLink: { fontFamily: 'DMSans-Bold', fontSize: 13, color: '#047857' },
 
-  pulse: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: 4, paddingVertical: 14, marginTop: 4 },
+  filterRow: { flexDirection: 'row', gap: 6, marginBottom: 10 },
+  filterPill: { paddingHorizontal: 10, paddingVertical: 5, borderRadius: 999, backgroundColor: '#f5f5f4' },
+  filterPillOn: { backgroundColor: '#1c1917' },
+  filterPillText: { fontFamily: 'DMSans-Medium', fontSize: 12, color: '#57534e' },
+  filterPillTextOn: { color: '#fff' },
+
+  card: { backgroundColor: '#fff', borderRadius: 18, borderWidth: StyleSheet.hairlineWidth, borderColor: '#e7e5e4', overflow: 'hidden' },
+  stockRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14, paddingVertical: 12 },
+  rowDivider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: '#f5f5f4' },
+  stockSym: { fontFamily: 'DMSans-Bold', fontSize: 15, color: '#1c1917' },
+  heldTag: { backgroundColor: '#ecfdf5', paddingHorizontal: 6, paddingVertical: 2, borderRadius: 5 },
+  heldTagText: { fontFamily: 'DMSans-Bold', fontSize: 10, color: '#047857' },
+  statusTag: { paddingHorizontal: 6, paddingVertical: 2, borderRadius: 5 },
+  statusTagText: { fontFamily: 'DMSans-Bold', fontSize: 10 },
+  thesisLine: { fontFamily: 'DMSans', fontSize: 12.5, color: '#78716c', marginTop: 2 },
+  writeThesis: { fontFamily: 'DMSans-Bold', fontSize: 12, color: '#047857' },
+  stockPrice: { fontFamily: 'DMSans-Bold', fontSize: 14, color: '#1c1917', fontVariant: ['tabular-nums'] },
+  stockChg: { fontFamily: 'DMSans-Medium', fontSize: 12, fontVariant: ['tabular-nums'], marginTop: 1 },
+
+  previewBtn: { backgroundColor: '#ecfdf5', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 999 },
+  previewBtnText: { fontFamily: 'DMSans-Bold', fontSize: 12, color: '#047857' },
+
+  emptyTitle: { fontFamily: 'DMSans-Bold', fontSize: 15, color: '#1c1917' },
+  emptySub: { fontFamily: 'DMSans', fontSize: 13, color: '#78716c', marginTop: 3 },
+  quickRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 12 },
+  quickChip: { flexDirection: 'row', alignItems: 'center', gap: 4, borderWidth: 1, borderColor: '#e7e5e4', borderRadius: 999, paddingHorizontal: 11, paddingVertical: 6 },
+  quickChipText: { fontFamily: 'DMSans-Bold', fontSize: 13, color: '#1c1917' },
+  emptyRow: { fontFamily: 'DMSans', fontSize: 13.5, color: '#78716c', padding: 16, textAlign: 'center' },
+
+  pulse: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: 4, paddingVertical: 12, marginTop: 4 },
   pulseItem: { fontFamily: 'DMSans-Medium', fontSize: 13, color: '#78716c', fontVariant: ['tabular-nums'] },
 });

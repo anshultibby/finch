@@ -6,11 +6,24 @@ import React, { createContext, useContext, useState, useCallback, ReactNode } fr
 // View types
 // ─────────────────────────────────────────────────────────────────────────────
 
-// `home` is the proactive one-page home (brief + six cards); each card opens
-// one of the tool views below. `markets` is the classic tabbed dashboard
-// (markets / earnings / watchlist / portfolio), reached from the pulse strip.
+// Primary destinations:
+//   - `home`: Today — Finch's brief + live scannable holdings/theses + upcoming earnings
+//   - `portfolio`: Book & Theses, Earnings, Checks & Briefs, Trading (opt-in)
+//   - `screener`: Plain-English + filter stock discovery
+//   - `workspace`: Boards, Tasks, Memory
+//   - `chat`: Unified Ask Finch workspace
+//   - `stock`: Thesis-first stock detail
+//   - `markets`: Quiet market overview reached from the Today index strip
+// Legacy view names (`watching`, `calendar`, `trader`, `jobs`, `widgets`,
+// `tasks`, `memory-store`, `assistant`, `research`) remain valid and map cleanly
+// inside AppLayout so no deep link or callback breaks.
+export type PortfolioTab = 'book' | 'earnings' | 'checks' | 'trading';
+export type WorkspaceTab = 'boards' | 'tasks' | 'memory';
+
 export type View =
   | { type: 'home' }
+  | { type: 'portfolio'; tab?: PortfolioTab }
+  | { type: 'workspace'; tab?: WorkspaceTab; widgetId?: string }
   | { type: 'assistant' }
   | { type: 'screener' }
   | { type: 'trader' }
