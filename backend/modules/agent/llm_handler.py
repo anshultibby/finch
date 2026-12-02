@@ -318,6 +318,12 @@ class LLMHandler:
                     from .agy_harness import agy_acompletion
                     response = await agy_acompletion(**kwargs)
                 else:
+                    if isinstance(kwargs.get("messages"), list):
+                        from .llm_stream import normalize_images_for_provider
+                        kwargs = {
+                            **kwargs,
+                            "messages": normalize_images_for_provider(kwargs["messages"], model),
+                        }
                     response = await acompletion(**kwargs)
                 
                 # Handle streaming vs non-streaming

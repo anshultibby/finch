@@ -139,6 +139,117 @@ def _log_cache_diagnostics(
         logger.debug(f"Cache diagnostics log failed (non-fatal): {exc}")
 
 
+def _to_openai_image_block(block: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """Convert Anthropic or OpenAI image content blocks to OpenAI `image_url` format."""
+    if not isinstance(block, dict):
+        return None
+    btype = block.get("type")
+    if btype == "image_url" and isinstance(block.get("image_url"), dict):
+        return block
+    if btype == "image" and isinstance(block.get("source"), dict):
+        src = block["source"]
+        if src.get("type") == "base64" and src.get("data"):
+            mt = src.get("media_type") or "image/png"
+            return {"type": "image_url", "image_url": {"url": f"data:{mt};base64,{src['data']}"}}
+        if src.get("type") == "url" and src.get("url"):
+            return {"type": "image_url", "image_url": {"url": src["url"]}}
+    return None
+
+
+def normalize_images_for_provider(
+    messages: List[Dict[str, Any]],
+    model_name: str,
+) -> List[Dict[str, Any]]:
+    """Normalize multimodal image blocks for non-Anthropic providers.
+
+    Tool execution (e.g. `read_chat_file` on a generated chart PNG) stores
+    images as Anthropic-style `{"type": "image", "source": {"type": "base64", ...}}`
+    blocks inside `role="tool"` messages. OpenAI-compatible endpoints — including
+    Google's `/v1beta/openai/` endpoint used by Gemini 4 Neon — reject both
+    `type: "image"` and `type: "image_url"` inside `role="tool"` with HTTP 400
+    (`Invalid content part type`).
+
+    For non-Anthropic providers, strip image blocks from `role="tool"` messages
+    (preserving text) and emit them as OpenAI `image_url` blocks in a `role="user"`
+    message immediately after that turn's contiguous `role="tool"` block. Also
+    converts any Anthropic-style image blocks inside `role="user"` messages.
+    """
+    from core.model_registry import resolve as _resolve_model
+
+    provider = _resolve_model(model_name).provider
+    if provider in ("anthropic", "agy"):
+        return messages
+
+    out: List[Dict[str, Any]] = []
+    pending_tool_images: List[Dict[str, Any]] = []
+
+    def _flush_pending_into(next_msg: Optional[Dict[str, Any]] = None) -> bool:
+        """Flush buffered tool images. If `next_msg` is already a user message,
+        prepend them into it to avoid consecutive `role="user"` turns."""
+        nonlocal pending_tool_images
+        if not pending_tool_images:
+            return False
+        imgs = pending_tool_images
+        pending_tool_images = []
+        if next_msg is not None and next_msg.get("role") == "user":
+            content = next_msg.get("content")
+            if isinstance(content, list):
+                merged = imgs + [(_to_openai_image_block(b) or b) for b in content]
+            elif isinstance(content, str) and content:
+                merged = imgs + [{"type": "text", "text": content}]
+            else:
+                merged = imgs
+            out.append({**next_msg, "content": merged})
+            return True
+        out.append({"role": "user", "content": imgs})
+        return False
+
+    for m in messages:
+        role = m.get("role")
+        if role != "tool" and pending_tool_images:
+            consumed = _flush_pending_into(m)
+            if consumed:
+                continue
+
+        content = m.get("content")
+        if role == "tool" and isinstance(content, list):
+            text_blocks: List[Dict[str, Any]] = []
+            img_blocks: List[Dict[str, Any]] = []
+            for block in content:
+                converted = _to_openai_image_block(block)
+                if converted is not None:
+                    img_blocks.append(converted)
+                else:
+                    text_blocks.append(block)
+            if img_blocks:
+                caption = " ".join(
+                    b.get("text", "").strip()
+                    for b in text_blocks
+                    if isinstance(b, dict) and b.get("type") == "text" and b.get("text")
+                ).strip()
+                tool_note = (
+                    f"{caption} (Image attached in the following user message.)"
+                    if caption
+                    else "Image attached in the following user message."
+                )
+                out.append({**m, "content": [{"type": "text", "text": tool_note}]})
+                if caption:
+                    pending_tool_images.append({"type": "text", "text": caption})
+                pending_tool_images.extend(img_blocks)
+            else:
+                out.append(m)
+        elif role == "user" and isinstance(content, list):
+            converted_blocks = [(_to_openai_image_block(b) or b) for b in content]
+            out.append({**m, "content": converted_blocks})
+        else:
+            out.append(m)
+
+    if pending_tool_images:
+        _flush_pending_into(None)
+
+    return out
+
+
 async def stream_llm_response(
     messages: List[Dict[str, Any]],
     tools: List[Dict[str, Any]],
@@ -232,6 +343,11 @@ async def stream_llm_response(
                 }
             cleaned_messages.append(m)
         messages = cleaned_messages
+
+    # Non-Anthropic OpenAI-compat providers (Gemini Neon, OpenAI, Z.ai) reject
+    # image blocks inside `role="tool"` messages with HTTP 400. Hoist them to
+    # OpenAI `image_url` blocks in a follow-up `role="user"` message.
+    messages = normalize_images_for_provider(messages, model_name)
 
     llm_kwargs["messages"] = messages
     if tools:
