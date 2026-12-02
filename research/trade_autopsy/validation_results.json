@@ -1,0 +1,3420 @@
+{
+  "benchmark_window": [
+    "2024-01-02",
+    "2026-11-30"
+  ],
+  "universe_size": 16,
+  "latency_benchmark": {
+    "cold_fetch": {
+      "symbols_requested": 16,
+      "symbols_loaded": 16,
+      "mem_cache_hits": 0,
+      "disk_cache_hits": 0,
+      "api_fetches": 16,
+      "polygon_fallbacks": 0,
+      "failed_symbols": [],
+      "elapsed_ms": 709.1
+    },
+    "disk_cache": {
+      "symbols_requested": 16,
+      "symbols_loaded": 16,
+      "mem_cache_hits": 0,
+      "disk_cache_hits": 16,
+      "api_fetches": 0,
+      "polygon_fallbacks": 0,
+      "failed_symbols": [],
+      "elapsed_ms": 18.6
+    },
+    "mem_cache": {
+      "symbols_requested": 16,
+      "symbols_loaded": 16,
+      "mem_cache_hits": 16,
+      "disk_cache_hits": 0,
+      "api_fetches": 0,
+      "polygon_fallbacks": 0,
+      "failed_symbols": [],
+      "elapsed_ms": 11.0
+    }
+  },
+  "personas": {
+    "Persona A: Chaser / Tilt Trader": {
+      "summary": {
+        "closed_trade_count": 46,
+        "open_lot_count": 2,
+        "unmatched_sell_count": 0,
+        "unique_symbols_closed": 13,
+        "date_range": [
+          "2024-02-14",
+          "2026-09-18"
+        ],
+        "benchmark": "SPY",
+        "total_realized_pnl_dollars": -4456.22,
+        "total_unrealized_pnl_dollars": -165.66,
+        "open_market_value_dollars": 4834.33,
+        "win_rate_pct": 37.0,
+        "avg_return_pct": -2.66,
+        "median_return_pct": -1.77,
+        "avg_spy_return_pct": 0.27,
+        "avg_alpha_pct": -2.93,
+        "total_alpha_dollars": -5004.39,
+        "return_ci_95": [
+          -4.86,
+          -0.45
+        ],
+        "alpha_ci_95": [
+          -4.92,
+          -0.86
+        ],
+        "p_value_vs_zero": 0.0254,
+        "profit_factor": 0.4,
+        "expectancy_dollars": -96.87,
+        "avg_holding_days": 6.6,
+        "median_position_size": 2500.01
+      },
+      "top_dollar_leaks": [
+        {
+          "leak_id": "holding_period_intraday_short",
+          "title": "Intraday / 1\u20133d Trades",
+          "dollar_cost": 5554.58,
+          "alpha_drag_dollars": 5782.52,
+          "headline": "Stopping Intraday / 1\u20133d Trades would have saved ~$5,555 (15% win rate, n=34, avg return -4.89%)",
+          "n": 34,
+          "win_rate_pct": 14.7,
+          "avg_return_pct": -4.89,
+          "avg_alpha_pct": -4.88,
+          "p_value": 0.0,
+          "confidence_level": "high",
+          "confidence_note": "Statistically significant pattern (n=34, p=0.0000 < 0.05).",
+          "actionable_rule": "Reduce or eliminate Intraday / 1\u20133d trades and shift capital to your higher-alpha holding window."
+        },
+        {
+          "leak_id": "panic_selling_bottoms",
+          "title": "Panic-Selling Local Bottoms",
+          "dollar_cost": 4611.25,
+          "alpha_drag_dollars": 16823.4,
+          "headline": "17 losing exits rebounded >=+5% (5d) or >=+10% (20d) right after you sold (-$4,611 realized; ~$16,823 rebound missed)",
+          "n": 17,
+          "win_rate_pct": 0.0,
+          "avg_return_pct": -6.95,
+          "avg_alpha_pct": -6.98,
+          "p_value": null,
+          "confidence_level": "low",
+          "confidence_note": "Observable dollar impact (n=17), though variance is high; track for stability.",
+          "actionable_rule": "Before selling a sharp red move, check whether your thesis actually broke vs routine volatility."
+        },
+        {
+          "leak_id": "tilt_post_loss",
+          "title": "Tilt / Post-Loss Entries",
+          "dollar_cost": 2693.91,
+          "alpha_drag_dollars": 3140.92,
+          "headline": "Stopping Tilt / Post-Loss Entries would have saved ~$2,694 (19% win rate, n=16, avg return -3.24%)",
+          "n": 16,
+          "win_rate_pct": 18.8,
+          "avg_return_pct": -3.24,
+          "avg_alpha_pct": -3.78,
+          "p_value": 0.186,
+          "confidence_level": "low",
+          "confidence_note": "Observable dollar impact (n=16, p=0.186), though variance is high; track for stability.",
+          "actionable_rule": "Enforce a 3-trading-day cooldown (or 50% size cap) immediately after closing a losing trade."
+        },
+        {
+          "leak_id": "oversized_trades",
+          "title": "Oversized Positions (>1.5\u00d7 Median)",
+          "dollar_cost": 2693.91,
+          "alpha_drag_dollars": 3140.92,
+          "headline": "Stopping Oversized Positions (>1.5\u00d7 Median) would have saved ~$2,694 (19% win rate, n=16, avg return -3.24%)",
+          "n": 16,
+          "win_rate_pct": 18.8,
+          "avg_return_pct": -3.24,
+          "avg_alpha_pct": -3.78,
+          "p_value": 0.186,
+          "confidence_level": "low",
+          "confidence_note": "Observable dollar impact (n=16, p=0.186), though variance is high; track for stability.",
+          "actionable_rule": "Cap single-trade size near your $2,500 median (<=1.5\u00d7) until edge on high-conviction bets improves."
+        },
+        {
+          "leak_id": "chasing_green_days",
+          "title": "Chasing Green Days",
+          "dollar_cost": 2293.09,
+          "alpha_drag_dollars": 2401.62,
+          "headline": "Stopping Chasing Green Days would have saved ~$2,293 (17% win rate, n=24, avg return -4.31%)",
+          "n": 24,
+          "win_rate_pct": 16.7,
+          "avg_return_pct": -4.31,
+          "avg_alpha_pct": -4.21,
+          "p_value": 0.0149,
+          "confidence_level": "high",
+          "confidence_note": "Statistically significant pattern (n=24, p=0.0149 < 0.05).",
+          "actionable_rule": "Avoid buying stocks already up >4% on the day or >10% over the prior 5 sessions; wait for a pullback or halve size."
+        }
+      ],
+      "personal_edge": {
+        "best_holding_period": "swing_4_15d",
+        "strengths": [
+          {
+            "edge_id": "holding_period_swing_4_15d",
+            "title": "Swing 4\u201315d Holding Window",
+            "headline": "Swing 4\u201315d trades beat SPY by +2.59% avg (+$778 alpha, 100% win rate, n=12)",
+            "n": 12,
+            "win_rate_pct": 100.0,
+            "avg_return_pct": 3.66,
+            "avg_alpha_pct": 2.59,
+            "total_alpha_dollars": 778.14,
+            "total_pnl_dollars": 1098.37,
+            "confidence_level": "high"
+          }
+        ],
+        "top_symbols": [
+          {
+            "symbol": "GOOGL",
+            "n": 4,
+            "win_rate_pct": 100.0,
+            "total_pnl_dollars": 411.6,
+            "avg_return_pct": 4.12,
+            "avg_alpha_pct": 3.28,
+            "total_alpha_dollars": 328.25
+          },
+          {
+            "symbol": "AAPL",
+            "n": 2,
+            "win_rate_pct": 100.0,
+            "total_pnl_dollars": 294.53,
+            "avg_return_pct": 5.89,
+            "avg_alpha_pct": 4.95,
+            "total_alpha_dollars": 247.3
+          },
+          {
+            "symbol": "AMZN",
+            "n": 2,
+            "win_rate_pct": 100.0,
+            "total_pnl_dollars": 187.57,
+            "avg_return_pct": 3.75,
+            "avg_alpha_pct": 1.6,
+            "total_alpha_dollars": 80.16
+          },
+          {
+            "symbol": "META",
+            "n": 1,
+            "win_rate_pct": 100.0,
+            "total_pnl_dollars": 71.19,
+            "avg_return_pct": 2.85,
+            "avg_alpha_pct": 1.93,
+            "total_alpha_dollars": 48.13
+          },
+          {
+            "symbol": "MSFT",
+            "n": 1,
+            "win_rate_pct": 100.0,
+            "total_pnl_dollars": 66.66,
+            "avg_return_pct": 2.67,
+            "avg_alpha_pct": 1.74,
+            "total_alpha_dollars": 43.59
+          }
+        ],
+        "worst_symbols": [
+          {
+            "symbol": "COIN",
+            "n": 7,
+            "win_rate_pct": 14.3,
+            "total_pnl_dollars": -1910.19,
+            "avg_return_pct": -6.8,
+            "avg_alpha_pct": -5.9,
+            "total_alpha_dollars": -1785.52
+          },
+          {
+            "symbol": "MSTR",
+            "n": 6,
+            "win_rate_pct": 16.7,
+            "total_pnl_dollars": -1006.95,
+            "avg_return_pct": -5.68,
+            "avg_alpha_pct": -6.53,
+            "total_alpha_dollars": -1216.02
+          },
+          {
+            "symbol": "SMCI",
+            "n": 7,
+            "win_rate_pct": 28.6,
+            "total_pnl_dollars": -929.0,
+            "avg_return_pct": -4.49,
+            "avg_alpha_pct": -4.39,
+            "total_alpha_dollars": -893.01
+          },
+          {
+            "symbol": "TSLA",
+            "n": 5,
+            "win_rate_pct": 0.0,
+            "total_pnl_dollars": -823.79,
+            "avg_return_pct": -3.94,
+            "avg_alpha_pct": -4.81,
+            "total_alpha_dollars": -1010.73
+          },
+          {
+            "symbol": "NVDA",
+            "n": 2,
+            "win_rate_pct": 0.0,
+            "total_pnl_dollars": -449.14,
+            "avg_return_pct": -8.98,
+            "avg_alpha_pct": -7.78,
+            "total_alpha_dollars": -388.79
+          }
+        ]
+      },
+      "behavioral_buckets": {
+        "chasing_green_days": {
+          "chasing": {
+            "n": 24,
+            "win_rate_pct": 16.7,
+            "total_pnl_dollars": -2293.09,
+            "avg_pnl_dollars": -95.55,
+            "avg_return_pct": -4.31,
+            "median_return_pct": -3.56,
+            "return_ci_95": [
+              -7.46,
+              -1.3
+            ],
+            "avg_alpha_pct": -4.21,
+            "total_alpha_dollars": -2401.62,
+            "alpha_ci_95": [
+              -7.01,
+              -1.18
+            ],
+            "avg_holding_days": 4.2,
+            "avg_size_dollars": 3175.0,
+            "p_value_vs_zero": 0.0149,
+            "p_value_vs_baseline": 0.133,
+            "p_value": 0.0149,
+            "confidence_level": "high",
+            "confidence_note": "Statistically significant pattern (n=24, p=0.0149 < 0.05)."
+          },
+          "non_chasing": {
+            "n": 22,
+            "win_rate_pct": 59.1,
+            "total_pnl_dollars": -2163.13,
+            "avg_pnl_dollars": -98.32,
+            "avg_return_pct": -0.85,
+            "median_return_pct": 1.61,
+            "return_ci_95": [
+              -3.87,
+              1.98
+            ],
+            "avg_alpha_pct": -1.54,
+            "total_alpha_dollars": -2602.77,
+            "alpha_ci_95": [
+              -4.33,
+              0.99
+            ],
+            "avg_holding_days": 9.2,
+            "avg_size_dollars": 3727.27,
+            "p_value_vs_zero": 0.5891,
+            "p_value_vs_baseline": 0.133,
+            "p_value": 0.133,
+            "confidence_level": "low",
+            "confidence_note": "Observable dollar impact (n=22, p=0.133), though variance is high; track for stability."
+          },
+          "sub_buckets": {
+            "intraday_gt_4pct": {
+              "n": 19,
+              "win_rate_pct": 21.1,
+              "total_pnl_dollars": -1466.36,
+              "avg_pnl_dollars": -77.18,
+              "avg_return_pct": -3.73,
+              "median_return_pct": -2.37,
+              "return_ci_95": [
+                -7.11,
+                -0.07
+              ],
+              "avg_alpha_pct": -3.71,
+              "total_alpha_dollars": -1566.31,
+              "alpha_ci_95": [
+                -6.89,
+                -0.33
+              ],
+              "avg_holding_days": 4.1,
+              "avg_size_dollars": 3210.52,
+              "p_value_vs_zero": 0.0722,
+              "p_value_vs_baseline": null,
+              "p_value": 0.0722,
+              "confidence_level": "moderate",
+              "confidence_note": "Moderately significant pattern (n=19, p=0.072 < 0.10)."
+            },
+            "five_day_runup_gt_10pct": {
+              "n": 11,
+              "win_rate_pct": 9.1,
+              "total_pnl_dollars": -1077.14,
+              "avg_pnl_dollars": -97.92,
+              "avg_return_pct": -4.07,
+              "median_return_pct": -2.32,
+              "return_ci_95": [
+                -8.65,
+                1.24
+              ],
+              "avg_alpha_pct": -4.0,
+              "total_alpha_dollars": -1126.46,
+              "alpha_ci_95": [
+                -8.64,
+                1.41
+              ],
+              "avg_holding_days": 4.4,
+              "avg_size_dollars": 3236.36,
+              "p_value_vs_zero": 0.1524,
+              "p_value_vs_baseline": null,
+              "p_value": 0.1524,
+              "confidence_level": "low",
+              "confidence_note": "Observable dollar impact (n=11, p=0.152), though variance is high; track for stability."
+            },
+            "high_rvol_chase_ge_2x": {
+              "n": 3,
+              "win_rate_pct": 33.3,
+              "total_pnl_dollars": 69.4,
+              "avg_pnl_dollars": 23.13,
+              "avg_return_pct": 0.26,
+              "median_return_pct": -1.05,
+              "return_ci_95": [
+                -14.74,
+                16.58
+              ],
+              "avg_alpha_pct": -0.1,
+              "total_alpha_dollars": 35.32,
+              "alpha_ci_95": [
+                -14.48,
+                16.05
+              ],
+              "avg_holding_days": 3.3,
+              "avg_size_dollars": 4300.0,
+              "p_value_vs_zero": 0.9795,
+              "p_value_vs_baseline": null,
+              "p_value": 0.9795,
+              "confidence_level": "insufficient",
+              "confidence_note": "Very small sample (n=3) \u2014 directional only; need >=10 trades for statistical confidence."
+            }
+          }
+        },
+        "tilt_post_loss": {
+          "post_loss_entries": {
+            "n": 16,
+            "win_rate_pct": 18.8,
+            "total_pnl_dollars": -2693.91,
+            "avg_pnl_dollars": -168.37,
+            "avg_return_pct": -3.24,
+            "median_return_pct": -2.77,
+            "return_ci_95": [
+              -7.78,
+              1.23
+            ],
+            "avg_alpha_pct": -3.78,
+            "total_alpha_dollars": -3140.92,
+            "alpha_ci_95": [
+              -7.99,
+              0.6
+            ],
+            "avg_holding_days": 2.9,
+            "avg_size_dollars": 5200.0,
+            "p_value_vs_zero": 0.186,
+            "p_value_vs_baseline": 0.7416,
+            "p_value": 0.186,
+            "confidence_level": "low",
+            "confidence_note": "Observable dollar impact (n=16, p=0.186), though variance is high; track for stability."
+          },
+          "calm_entries": {
+            "n": 30,
+            "win_rate_pct": 46.7,
+            "total_pnl_dollars": -1762.3,
+            "avg_pnl_dollars": -58.74,
+            "avg_return_pct": -2.35,
+            "median_return_pct": -1.1,
+            "return_ci_95": [
+              -4.92,
+              -0.03
+            ],
+            "avg_alpha_pct": -2.48,
+            "total_alpha_dollars": -1863.47,
+            "alpha_ci_95": [
+              -4.76,
+              -0.43
+            ],
+            "avg_holding_days": 8.6,
+            "avg_size_dollars": 2500.0,
+            "p_value_vs_zero": 0.0762,
+            "p_value_vs_baseline": 0.7416,
+            "p_value": 0.0762,
+            "confidence_level": "moderate",
+            "confidence_note": "Moderately significant pattern (n=30, p=0.076 < 0.10)."
+          },
+          "sub_buckets": {
+            "tilt_and_oversized": {
+              "n": 16,
+              "win_rate_pct": 18.8,
+              "total_pnl_dollars": -2693.91,
+              "avg_pnl_dollars": -168.37,
+              "avg_return_pct": -3.24,
+              "median_return_pct": -2.77,
+              "return_ci_95": [
+                -7.78,
+                1.23
+              ],
+              "avg_alpha_pct": -3.78,
+              "total_alpha_dollars": -3140.92,
+              "alpha_ci_95": [
+                -7.99,
+                0.6
+              ],
+              "avg_holding_days": 2.9,
+              "avg_size_dollars": 5200.0,
+              "p_value_vs_zero": 0.186,
+              "p_value_vs_baseline": 0.7416,
+              "p_value": 0.186,
+              "confidence_level": "low",
+              "confidence_note": "Observable dollar impact (n=16, p=0.186), though variance is high; track for stability."
+            },
+            "same_symbol_revenge": {
+              "n": 2,
+              "win_rate_pct": 50.0,
+              "total_pnl_dollars": 30.33,
+              "avg_pnl_dollars": 15.16,
+              "avg_return_pct": 0.29,
+              "median_return_pct": 0.29,
+              "return_ci_95": [
+                -16.0,
+                16.58
+              ],
+              "avg_alpha_pct": 0.78,
+              "total_alpha_dollars": 80.82,
+              "alpha_ci_95": [
+                -14.5,
+                16.05
+              ],
+              "avg_holding_days": 4.5,
+              "avg_size_dollars": 5200.01,
+              "p_value_vs_zero": 0.9886,
+              "p_value_vs_baseline": 0.8977,
+              "p_value": 0.8977,
+              "confidence_level": "insufficient",
+              "confidence_note": "Very small sample (n=2) \u2014 directional only; need >=10 trades for statistical confidence."
+            }
+          }
+        },
+        "disposition_effect": {
+          "winner_count": 17,
+          "loser_count": 29,
+          "winner_avg_hold_days": 11.5,
+          "loser_avg_hold_days": 3.8,
+          "winner_median_hold_days": 14.0,
+          "loser_median_hold_days": 4.0,
+          "loser_to_winner_hold_ratio": 0.33,
+          "avg_winner_return_pct": 4.78,
+          "avg_loser_return_pct": -7.02,
+          "payoff_ratio": 0.68,
+          "winner_avg_post_exit_20d_pct": -0.29,
+          "loser_avg_mae_pct": -10.59,
+          "bag_hold_threshold_days": 28,
+          "bag_held_losers": {
+            "n": 0,
+            "win_rate_pct": null,
+            "total_pnl_dollars": 0.0,
+            "avg_pnl_dollars": null,
+            "avg_return_pct": null,
+            "median_return_pct": null,
+            "return_ci_95": [
+              null,
+              null
+            ],
+            "avg_alpha_pct": null,
+            "total_alpha_dollars": 0.0,
+            "alpha_ci_95": [
+              null,
+              null
+            ],
+            "avg_holding_days": null,
+            "avg_size_dollars": null,
+            "p_value_vs_zero": null,
+            "p_value_vs_baseline": null,
+            "p_value": null,
+            "confidence_level": "insufficient",
+            "confidence_note": "No trades observed in this bucket."
+          },
+          "estimated_stop_cap_savings_dollars": 0.0,
+          "has_disposition_bias": false,
+          "hold_asymmetry_p_value": 1.0,
+          "confidence_level": "low",
+          "confidence_note": "Observable dollar impact (n=29, p=1.000), though variance is high; track for stability."
+        },
+        "holding_period_edge": {
+          "intraday_short": {
+            "label": "Intraday / 1\u20133d",
+            "n": 34,
+            "win_rate_pct": 14.7,
+            "total_pnl_dollars": -5554.58,
+            "avg_pnl_dollars": -163.37,
+            "avg_return_pct": -4.89,
+            "median_return_pct": -4.58,
+            "return_ci_95": [
+              -7.53,
+              -2.42
+            ],
+            "avg_alpha_pct": -4.88,
+            "total_alpha_dollars": -5782.52,
+            "alpha_ci_95": [
+              -7.34,
+              -2.46
+            ],
+            "avg_holding_days": 3.8,
+            "avg_size_dollars": 3770.59,
+            "p_value_vs_zero": 0.0008,
+            "p_value_vs_baseline": 0.0,
+            "p_value": 0.0,
+            "confidence_level": "high",
+            "confidence_note": "Statistically significant pattern (n=34, p=0.0000 < 0.05)."
+          },
+          "swing_4_15d": {
+            "label": "Swing 4\u201315d",
+            "n": 12,
+            "win_rate_pct": 100.0,
+            "total_pnl_dollars": 1098.37,
+            "avg_pnl_dollars": 91.53,
+            "avg_return_pct": 3.66,
+            "median_return_pct": 2.54,
+            "return_ci_95": [
+              2.15,
+              5.49
+            ],
+            "avg_alpha_pct": 2.59,
+            "total_alpha_dollars": 778.14,
+            "alpha_ci_95": [
+              1.4,
+              3.92
+            ],
+            "avg_holding_days": 14.6,
+            "avg_size_dollars": 2500.0,
+            "p_value_vs_zero": 0.0021,
+            "p_value_vs_baseline": 0.0,
+            "p_value": 0.0,
+            "confidence_level": "high",
+            "confidence_note": "Statistically significant pattern (n=12, p=0.0000 < 0.05)."
+          },
+          "position_15d_plus": {
+            "label": "Position 15d+",
+            "n": 0,
+            "win_rate_pct": null,
+            "total_pnl_dollars": 0.0,
+            "avg_pnl_dollars": null,
+            "avg_return_pct": null,
+            "median_return_pct": null,
+            "return_ci_95": [
+              null,
+              null
+            ],
+            "avg_alpha_pct": null,
+            "total_alpha_dollars": 0.0,
+            "alpha_ci_95": [
+              null,
+              null
+            ],
+            "avg_holding_days": null,
+            "avg_size_dollars": null,
+            "p_value_vs_zero": null,
+            "p_value_vs_baseline": null,
+            "p_value": null,
+            "confidence_level": "insufficient",
+            "confidence_note": "No trades observed in this bucket."
+          }
+        },
+        "sizing_discipline": {
+          "median_position_size": 2500.01,
+          "oversize_threshold_dollars": 3750.02,
+          "oversized": {
+            "n": 16,
+            "win_rate_pct": 18.8,
+            "total_pnl_dollars": -2693.91,
+            "avg_pnl_dollars": -168.37,
+            "avg_return_pct": -3.24,
+            "median_return_pct": -2.77,
+            "return_ci_95": [
+              -7.78,
+              1.23
+            ],
+            "avg_alpha_pct": -3.78,
+            "total_alpha_dollars": -3140.92,
+            "alpha_ci_95": [
+              -7.99,
+              0.6
+            ],
+            "avg_holding_days": 2.9,
+            "avg_size_dollars": 5200.0,
+            "p_value_vs_zero": 0.186,
+            "p_value_vs_baseline": 0.7416,
+            "p_value": 0.186,
+            "confidence_level": "low",
+            "confidence_note": "Observable dollar impact (n=16, p=0.186), though variance is high; track for stability."
+          },
+          "normal_sized": {
+            "n": 30,
+            "win_rate_pct": 46.7,
+            "total_pnl_dollars": -1762.3,
+            "avg_pnl_dollars": -58.74,
+            "avg_return_pct": -2.35,
+            "median_return_pct": -1.1,
+            "return_ci_95": [
+              -4.92,
+              -0.03
+            ],
+            "avg_alpha_pct": -2.48,
+            "total_alpha_dollars": -1863.47,
+            "alpha_ci_95": [
+              -4.76,
+              -0.43
+            ],
+            "avg_holding_days": 8.6,
+            "avg_size_dollars": 2500.0,
+            "p_value_vs_zero": 0.0762,
+            "p_value_vs_baseline": 0.7416,
+            "p_value": 0.0762,
+            "confidence_level": "moderate",
+            "confidence_note": "Moderately significant pattern (n=30, p=0.076 < 0.10)."
+          },
+          "equal_weight_counterfactual_pnl": -3057.46,
+          "sizing_alpha_dollars": -1398.75,
+          "size_return_spearman_rho": -0.13,
+          "size_return_p_value": 0.3894
+        },
+        "exit_timing": {
+          "trades_with_5d_post_exit": 46,
+          "trades_with_20d_post_exit": 46,
+          "avg_post_exit_5d_pct": 2.66,
+          "avg_post_exit_20d_pct": 7.61,
+          "winners_post_exit_5d_pct": 2.58,
+          "winners_post_exit_20d_pct": -0.29,
+          "losers_post_exit_5d_pct": 2.71,
+          "losers_post_exit_20d_pct": 12.24,
+          "panic_sold_bottoms": {
+            "count": 17,
+            "pct_of_losers": 58.6,
+            "realized_loss_dollars": -4611.25,
+            "missed_rebound_dollars": 16823.4
+          },
+          "early_winner_cuts": {
+            "count": 2,
+            "pct_of_winners": 11.8,
+            "left_on_table_20d_dollars": 978.67
+          },
+          "good_stops": {
+            "count": 8,
+            "pct_of_losers": 27.6,
+            "further_loss_avoided_dollars": 4199.42
+          }
+        }
+      },
+      "guard_scenarios": {
+        "chase_tilt_oversized_buy": {
+          "symbol": "TSLA",
+          "side": "BUY",
+          "amount": 5000.02,
+          "risk_score": 100,
+          "verdict": "block_recommended",
+          "warnings": [
+            {
+              "leak_id": "chasing_green_days",
+              "severity": "high",
+              "title": "Chasing Green Days",
+              "message": "Matches your Chasing Green Days leak (up +6.4% today, up +13.5% over 5d, 2.7\u00d7 RVOL): 17% win rate, -$2,293 historical drag across 24 trades (vs 59% win rate on non-chasing entries).",
+              "historical_win_rate_pct": 16.7,
+              "historical_dollar_drag": 2293.09,
+              "historical_avg_alpha_pct": -4.21,
+              "sample_size": 24,
+              "confidence_level": "high",
+              "suggested_adjustment": "Wait for a pullback toward prior close or cut initial size by 50%."
+            },
+            {
+              "leak_id": "tilt_post_loss",
+              "severity": "high",
+              "title": "Post-Loss Tilt Risk",
+              "message": "Matches your Tilt / Post-Loss leak (1d after last loss, last closed trade -380, oversized while on tilt): 19% win rate, -$2,694 historical drag across 16 post-loss trades.",
+              "historical_win_rate_pct": 18.8,
+              "historical_dollar_drag": 2693.91,
+              "historical_avg_alpha_pct": -3.78,
+              "sample_size": 16,
+              "confidence_level": "low",
+              "suggested_adjustment": "Wait until 3 trading days after your last loss or cut size to 50% of median."
+            },
+            {
+              "leak_id": "oversized_trades",
+              "severity": "high",
+              "title": "Oversized Bet",
+              "message": "$5,000 is 2.0\u00d7 your $2,500 median trade size. Your oversized bets (>1.5\u00d7) have a 19% win rate and -$2,694 drag (n=16).",
+              "historical_win_rate_pct": 18.8,
+              "historical_dollar_drag": 2693.91,
+              "historical_avg_alpha_pct": -3.78,
+              "sample_size": 16,
+              "confidence_level": "low",
+              "suggested_adjustment": "Size down to ~$2,500 (1.0\u00d7 median)."
+            },
+            {
+              "leak_id": "holding_period_intraday_short",
+              "severity": "medium",
+              "title": "Weak Holding Horizon (Intraday / 1\u20133d)",
+              "message": "Your Intraday / 1\u20133d trades average -4.88% alpha vs SPY (15% win rate, -$5,555 drag, n=34).",
+              "historical_win_rate_pct": 14.7,
+              "historical_dollar_drag": 5554.58,
+              "historical_avg_alpha_pct": -4.88,
+              "sample_size": 34,
+              "confidence_level": "high",
+              "suggested_adjustment": "Reconsider timeframe or confirm catalyst fits your profitable holding window."
+            }
+          ],
+          "edge_alignments": [],
+          "suggested_position_size": 1250.01,
+          "summary": "BLOCK RECOMMENDED (100/100): BUY TSLA matches 4 personal leak(s) \u2014 Chasing Green Days, Post-Loss Tilt Risk."
+        },
+        "calm_swing_buy": {
+          "symbol": "MSFT",
+          "side": "BUY",
+          "amount": 2500.01,
+          "risk_score": 0,
+          "verdict": "clear",
+          "warnings": [],
+          "edge_alignments": [
+            {
+              "edge_id": "holding_period_swing_4_15d",
+              "message": "Intended hold (10d) sits inside your strongest window (Swing 4\u201315d: +2.59% avg SPY alpha)."
+            }
+          ],
+          "suggested_position_size": null,
+          "summary": "CLEAR (0/100): No personal behavioral leaks triggered for BUY MSFT; aligns with your profitable edge."
+        },
+        "panic_red_day_sell": {
+          "symbol": "AMD",
+          "side": "SELL",
+          "amount": 2500.01,
+          "risk_score": 25,
+          "verdict": "caution",
+          "warnings": [
+            {
+              "leak_id": "panic_selling_bottoms",
+              "severity": "medium",
+              "title": "Potential Panic-Sell on Red Day",
+              "message": "Selling AMD down -5.2% today at an unrealized loss (-14.0%). Historically 17 of your losing exits rebounded quickly (~$16,823 rebound missed).",
+              "historical_win_rate_pct": 0.0,
+              "historical_dollar_drag": 16823.4,
+              "historical_avg_alpha_pct": null,
+              "sample_size": 17,
+              "confidence_level": "moderate",
+              "suggested_adjustment": "Confirm thesis invalidation rather than reacting to intraday volatility."
+            }
+          ],
+          "edge_alignments": [],
+          "suggested_position_size": null,
+          "summary": "CAUTION (25/100): SELL AMD matches 1 personal leak(s) \u2014 Potential Panic-Sell on Red Day."
+        }
+      },
+      "diagnostics": {
+        "raw_trade_count": 94,
+        "normalized_trade_count": 94,
+        "skipped_invalid_trades": 0,
+        "enriched_with_ohlcv": 46,
+        "market_data": {},
+        "total_elapsed_ms": 16.0
+      },
+      "sample_closed_trades": [
+        {
+          "trade_id": "rt_1_MSTR",
+          "symbol": "MSTR",
+          "broker": "robinhood",
+          "quantity": 32.4002,
+          "entry_date": "2024-02-14",
+          "exit_date": "2024-02-20",
+          "entry_price": 77.16,
+          "exit_price": 70.5,
+          "cost_basis": 2500.0,
+          "proceeds": 2284.21,
+          "fees": 0.0,
+          "pnl_dollars": -215.79,
+          "return_pct": -8.63,
+          "holding_days": 6,
+          "holding_trading_days": 3,
+          "holding_bucket": "intraday_short",
+          "mfe_pct": 4.56,
+          "mae_pct": -13.13,
+          "profit_capture_ratio": -1.892,
+          "entry_day_gap_pct": 8.75,
+          "entry_day_intraday_pct": 3.2,
+          "entry_day_change_pct": 12.23,
+          "entry_vs_prev_close_pct": 12.48,
+          "entry_rvol": 1.69,
+          "pre_entry_5d_return_pct": 37.75,
+          "spy_return_pct": -0.36,
+          "alpha_pct": -8.27,
+          "alpha_dollars": -206.71,
+          "post_exit_5d_return_pct": 23.66,
+          "post_exit_20d_return_pct": 101.06,
+          "size_vs_median": 1.0,
+          "is_oversized": false,
+          "days_since_last_loss": null,
+          "last_closed_trade_pnl": null,
+          "consecutive_prior_losses": 0,
+          "is_post_loss_entry": false,
+          "is_revenge_oversized": false,
+          "same_symbol_revenge": false,
+          "is_chasing_green": true,
+          "is_panic_sold_bottom": true,
+          "is_early_winner_cut": false,
+          "is_good_stop": false
+        },
+        {
+          "trade_id": "rt_2_AMD",
+          "symbol": "AMD",
+          "broker": "robinhood",
+          "quantity": 31.6919,
+          "entry_date": "2024-02-21",
+          "exit_date": "2024-02-23",
+          "entry_price": 164.08,
+          "exit_price": 175.42,
+          "cost_basis": 5200.01,
+          "proceeds": 5559.39,
+          "fees": 0.0,
+          "pnl_dollars": 359.39,
+          "return_pct": 6.91,
+          "holding_days": 2,
+          "holding_trading_days": 2,
+          "holding_bucket": "intraday_short",
+          "mfe_pct": 12.04,
+          "mae_pct": -1.38,
+          "profit_capture_ratio": 0.574,
+          "entry_day_gap_pct": -1.78,
+          "entry_day_intraday_pct": 0.95,
+          "entry_day_change_pct": -0.84,
+          "entry_vs_prev_close_pct": -0.97,
+          "entry_rvol": 0.61,
+          "pre_entry_5d_return_pct": -3.62,
+          "spy_return_pct": 2.14,
+          "alpha_pct": 4.77,
+          "alpha_dollars": 248.11,
+          "post_exit_5d_return_pct": 15.52,
+          "post_exit_20d_return_pct": 2.41,
+          "size_vs_median": 2.08,
+          "is_oversized": true,
+          "days_since_last_loss": 1,
+          "last_closed_trade_pnl": -215.79,
+          "consecutive_prior_losses": 1,
+          "is_post_loss_entry": true,
+          "is_revenge_oversized": true,
+          "same_symbol_revenge": false,
+          "is_chasing_green": false,
+          "is_panic_sold_bottom": false,
+          "is_early_winner_cut": false,
+          "is_good_stop": false
+        },
+        {
+          "trade_id": "rt_3_MSTR",
+          "symbol": "MSTR",
+          "broker": "robinhood",
+          "quantity": 13.2387,
+          "entry_date": "2024-03-26",
+          "exit_date": "2024-04-01",
+          "entry_price": 188.84,
+          "exit_price": 163.67,
+          "cost_basis": 2500.0,
+          "proceeds": 2166.78,
+          "fees": 0.0,
+          "pnl_dollars": -333.22,
+          "return_pct": -13.33,
+          "holding_days": 6,
+          "holding_trading_days": 3,
+          "holding_bucket": "intraday_short",
+          "mfe_pct": 5.91,
+          "mae_pct": -15.98,
+          "profit_capture_ratio": -2.255,
+          "entry_day_gap_pct": 1.42,
+          "entry_day_intraday_pct": -0.29,
+          "entry_day_change_pct": 1.13,
+          "entry_vs_prev_close_pct": 1.75,
+          "entry_rvol": 0.63,
+          "pre_entry_5d_return_pct": 23.5,
+          "spy_return_pct": 0.65,
+          "alpha_pct": -13.97,
+          "alpha_dollars": -349.36,
+          "post_exit_5d_return_pct": -7.56,
+          "post_exit_20d_return_pct": -21.0,
+          "size_vs_median": 1.0,
+          "is_oversized": false,
+          "days_since_last_loss": 25,
+          "last_closed_trade_pnl": 359.39,
+          "consecutive_prior_losses": 0,
+          "is_post_loss_entry": false,
+          "is_revenge_oversized": false,
+          "same_symbol_revenge": false,
+          "is_chasing_green": true,
+          "is_panic_sold_bottom": false,
+          "is_early_winner_cut": false,
+          "is_good_stop": true
+        }
+      ]
+    },
+    "Persona B: Disposition / Bag-Holder": {
+      "summary": {
+        "closed_trade_count": 42,
+        "open_lot_count": 0,
+        "unmatched_sell_count": 0,
+        "unique_symbols_closed": 7,
+        "date_range": [
+          "2024-02-07",
+          "2026-08-20"
+        ],
+        "benchmark": "SPY",
+        "total_realized_pnl_dollars": -6174.15,
+        "total_unrealized_pnl_dollars": 0.0,
+        "open_market_value_dollars": 0.0,
+        "win_rate_pct": 57.1,
+        "avg_return_pct": -3.68,
+        "median_return_pct": 4.17,
+        "avg_spy_return_pct": 0.0,
+        "avg_alpha_pct": -3.68,
+        "total_alpha_dollars": -6182.19,
+        "return_ci_95": [
+          -6.77,
+          -0.52
+        ],
+        "alpha_ci_95": [
+          -6.49,
+          -0.87
+        ],
+        "p_value_vs_zero": 0.0321,
+        "profit_factor": 0.46,
+        "expectancy_dollars": -147.0,
+        "avg_holding_days": 28.3,
+        "median_position_size": 4000.0
+      },
+      "top_dollar_leaks": [
+        {
+          "leak_id": "disposition_bag_holding",
+          "title": "Disposition Effect / Bag-Holding Losers",
+          "dollar_cost": 11381.6,
+          "alpha_drag_dollars": 9766.22,
+          "headline": "Bag-holding 18 losers >=15d cost ~$11,382 (losers held 59.8d vs winners 4.7d; capping at -8% would have saved ~$5,622)",
+          "n": 18,
+          "win_rate_pct": 0.0,
+          "avg_return_pct": -15.81,
+          "avg_alpha_pct": -13.56,
+          "p_value": 0.0,
+          "confidence_level": "high",
+          "confidence_note": "Statistically significant pattern (n=18, p=0.0000 < 0.05).",
+          "actionable_rule": "Set an explicit thesis invalidation or -8% max loss rule; stop holding losers longer than your winners."
+        },
+        {
+          "leak_id": "holding_period_position_15d_plus",
+          "title": "Position 15d+ Trades",
+          "dollar_cost": 11381.6,
+          "alpha_drag_dollars": 9766.22,
+          "headline": "Stopping Position 15d+ Trades would have saved ~$11,382 (0% win rate, n=18, avg return -15.81%)",
+          "n": 18,
+          "win_rate_pct": 0.0,
+          "avg_return_pct": -15.81,
+          "avg_alpha_pct": -13.56,
+          "p_value": 0.0,
+          "confidence_level": "high",
+          "confidence_note": "Statistically significant pattern (n=18, p=0.0000 < 0.05).",
+          "actionable_rule": "Reduce or eliminate Position 15d+ trades and shift capital to your higher-alpha holding window."
+        },
+        {
+          "leak_id": "panic_selling_bottoms",
+          "title": "Panic-Selling Local Bottoms",
+          "dollar_cost": 3657.6,
+          "alpha_drag_dollars": 4790.75,
+          "headline": "6 losing exits rebounded >=+5% (5d) or >=+10% (20d) right after you sold (-$3,658 realized; ~$4,791 rebound missed)",
+          "n": 6,
+          "win_rate_pct": 0.0,
+          "avg_return_pct": -15.24,
+          "avg_alpha_pct": -10.07,
+          "p_value": null,
+          "confidence_level": "low",
+          "confidence_note": "Small sample (n=6) \u2014 early pattern; monitor across more trades before hard-blocking.",
+          "actionable_rule": "Before selling a sharp red move, check whether your thesis actually broke vs routine volatility."
+        }
+      ],
+      "personal_edge": {
+        "best_holding_period": "intraday_short",
+        "strengths": [
+          {
+            "edge_id": "holding_period_intraday_short",
+            "title": "Intraday / 1\u20133d Holding Window",
+            "headline": "Intraday / 1\u20133d trades beat SPY by +3.32% avg (+$1,991 alpha, 100% win rate, n=15)",
+            "n": 15,
+            "win_rate_pct": 100.0,
+            "avg_return_pct": 5.09,
+            "avg_alpha_pct": 3.32,
+            "total_alpha_dollars": 1990.79,
+            "total_pnl_dollars": 3053.01,
+            "confidence_level": "high"
+          }
+        ],
+        "top_symbols": [
+          {
+            "symbol": "NVDA",
+            "n": 13,
+            "win_rate_pct": 92.3,
+            "total_pnl_dollars": 2063.27,
+            "avg_return_pct": 3.97,
+            "avg_alpha_pct": 3.51,
+            "total_alpha_dollars": 1827.33
+          },
+          {
+            "symbol": "AAPL",
+            "n": 4,
+            "win_rate_pct": 75.0,
+            "total_pnl_dollars": 20.69,
+            "avg_return_pct": 0.13,
+            "avg_alpha_pct": 0.87,
+            "total_alpha_dollars": 139.07
+          }
+        ],
+        "worst_symbols": [
+          {
+            "symbol": "NFLX",
+            "n": 4,
+            "win_rate_pct": 0.0,
+            "total_pnl_dollars": -2428.24,
+            "avg_return_pct": -15.18,
+            "avg_alpha_pct": -15.39,
+            "total_alpha_dollars": -2462.69
+          },
+          {
+            "symbol": "META",
+            "n": 10,
+            "win_rate_pct": 50.0,
+            "total_pnl_dollars": -1909.16,
+            "avg_return_pct": -4.77,
+            "avg_alpha_pct": -5.72,
+            "total_alpha_dollars": -2287.8
+          },
+          {
+            "symbol": "AMZN",
+            "n": 8,
+            "win_rate_pct": 50.0,
+            "total_pnl_dollars": -1859.62,
+            "avg_return_pct": -5.81,
+            "avg_alpha_pct": -5.3,
+            "total_alpha_dollars": -1696.52
+          },
+          {
+            "symbol": "MSFT",
+            "n": 2,
+            "win_rate_pct": 0.0,
+            "total_pnl_dollars": -1223.88,
+            "avg_return_pct": -15.3,
+            "avg_alpha_pct": -12.3,
+            "total_alpha_dollars": -983.91
+          },
+          {
+            "symbol": "AMD",
+            "n": 1,
+            "win_rate_pct": 0.0,
+            "total_pnl_dollars": -837.21,
+            "avg_return_pct": -20.93,
+            "avg_alpha_pct": -17.94,
+            "total_alpha_dollars": -717.67
+          }
+        ]
+      },
+      "behavioral_buckets": {
+        "chasing_green_days": {
+          "chasing": {
+            "n": 5,
+            "win_rate_pct": 100.0,
+            "total_pnl_dollars": 981.71,
+            "avg_pnl_dollars": 196.34,
+            "avg_return_pct": 4.91,
+            "median_return_pct": 4.63,
+            "return_ci_95": [
+              4.17,
+              5.82
+            ],
+            "avg_alpha_pct": 2.93,
+            "total_alpha_dollars": 585.96,
+            "alpha_ci_95": [
+              1.85,
+              4.02
+            ],
+            "avg_holding_days": 4.6,
+            "avg_size_dollars": 4000.0,
+            "p_value_vs_zero": 0.0005,
+            "p_value_vs_baseline": 0.0,
+            "p_value": 0.0,
+            "confidence_level": "low",
+            "confidence_note": "Small sample (n=5, p=0.000) \u2014 early pattern; monitor across more trades before hard-blocking."
+          },
+          "non_chasing": {
+            "n": 37,
+            "win_rate_pct": 51.4,
+            "total_pnl_dollars": -7155.85,
+            "avg_pnl_dollars": -193.4,
+            "avg_return_pct": -4.84,
+            "median_return_pct": 4.15,
+            "return_ci_95": [
+              -8.27,
+              -1.35
+            ],
+            "avg_alpha_pct": -4.57,
+            "total_alpha_dollars": -6768.14,
+            "alpha_ci_95": [
+              -7.73,
+              -1.46
+            ],
+            "avg_holding_days": 31.5,
+            "avg_size_dollars": 4000.0,
+            "p_value_vs_zero": 0.0108,
+            "p_value_vs_baseline": 0.0,
+            "p_value": 0.0,
+            "confidence_level": "high",
+            "confidence_note": "Statistically significant pattern (n=37, p=0.0000 < 0.05)."
+          },
+          "sub_buckets": {
+            "intraday_gt_4pct": {
+              "n": 3,
+              "win_rate_pct": 100.0,
+              "total_pnl_dollars": 552.39,
+              "avg_pnl_dollars": 184.13,
+              "avg_return_pct": 4.6,
+              "median_return_pct": 4.63,
+              "return_ci_95": [
+                4.01,
+                5.17
+              ],
+              "avg_alpha_pct": 3.03,
+              "total_alpha_dollars": 363.61,
+              "alpha_ci_95": [
+                1.13,
+                4.58
+              ],
+              "avg_holding_days": 4.7,
+              "avg_size_dollars": 4000.0,
+              "p_value_vs_zero": 0.0052,
+              "p_value_vs_baseline": null,
+              "p_value": 0.0052,
+              "confidence_level": "insufficient",
+              "confidence_note": "Very small sample (n=3) \u2014 directional only; need >=10 trades for statistical confidence."
+            },
+            "five_day_runup_gt_10pct": {
+              "n": 2,
+              "win_rate_pct": 100.0,
+              "total_pnl_dollars": 429.32,
+              "avg_pnl_dollars": 214.66,
+              "avg_return_pct": 5.37,
+              "median_return_pct": 5.37,
+              "return_ci_95": [
+                4.09,
+                6.64
+              ],
+              "avg_alpha_pct": 2.78,
+              "total_alpha_dollars": 222.34,
+              "alpha_ci_95": [
+                1.82,
+                3.74
+              ],
+              "avg_holding_days": 4.5,
+              "avg_size_dollars": 4000.0,
+              "p_value_vs_zero": 0.1487,
+              "p_value_vs_baseline": null,
+              "p_value": 0.1487,
+              "confidence_level": "insufficient",
+              "confidence_note": "Very small sample (n=2) \u2014 directional only; need >=10 trades for statistical confidence."
+            },
+            "high_rvol_chase_ge_2x": {
+              "n": 1,
+              "win_rate_pct": 100.0,
+              "total_pnl_dollars": 185.12,
+              "avg_pnl_dollars": 185.12,
+              "avg_return_pct": 4.63,
+              "median_return_pct": 4.63,
+              "return_ci_95": [
+                null,
+                null
+              ],
+              "avg_alpha_pct": 1.13,
+              "total_alpha_dollars": 45.02,
+              "alpha_ci_95": [
+                null,
+                null
+              ],
+              "avg_holding_days": 5.0,
+              "avg_size_dollars": 4000.01,
+              "p_value_vs_zero": null,
+              "p_value_vs_baseline": null,
+              "p_value": null,
+              "confidence_level": "insufficient",
+              "confidence_note": "Very small sample (n=1) \u2014 directional only; need >=10 trades for statistical confidence."
+            }
+          }
+        },
+        "tilt_post_loss": {
+          "post_loss_entries": {
+            "n": 2,
+            "win_rate_pct": 100.0,
+            "total_pnl_dollars": 428.28,
+            "avg_pnl_dollars": 214.14,
+            "avg_return_pct": 5.35,
+            "median_return_pct": 5.35,
+            "return_ci_95": [
+              4.89,
+              5.82
+            ],
+            "avg_alpha_pct": 2.22,
+            "total_alpha_dollars": 177.32,
+            "alpha_ci_95": [
+              1.81,
+              2.62
+            ],
+            "avg_holding_days": 4.5,
+            "avg_size_dollars": 4000.0,
+            "p_value_vs_zero": 0.0552,
+            "p_value_vs_baseline": 0.0,
+            "p_value": 0.0,
+            "confidence_level": "insufficient",
+            "confidence_note": "Very small sample (n=2) \u2014 directional only; need >=10 trades for statistical confidence."
+          },
+          "calm_entries": {
+            "n": 40,
+            "win_rate_pct": 55.0,
+            "total_pnl_dollars": -6602.43,
+            "avg_pnl_dollars": -165.06,
+            "avg_return_pct": -4.13,
+            "median_return_pct": 4.12,
+            "return_ci_95": [
+              -7.38,
+              -0.81
+            ],
+            "avg_alpha_pct": -3.97,
+            "total_alpha_dollars": -6359.51,
+            "alpha_ci_95": [
+              -7.07,
+              -1.11
+            ],
+            "avg_holding_days": 29.5,
+            "avg_size_dollars": 4000.0,
+            "p_value_vs_zero": 0.0205,
+            "p_value_vs_baseline": 0.0,
+            "p_value": 0.0,
+            "confidence_level": "high",
+            "confidence_note": "Statistically significant pattern (n=40, p=0.0000 < 0.05)."
+          },
+          "sub_buckets": {
+            "tilt_and_oversized": {
+              "n": 0,
+              "win_rate_pct": null,
+              "total_pnl_dollars": 0.0,
+              "avg_pnl_dollars": null,
+              "avg_return_pct": null,
+              "median_return_pct": null,
+              "return_ci_95": [
+                null,
+                null
+              ],
+              "avg_alpha_pct": null,
+              "total_alpha_dollars": 0.0,
+              "alpha_ci_95": [
+                null,
+                null
+              ],
+              "avg_holding_days": null,
+              "avg_size_dollars": null,
+              "p_value_vs_zero": null,
+              "p_value_vs_baseline": null,
+              "p_value": null,
+              "confidence_level": "insufficient",
+              "confidence_note": "No trades observed in this bucket."
+            },
+            "same_symbol_revenge": {
+              "n": 0,
+              "win_rate_pct": null,
+              "total_pnl_dollars": 0.0,
+              "avg_pnl_dollars": null,
+              "avg_return_pct": null,
+              "median_return_pct": null,
+              "return_ci_95": [
+                null,
+                null
+              ],
+              "avg_alpha_pct": null,
+              "total_alpha_dollars": 0.0,
+              "alpha_ci_95": [
+                null,
+                null
+              ],
+              "avg_holding_days": null,
+              "avg_size_dollars": null,
+              "p_value_vs_zero": null,
+              "p_value_vs_baseline": null,
+              "p_value": null,
+              "confidence_level": "insufficient",
+              "confidence_note": "No trades observed in this bucket."
+            }
+          }
+        },
+        "disposition_effect": {
+          "winner_count": 24,
+          "loser_count": 18,
+          "winner_avg_hold_days": 4.7,
+          "loser_avg_hold_days": 59.8,
+          "winner_median_hold_days": 5.0,
+          "loser_median_hold_days": 58.5,
+          "loser_to_winner_hold_ratio": 12.71,
+          "avg_winner_return_pct": 5.42,
+          "avg_loser_return_pct": -15.81,
+          "payoff_ratio": 0.34,
+          "winner_avg_post_exit_20d_pct": 6.01,
+          "loser_avg_mae_pct": -17.19,
+          "bag_hold_threshold_days": 15,
+          "bag_held_losers": {
+            "n": 18,
+            "win_rate_pct": 0.0,
+            "total_pnl_dollars": -11381.6,
+            "avg_pnl_dollars": -632.31,
+            "avg_return_pct": -15.81,
+            "median_return_pct": -15.51,
+            "return_ci_95": [
+              -16.74,
+              -15.11
+            ],
+            "avg_alpha_pct": -13.56,
+            "total_alpha_dollars": -9766.22,
+            "alpha_ci_95": [
+              -16.69,
+              -10.43
+            ],
+            "avg_holding_days": 59.8,
+            "avg_size_dollars": 4000.0,
+            "p_value_vs_zero": 0.0,
+            "p_value_vs_baseline": null,
+            "p_value": 0.0,
+            "confidence_level": "high",
+            "confidence_note": "Statistically significant pattern (n=18, p=0.0000 < 0.05)."
+          },
+          "estimated_stop_cap_savings_dollars": 5621.59,
+          "has_disposition_bias": true,
+          "hold_asymmetry_p_value": 0.0,
+          "confidence_level": "high",
+          "confidence_note": "Statistically significant pattern (n=18, p=0.0000 < 0.05)."
+        },
+        "holding_period_edge": {
+          "intraday_short": {
+            "label": "Intraday / 1\u20133d",
+            "n": 15,
+            "win_rate_pct": 100.0,
+            "total_pnl_dollars": 3053.01,
+            "avg_pnl_dollars": 203.53,
+            "avg_return_pct": 5.09,
+            "median_return_pct": 4.63,
+            "return_ci_95": [
+              4.61,
+              5.64
+            ],
+            "avg_alpha_pct": 3.32,
+            "total_alpha_dollars": 1990.79,
+            "alpha_ci_95": [
+              2.63,
+              4.04
+            ],
+            "avg_holding_days": 3.4,
+            "avg_size_dollars": 4000.0,
+            "p_value_vs_zero": 0.0,
+            "p_value_vs_baseline": 0.0,
+            "p_value": 0.0,
+            "confidence_level": "high",
+            "confidence_note": "Statistically significant pattern (n=15, p=0.0000 < 0.05)."
+          },
+          "swing_4_15d": {
+            "label": "Swing 4\u201315d",
+            "n": 9,
+            "win_rate_pct": 100.0,
+            "total_pnl_dollars": 2154.44,
+            "avg_pnl_dollars": 239.38,
+            "avg_return_pct": 5.98,
+            "median_return_pct": 5.42,
+            "return_ci_95": [
+              5.31,
+              6.72
+            ],
+            "avg_alpha_pct": 4.43,
+            "total_alpha_dollars": 1593.23,
+            "alpha_ci_95": [
+              3.18,
+              5.95
+            ],
+            "avg_holding_days": 6.9,
+            "avg_size_dollars": 4000.0,
+            "p_value_vs_zero": 0.0,
+            "p_value_vs_baseline": 0.0,
+            "p_value": 0.0,
+            "confidence_level": "low",
+            "confidence_note": "Small sample (n=9, p=0.000) \u2014 early pattern; monitor across more trades before hard-blocking."
+          },
+          "position_15d_plus": {
+            "label": "Position 15d+",
+            "n": 18,
+            "win_rate_pct": 0.0,
+            "total_pnl_dollars": -11381.6,
+            "avg_pnl_dollars": -632.31,
+            "avg_return_pct": -15.81,
+            "median_return_pct": -15.51,
+            "return_ci_95": [
+              -16.74,
+              -15.11
+            ],
+            "avg_alpha_pct": -13.56,
+            "total_alpha_dollars": -9766.22,
+            "alpha_ci_95": [
+              -16.69,
+              -10.43
+            ],
+            "avg_holding_days": 59.8,
+            "avg_size_dollars": 4000.0,
+            "p_value_vs_zero": 0.0,
+            "p_value_vs_baseline": 0.0,
+            "p_value": 0.0,
+            "confidence_level": "high",
+            "confidence_note": "Statistically significant pattern (n=18, p=0.0000 < 0.05)."
+          }
+        },
+        "sizing_discipline": {
+          "median_position_size": 4000.0,
+          "oversize_threshold_dollars": 6000.0,
+          "oversized": {
+            "n": 0,
+            "win_rate_pct": null,
+            "total_pnl_dollars": 0.0,
+            "avg_pnl_dollars": null,
+            "avg_return_pct": null,
+            "median_return_pct": null,
+            "return_ci_95": [
+              null,
+              null
+            ],
+            "avg_alpha_pct": null,
+            "total_alpha_dollars": 0.0,
+            "alpha_ci_95": [
+              null,
+              null
+            ],
+            "avg_holding_days": null,
+            "avg_size_dollars": null,
+            "p_value_vs_zero": null,
+            "p_value_vs_baseline": null,
+            "p_value": null,
+            "confidence_level": "insufficient",
+            "confidence_note": "No trades observed in this bucket."
+          },
+          "normal_sized": {
+            "n": 42,
+            "win_rate_pct": 57.1,
+            "total_pnl_dollars": -6174.15,
+            "avg_pnl_dollars": -147.0,
+            "avg_return_pct": -3.68,
+            "median_return_pct": 4.17,
+            "return_ci_95": [
+              -6.77,
+              -0.52
+            ],
+            "avg_alpha_pct": -3.68,
+            "total_alpha_dollars": -6182.19,
+            "alpha_ci_95": [
+              -6.49,
+              -0.87
+            ],
+            "avg_holding_days": 28.3,
+            "avg_size_dollars": 4000.0,
+            "p_value_vs_zero": 0.0321,
+            "p_value_vs_baseline": null,
+            "p_value": 0.0321,
+            "confidence_level": "high",
+            "confidence_note": "Statistically significant pattern (n=42, p=0.0321 < 0.05)."
+          },
+          "equal_weight_counterfactual_pnl": -6174.14,
+          "sizing_alpha_dollars": -0.01,
+          "size_return_spearman_rho": -0.175,
+          "size_return_p_value": 0.2687
+        },
+        "exit_timing": {
+          "trades_with_5d_post_exit": 42,
+          "trades_with_20d_post_exit": 42,
+          "avg_post_exit_5d_pct": 1.01,
+          "avg_post_exit_20d_pct": 5.52,
+          "winners_post_exit_5d_pct": 1.14,
+          "winners_post_exit_20d_pct": 6.01,
+          "losers_post_exit_5d_pct": 0.83,
+          "losers_post_exit_20d_pct": 4.87,
+          "panic_sold_bottoms": {
+            "count": 6,
+            "pct_of_losers": 33.3,
+            "realized_loss_dollars": -3657.6,
+            "missed_rebound_dollars": 4790.75
+          },
+          "early_winner_cuts": {
+            "count": 10,
+            "pct_of_winners": 41.7,
+            "left_on_table_20d_dollars": 5949.64
+          },
+          "good_stops": {
+            "count": 7,
+            "pct_of_losers": 38.9,
+            "further_loss_avoided_dollars": 2564.83
+          }
+        }
+      },
+      "guard_scenarios": {
+        "chase_tilt_oversized_buy": {
+          "symbol": "TSLA",
+          "side": "BUY",
+          "amount": 8000.0,
+          "risk_score": 0,
+          "verdict": "clear",
+          "warnings": [],
+          "edge_alignments": [
+            {
+              "edge_id": "holding_period_intraday_short",
+              "message": "Intended hold (2d) sits inside your strongest window (Intraday / 1\u20133d: +3.32% avg SPY alpha)."
+            }
+          ],
+          "suggested_position_size": null,
+          "summary": "CLEAR (0/100): No personal behavioral leaks triggered for BUY TSLA; aligns with your profitable edge."
+        },
+        "calm_swing_buy": {
+          "symbol": "MSFT",
+          "side": "BUY",
+          "amount": 4000.0,
+          "risk_score": 0,
+          "verdict": "clear",
+          "warnings": [],
+          "edge_alignments": [
+            {
+              "edge_id": "holding_period_swing_4_15d",
+              "message": "Intended hold (10d) sits inside your strongest window (Swing 4\u201315d: +4.43% avg SPY alpha)."
+            }
+          ],
+          "suggested_position_size": null,
+          "summary": "CLEAR (0/100): No personal behavioral leaks triggered for BUY MSFT; aligns with your profitable edge."
+        },
+        "panic_red_day_sell": {
+          "symbol": "AMD",
+          "side": "SELL",
+          "amount": 4000.0,
+          "risk_score": 25,
+          "verdict": "caution",
+          "warnings": [
+            {
+              "leak_id": "panic_selling_bottoms",
+              "severity": "medium",
+              "title": "Potential Panic-Sell on Red Day",
+              "message": "Selling AMD down -5.2% today at an unrealized loss (-14.0%). Historically 6 of your losing exits rebounded quickly (~$4,791 rebound missed).",
+              "historical_win_rate_pct": 0.0,
+              "historical_dollar_drag": 4790.75,
+              "historical_avg_alpha_pct": null,
+              "sample_size": 6,
+              "confidence_level": "moderate",
+              "suggested_adjustment": "Confirm thesis invalidation rather than reacting to intraday volatility."
+            }
+          ],
+          "edge_alignments": [],
+          "suggested_position_size": null,
+          "summary": "CAUTION (25/100): SELL AMD matches 1 personal leak(s) \u2014 Potential Panic-Sell on Red Day."
+        }
+      },
+      "diagnostics": {
+        "raw_trade_count": 84,
+        "normalized_trade_count": 84,
+        "skipped_invalid_trades": 0,
+        "enriched_with_ohlcv": 42,
+        "market_data": {},
+        "total_elapsed_ms": 11.3
+      },
+      "sample_closed_trades": [
+        {
+          "trade_id": "rt_1_NVDA",
+          "symbol": "NVDA",
+          "broker": "snaptrade",
+          "quantity": 57.0613,
+          "entry_date": "2024-02-07",
+          "exit_date": "2024-02-14",
+          "entry_price": 70.1,
+          "exit_price": 73.9,
+          "cost_basis": 4000.0,
+          "proceeds": 4216.83,
+          "fees": 0.0,
+          "pnl_dollars": 216.83,
+          "return_pct": 5.42,
+          "holding_days": 7,
+          "holding_trading_days": 5,
+          "holding_bucket": "swing_4_15d",
+          "mfe_pct": 6.43,
+          "mae_pct": -3.57,
+          "profit_capture_ratio": 0.843,
+          "entry_day_gap_pct": 0.15,
+          "entry_day_intraday_pct": 2.61,
+          "entry_day_change_pct": 2.76,
+          "entry_vs_prev_close_pct": 2.76,
+          "entry_rvol": 1.01,
+          "pre_entry_5d_return_pct": 8.68,
+          "spy_return_pct": 0.09,
+          "alpha_pct": 5.33,
+          "alpha_dollars": 213.06,
+          "post_exit_5d_return_pct": 6.28,
+          "post_exit_20d_return_pct": 19.0,
+          "size_vs_median": 1.0,
+          "is_oversized": false,
+          "days_since_last_loss": null,
+          "last_closed_trade_pnl": null,
+          "consecutive_prior_losses": 0,
+          "is_post_loss_entry": false,
+          "is_revenge_oversized": false,
+          "same_symbol_revenge": false,
+          "is_chasing_green": false,
+          "is_panic_sold_bottom": false,
+          "is_early_winner_cut": true,
+          "is_good_stop": false
+        },
+        {
+          "trade_id": "rt_2_AMD",
+          "symbol": "AMD",
+          "broker": "snaptrade",
+          "quantity": 20.5349,
+          "entry_date": "2024-03-13",
+          "exit_date": "2024-04-17",
+          "entry_price": 194.79,
+          "exit_price": 154.02,
+          "cost_basis": 3999.99,
+          "proceeds": 3162.79,
+          "fees": 0.0,
+          "pnl_dollars": -837.21,
+          "return_pct": -20.93,
+          "holding_days": 35,
+          "holding_trading_days": 24,
+          "holding_bucket": "position_15d_plus",
+          "mfe_pct": 2.07,
+          "mae_pct": -21.0,
+          "profit_capture_ratio": -10.092,
+          "entry_day_gap_pct": -1.99,
+          "entry_day_intraday_pct": -1.98,
+          "entry_day_change_pct": -3.93,
+          "entry_vs_prev_close_pct": -3.93,
+          "entry_rvol": 1.0,
+          "pre_entry_5d_return_pct": -1.16,
+          "spy_return_pct": -2.99,
+          "alpha_pct": -17.94,
+          "alpha_dollars": -717.67,
+          "post_exit_5d_return_pct": -1.48,
+          "post_exit_20d_return_pct": 3.67,
+          "size_vs_median": 1.0,
+          "is_oversized": false,
+          "days_since_last_loss": null,
+          "last_closed_trade_pnl": 216.83,
+          "consecutive_prior_losses": 0,
+          "is_post_loss_entry": false,
+          "is_revenge_oversized": false,
+          "same_symbol_revenge": false,
+          "is_chasing_green": false,
+          "is_panic_sold_bottom": false,
+          "is_early_winner_cut": false,
+          "is_good_stop": false
+        },
+        {
+          "trade_id": "rt_3_NVDA",
+          "symbol": "NVDA",
+          "broker": "snaptrade",
+          "quantity": 46.2963,
+          "entry_date": "2024-04-30",
+          "exit_date": "2024-05-06",
+          "entry_price": 86.4,
+          "exit_price": 92.14,
+          "cost_basis": 4000.0,
+          "proceeds": 4265.74,
+          "fees": 0.0,
+          "pnl_dollars": 265.74,
+          "return_pct": 6.64,
+          "holding_days": 6,
+          "holding_trading_days": 4,
+          "holding_bucket": "swing_4_15d",
+          "mfe_pct": 6.74,
+          "mae_pct": -5.96,
+          "profit_capture_ratio": 0.986,
+          "entry_day_gap_pct": -0.59,
+          "entry_day_intraday_pct": -0.96,
+          "entry_day_change_pct": -1.55,
+          "entry_vs_prev_close_pct": -1.55,
+          "entry_rvol": 0.79,
+          "pre_entry_5d_return_pct": 10.36,
+          "spy_return_pct": 2.91,
+          "alpha_pct": 3.74,
+          "alpha_dollars": 149.48,
+          "post_exit_5d_return_pct": -1.89,
+          "post_exit_20d_return_pct": 26.37,
+          "size_vs_median": 1.0,
+          "is_oversized": false,
+          "days_since_last_loss": 9,
+          "last_closed_trade_pnl": -837.21,
+          "consecutive_prior_losses": 1,
+          "is_post_loss_entry": false,
+          "is_revenge_oversized": false,
+          "same_symbol_revenge": false,
+          "is_chasing_green": true,
+          "is_panic_sold_bottom": false,
+          "is_early_winner_cut": true,
+          "is_good_stop": false
+        }
+      ]
+    },
+    "Persona C: Disciplined Swing Trader": {
+      "summary": {
+        "closed_trade_count": 48,
+        "open_lot_count": 0,
+        "unmatched_sell_count": 0,
+        "unique_symbols_closed": 10,
+        "date_range": [
+          "2024-03-21",
+          "2026-01-16"
+        ],
+        "benchmark": "SPY",
+        "total_realized_pnl_dollars": 6080.74,
+        "total_unrealized_pnl_dollars": 0.0,
+        "open_market_value_dollars": 0.0,
+        "win_rate_pct": 62.5,
+        "avg_return_pct": 2.53,
+        "median_return_pct": 0.9,
+        "avg_spy_return_pct": 1.12,
+        "avg_alpha_pct": 1.42,
+        "total_alpha_dollars": 3398.63,
+        "return_ci_95": [
+          0.34,
+          5.12
+        ],
+        "alpha_ci_95": [
+          -0.6,
+          3.83
+        ],
+        "p_value_vs_zero": 0.0434,
+        "profit_factor": 2.34,
+        "expectancy_dollars": 126.68,
+        "avg_holding_days": 17.2,
+        "median_position_size": 5000.0
+      },
+      "top_dollar_leaks": [
+        {
+          "leak_id": "panic_selling_bottoms",
+          "title": "Panic-Selling Local Bottoms",
+          "dollar_cost": 1795.15,
+          "alpha_drag_dollars": 6498.21,
+          "headline": "8 losing exits rebounded >=+5% (5d) or >=+10% (20d) right after you sold (-$1,795 realized; ~$6,498 rebound missed)",
+          "n": 8,
+          "win_rate_pct": 0.0,
+          "avg_return_pct": -4.49,
+          "avg_alpha_pct": -3.96,
+          "p_value": null,
+          "confidence_level": "low",
+          "confidence_note": "Small sample (n=8) \u2014 early pattern; monitor across more trades before hard-blocking.",
+          "actionable_rule": "Before selling a sharp red move, check whether your thesis actually broke vs routine volatility."
+        }
+      ],
+      "personal_edge": {
+        "best_holding_period": "swing_4_15d",
+        "strengths": [
+          {
+            "edge_id": "holding_period_swing_4_15d",
+            "title": "Swing 4\u201315d Holding Window",
+            "headline": "Swing 4\u201315d trades beat SPY by +1.79% avg (+$4,038 alpha, 67% win rate, n=45)",
+            "n": 45,
+            "win_rate_pct": 66.7,
+            "avg_return_pct": 3.07,
+            "avg_alpha_pct": 1.79,
+            "total_alpha_dollars": 4038.24,
+            "total_pnl_dollars": 6905.72,
+            "confidence_level": "high"
+          },
+          {
+            "edge_id": "non_chasing_entries",
+            "title": "Disciplined Non-Chasing Entries",
+            "headline": "Disciplined Non-Chasing Entries: +1.42% avg alpha vs SPY (+$3,399 alpha, 62% win rate, n=48)",
+            "n": 48,
+            "win_rate_pct": 62.5,
+            "avg_return_pct": 2.53,
+            "avg_alpha_pct": 1.42,
+            "total_alpha_dollars": 3398.63,
+            "total_pnl_dollars": 6080.74,
+            "confidence_level": "high"
+          },
+          {
+            "edge_id": "calm_entries",
+            "title": "Calm (Non-Tilt) Entries",
+            "headline": "Calm (Non-Tilt) Entries: +1.42% avg alpha vs SPY (+$3,399 alpha, 62% win rate, n=48)",
+            "n": 48,
+            "win_rate_pct": 62.5,
+            "avg_return_pct": 2.53,
+            "avg_alpha_pct": 1.42,
+            "total_alpha_dollars": 3398.63,
+            "total_pnl_dollars": 6080.74,
+            "confidence_level": "high"
+          },
+          {
+            "edge_id": "normal_sized_entries",
+            "title": "Normal-Sized Positions (<=1.5\u00d7 Median)",
+            "headline": "Normal-Sized Positions (<=1.5\u00d7 Median): +1.42% avg alpha vs SPY (+$3,399 alpha, 62% win rate, n=48)",
+            "n": 48,
+            "win_rate_pct": 62.5,
+            "avg_return_pct": 2.53,
+            "avg_alpha_pct": 1.42,
+            "total_alpha_dollars": 3398.63,
+            "total_pnl_dollars": 6080.74,
+            "confidence_level": "high"
+          }
+        ],
+        "top_symbols": [
+          {
+            "symbol": "PLTR",
+            "n": 6,
+            "win_rate_pct": 66.7,
+            "total_pnl_dollars": 3676.36,
+            "avg_return_pct": 12.25,
+            "avg_alpha_pct": 12.06,
+            "total_alpha_dollars": 3617.18
+          },
+          {
+            "symbol": "GOOGL",
+            "n": 3,
+            "win_rate_pct": 100.0,
+            "total_pnl_dollars": 1099.89,
+            "avg_return_pct": 7.33,
+            "avg_alpha_pct": 6.28,
+            "total_alpha_dollars": 941.62
+          },
+          {
+            "symbol": "AAPL",
+            "n": 2,
+            "win_rate_pct": 100.0,
+            "total_pnl_dollars": 605.71,
+            "avg_return_pct": 6.06,
+            "avg_alpha_pct": 3.62,
+            "total_alpha_dollars": 361.77
+          },
+          {
+            "symbol": "JPM",
+            "n": 6,
+            "win_rate_pct": 66.7,
+            "total_pnl_dollars": 435.71,
+            "avg_return_pct": 1.45,
+            "avg_alpha_pct": 0.56,
+            "total_alpha_dollars": 167.44
+          },
+          {
+            "symbol": "AVGO",
+            "n": 5,
+            "win_rate_pct": 60.0,
+            "total_pnl_dollars": 534.17,
+            "avg_return_pct": 2.14,
+            "avg_alpha_pct": 0.01,
+            "total_alpha_dollars": 1.37
+          }
+        ],
+        "worst_symbols": [
+          {
+            "symbol": "NVDA",
+            "n": 4,
+            "win_rate_pct": 25.0,
+            "total_pnl_dollars": -366.8,
+            "avg_return_pct": -1.83,
+            "avg_alpha_pct": -2.39,
+            "total_alpha_dollars": -477.58
+          },
+          {
+            "symbol": "AMZN",
+            "n": 7,
+            "win_rate_pct": 57.1,
+            "total_pnl_dollars": -56.81,
+            "avg_return_pct": -0.16,
+            "avg_alpha_pct": -1.55,
+            "total_alpha_dollars": -543.46
+          },
+          {
+            "symbol": "META",
+            "n": 5,
+            "win_rate_pct": 40.0,
+            "total_pnl_dollars": -38.66,
+            "avg_return_pct": -0.15,
+            "avg_alpha_pct": -0.99,
+            "total_alpha_dollars": -246.71
+          }
+        ]
+      },
+      "behavioral_buckets": {
+        "chasing_green_days": {
+          "chasing": {
+            "n": 0,
+            "win_rate_pct": null,
+            "total_pnl_dollars": 0.0,
+            "avg_pnl_dollars": null,
+            "avg_return_pct": null,
+            "median_return_pct": null,
+            "return_ci_95": [
+              null,
+              null
+            ],
+            "avg_alpha_pct": null,
+            "total_alpha_dollars": 0.0,
+            "alpha_ci_95": [
+              null,
+              null
+            ],
+            "avg_holding_days": null,
+            "avg_size_dollars": null,
+            "p_value_vs_zero": null,
+            "p_value_vs_baseline": null,
+            "p_value": null,
+            "confidence_level": "insufficient",
+            "confidence_note": "No trades observed in this bucket."
+          },
+          "non_chasing": {
+            "n": 48,
+            "win_rate_pct": 62.5,
+            "total_pnl_dollars": 6080.74,
+            "avg_pnl_dollars": 126.68,
+            "avg_return_pct": 2.53,
+            "median_return_pct": 0.9,
+            "return_ci_95": [
+              0.34,
+              5.12
+            ],
+            "avg_alpha_pct": 1.42,
+            "total_alpha_dollars": 3398.63,
+            "alpha_ci_95": [
+              -0.6,
+              3.83
+            ],
+            "avg_holding_days": 17.2,
+            "avg_size_dollars": 5000.0,
+            "p_value_vs_zero": 0.0434,
+            "p_value_vs_baseline": null,
+            "p_value": 0.0434,
+            "confidence_level": "high",
+            "confidence_note": "Statistically significant pattern (n=48, p=0.0434 < 0.05)."
+          },
+          "sub_buckets": {
+            "intraday_gt_4pct": {
+              "n": 0,
+              "win_rate_pct": null,
+              "total_pnl_dollars": 0.0,
+              "avg_pnl_dollars": null,
+              "avg_return_pct": null,
+              "median_return_pct": null,
+              "return_ci_95": [
+                null,
+                null
+              ],
+              "avg_alpha_pct": null,
+              "total_alpha_dollars": 0.0,
+              "alpha_ci_95": [
+                null,
+                null
+              ],
+              "avg_holding_days": null,
+              "avg_size_dollars": null,
+              "p_value_vs_zero": null,
+              "p_value_vs_baseline": null,
+              "p_value": null,
+              "confidence_level": "insufficient",
+              "confidence_note": "No trades observed in this bucket."
+            },
+            "five_day_runup_gt_10pct": {
+              "n": 0,
+              "win_rate_pct": null,
+              "total_pnl_dollars": 0.0,
+              "avg_pnl_dollars": null,
+              "avg_return_pct": null,
+              "median_return_pct": null,
+              "return_ci_95": [
+                null,
+                null
+              ],
+              "avg_alpha_pct": null,
+              "total_alpha_dollars": 0.0,
+              "alpha_ci_95": [
+                null,
+                null
+              ],
+              "avg_holding_days": null,
+              "avg_size_dollars": null,
+              "p_value_vs_zero": null,
+              "p_value_vs_baseline": null,
+              "p_value": null,
+              "confidence_level": "insufficient",
+              "confidence_note": "No trades observed in this bucket."
+            },
+            "high_rvol_chase_ge_2x": {
+              "n": 0,
+              "win_rate_pct": null,
+              "total_pnl_dollars": 0.0,
+              "avg_pnl_dollars": null,
+              "avg_return_pct": null,
+              "median_return_pct": null,
+              "return_ci_95": [
+                null,
+                null
+              ],
+              "avg_alpha_pct": null,
+              "total_alpha_dollars": 0.0,
+              "alpha_ci_95": [
+                null,
+                null
+              ],
+              "avg_holding_days": null,
+              "avg_size_dollars": null,
+              "p_value_vs_zero": null,
+              "p_value_vs_baseline": null,
+              "p_value": null,
+              "confidence_level": "insufficient",
+              "confidence_note": "No trades observed in this bucket."
+            }
+          }
+        },
+        "tilt_post_loss": {
+          "post_loss_entries": {
+            "n": 0,
+            "win_rate_pct": null,
+            "total_pnl_dollars": 0.0,
+            "avg_pnl_dollars": null,
+            "avg_return_pct": null,
+            "median_return_pct": null,
+            "return_ci_95": [
+              null,
+              null
+            ],
+            "avg_alpha_pct": null,
+            "total_alpha_dollars": 0.0,
+            "alpha_ci_95": [
+              null,
+              null
+            ],
+            "avg_holding_days": null,
+            "avg_size_dollars": null,
+            "p_value_vs_zero": null,
+            "p_value_vs_baseline": null,
+            "p_value": null,
+            "confidence_level": "insufficient",
+            "confidence_note": "No trades observed in this bucket."
+          },
+          "calm_entries": {
+            "n": 48,
+            "win_rate_pct": 62.5,
+            "total_pnl_dollars": 6080.74,
+            "avg_pnl_dollars": 126.68,
+            "avg_return_pct": 2.53,
+            "median_return_pct": 0.9,
+            "return_ci_95": [
+              0.34,
+              5.12
+            ],
+            "avg_alpha_pct": 1.42,
+            "total_alpha_dollars": 3398.63,
+            "alpha_ci_95": [
+              -0.6,
+              3.83
+            ],
+            "avg_holding_days": 17.2,
+            "avg_size_dollars": 5000.0,
+            "p_value_vs_zero": 0.0434,
+            "p_value_vs_baseline": null,
+            "p_value": 0.0434,
+            "confidence_level": "high",
+            "confidence_note": "Statistically significant pattern (n=48, p=0.0434 < 0.05)."
+          },
+          "sub_buckets": {
+            "tilt_and_oversized": {
+              "n": 0,
+              "win_rate_pct": null,
+              "total_pnl_dollars": 0.0,
+              "avg_pnl_dollars": null,
+              "avg_return_pct": null,
+              "median_return_pct": null,
+              "return_ci_95": [
+                null,
+                null
+              ],
+              "avg_alpha_pct": null,
+              "total_alpha_dollars": 0.0,
+              "alpha_ci_95": [
+                null,
+                null
+              ],
+              "avg_holding_days": null,
+              "avg_size_dollars": null,
+              "p_value_vs_zero": null,
+              "p_value_vs_baseline": null,
+              "p_value": null,
+              "confidence_level": "insufficient",
+              "confidence_note": "No trades observed in this bucket."
+            },
+            "same_symbol_revenge": {
+              "n": 0,
+              "win_rate_pct": null,
+              "total_pnl_dollars": 0.0,
+              "avg_pnl_dollars": null,
+              "avg_return_pct": null,
+              "median_return_pct": null,
+              "return_ci_95": [
+                null,
+                null
+              ],
+              "avg_alpha_pct": null,
+              "total_alpha_dollars": 0.0,
+              "alpha_ci_95": [
+                null,
+                null
+              ],
+              "avg_holding_days": null,
+              "avg_size_dollars": null,
+              "p_value_vs_zero": null,
+              "p_value_vs_baseline": null,
+              "p_value": null,
+              "confidence_level": "insufficient",
+              "confidence_note": "No trades observed in this bucket."
+            }
+          }
+        },
+        "disposition_effect": {
+          "winner_count": 30,
+          "loser_count": 18,
+          "winner_avg_hold_days": 19.4,
+          "loser_avg_hold_days": 13.4,
+          "winner_median_hold_days": 21.0,
+          "loser_median_hold_days": 14.0,
+          "loser_to_winner_hold_ratio": 0.69,
+          "avg_winner_return_pct": 7.08,
+          "avg_loser_return_pct": -5.05,
+          "payoff_ratio": 1.4,
+          "winner_avg_post_exit_20d_pct": 1.69,
+          "loser_avg_mae_pct": -6.39,
+          "bag_hold_threshold_days": 42,
+          "bag_held_losers": {
+            "n": 0,
+            "win_rate_pct": null,
+            "total_pnl_dollars": 0.0,
+            "avg_pnl_dollars": null,
+            "avg_return_pct": null,
+            "median_return_pct": null,
+            "return_ci_95": [
+              null,
+              null
+            ],
+            "avg_alpha_pct": null,
+            "total_alpha_dollars": 0.0,
+            "alpha_ci_95": [
+              null,
+              null
+            ],
+            "avg_holding_days": null,
+            "avg_size_dollars": null,
+            "p_value_vs_zero": null,
+            "p_value_vs_baseline": null,
+            "p_value": null,
+            "confidence_level": "insufficient",
+            "confidence_note": "No trades observed in this bucket."
+          },
+          "estimated_stop_cap_savings_dollars": 0.0,
+          "has_disposition_bias": false,
+          "hold_asymmetry_p_value": 1.0,
+          "confidence_level": "low",
+          "confidence_note": "Observable dollar impact (n=18, p=1.000), though variance is high; track for stability."
+        },
+        "holding_period_edge": {
+          "intraday_short": {
+            "label": "Intraday / 1\u20133d",
+            "n": 2,
+            "win_rate_pct": 0.0,
+            "total_pnl_dollars": -550.03,
+            "avg_pnl_dollars": -275.01,
+            "avg_return_pct": -5.5,
+            "median_return_pct": -5.5,
+            "return_ci_95": [
+              -5.5,
+              -5.5
+            ],
+            "avg_alpha_pct": -3.12,
+            "total_alpha_dollars": -311.76,
+            "alpha_ci_95": [
+              -3.98,
+              -2.25
+            ],
+            "avg_holding_days": 3.5,
+            "avg_size_dollars": 5000.0,
+            "p_value_vs_zero": 0.0004,
+            "p_value_vs_baseline": 0.0,
+            "p_value": 0.0,
+            "confidence_level": "insufficient",
+            "confidence_note": "Very small sample (n=2) \u2014 directional only; need >=10 trades for statistical confidence."
+          },
+          "swing_4_15d": {
+            "label": "Swing 4\u201315d",
+            "n": 45,
+            "win_rate_pct": 66.7,
+            "total_pnl_dollars": 6905.72,
+            "avg_pnl_dollars": 153.46,
+            "avg_return_pct": 3.07,
+            "median_return_pct": 1.4,
+            "return_ci_95": [
+              0.75,
+              5.74
+            ],
+            "avg_alpha_pct": 1.79,
+            "total_alpha_dollars": 4038.24,
+            "alpha_ci_95": [
+              -0.37,
+              4.37
+            ],
+            "avg_holding_days": 17.7,
+            "avg_size_dollars": 5000.0,
+            "p_value_vs_zero": 0.0192,
+            "p_value_vs_baseline": 0.0,
+            "p_value": 0.0,
+            "confidence_level": "high",
+            "confidence_note": "Statistically significant pattern (n=45, p=0.0000 < 0.05)."
+          },
+          "position_15d_plus": {
+            "label": "Position 15d+",
+            "n": 1,
+            "win_rate_pct": 0.0,
+            "total_pnl_dollars": -274.95,
+            "avg_pnl_dollars": -274.95,
+            "avg_return_pct": -5.5,
+            "median_return_pct": -5.5,
+            "return_ci_95": [
+              null,
+              null
+            ],
+            "avg_alpha_pct": -6.56,
+            "total_alpha_dollars": -327.84,
+            "alpha_ci_95": [
+              null,
+              null
+            ],
+            "avg_holding_days": 23.0,
+            "avg_size_dollars": 5000.01,
+            "p_value_vs_zero": null,
+            "p_value_vs_baseline": null,
+            "p_value": null,
+            "confidence_level": "insufficient",
+            "confidence_note": "Very small sample (n=1) \u2014 directional only; need >=10 trades for statistical confidence."
+          }
+        },
+        "sizing_discipline": {
+          "median_position_size": 5000.0,
+          "oversize_threshold_dollars": 7500.0,
+          "oversized": {
+            "n": 0,
+            "win_rate_pct": null,
+            "total_pnl_dollars": 0.0,
+            "avg_pnl_dollars": null,
+            "avg_return_pct": null,
+            "median_return_pct": null,
+            "return_ci_95": [
+              null,
+              null
+            ],
+            "avg_alpha_pct": null,
+            "total_alpha_dollars": 0.0,
+            "alpha_ci_95": [
+              null,
+              null
+            ],
+            "avg_holding_days": null,
+            "avg_size_dollars": null,
+            "p_value_vs_zero": null,
+            "p_value_vs_baseline": null,
+            "p_value": null,
+            "confidence_level": "insufficient",
+            "confidence_note": "No trades observed in this bucket."
+          },
+          "normal_sized": {
+            "n": 48,
+            "win_rate_pct": 62.5,
+            "total_pnl_dollars": 6080.74,
+            "avg_pnl_dollars": 126.68,
+            "avg_return_pct": 2.53,
+            "median_return_pct": 0.9,
+            "return_ci_95": [
+              0.34,
+              5.12
+            ],
+            "avg_alpha_pct": 1.42,
+            "total_alpha_dollars": 3398.63,
+            "alpha_ci_95": [
+              -0.6,
+              3.83
+            ],
+            "avg_holding_days": 17.2,
+            "avg_size_dollars": 5000.0,
+            "p_value_vs_zero": 0.0434,
+            "p_value_vs_baseline": null,
+            "p_value": 0.0434,
+            "confidence_level": "high",
+            "confidence_note": "Statistically significant pattern (n=48, p=0.0434 < 0.05)."
+          },
+          "equal_weight_counterfactual_pnl": 6080.73,
+          "sizing_alpha_dollars": 0.0,
+          "size_return_spearman_rho": -0.015,
+          "size_return_p_value": 0.9195
+        },
+        "exit_timing": {
+          "trades_with_5d_post_exit": 48,
+          "trades_with_20d_post_exit": 48,
+          "avg_post_exit_5d_pct": 1.74,
+          "avg_post_exit_20d_pct": 4.01,
+          "winners_post_exit_5d_pct": 1.06,
+          "winners_post_exit_20d_pct": 1.69,
+          "losers_post_exit_5d_pct": 2.87,
+          "losers_post_exit_20d_pct": 7.87,
+          "panic_sold_bottoms": {
+            "count": 8,
+            "pct_of_losers": 44.4,
+            "realized_loss_dollars": -1795.15,
+            "missed_rebound_dollars": 6498.21
+          },
+          "early_winner_cuts": {
+            "count": 8,
+            "pct_of_winners": 26.7,
+            "left_on_table_20d_dollars": 5884.18
+          },
+          "good_stops": {
+            "count": 2,
+            "pct_of_losers": 11.1,
+            "further_loss_avoided_dollars": 707.65
+          }
+        }
+      },
+      "guard_scenarios": {
+        "chase_tilt_oversized_buy": {
+          "symbol": "TSLA",
+          "side": "BUY",
+          "amount": 10000.0,
+          "risk_score": 0,
+          "verdict": "clear",
+          "warnings": [],
+          "edge_alignments": [],
+          "suggested_position_size": null,
+          "summary": "CLEAR (0/100): No personal mistake patterns matched for BUY TSLA."
+        },
+        "calm_swing_buy": {
+          "symbol": "MSFT",
+          "side": "BUY",
+          "amount": 5000.0,
+          "risk_score": 0,
+          "verdict": "clear",
+          "warnings": [],
+          "edge_alignments": [
+            {
+              "edge_id": "non_chasing_entries",
+              "message": "Non-chasing entry aligns with your edge (+1.42% avg SPY alpha, 62% win rate, n=48)."
+            },
+            {
+              "edge_id": "calm_entries",
+              "message": "Calm (non-tilt) entry matches your profitable regime (+1.42% avg SPY alpha, 62% win rate)."
+            },
+            {
+              "edge_id": "holding_period_swing_4_15d",
+              "message": "Intended hold (10d) sits inside your strongest window (Swing 4\u201315d: +1.79% avg SPY alpha)."
+            }
+          ],
+          "suggested_position_size": null,
+          "summary": "CLEAR (0/100): No personal behavioral leaks triggered for BUY MSFT; aligns with your profitable edge."
+        },
+        "panic_red_day_sell": {
+          "symbol": "AMD",
+          "side": "SELL",
+          "amount": 5000.0,
+          "risk_score": 25,
+          "verdict": "caution",
+          "warnings": [
+            {
+              "leak_id": "panic_selling_bottoms",
+              "severity": "medium",
+              "title": "Potential Panic-Sell on Red Day",
+              "message": "Selling AMD down -5.2% today at an unrealized loss (-14.0%). Historically 8 of your losing exits rebounded quickly (~$6,498 rebound missed).",
+              "historical_win_rate_pct": 0.0,
+              "historical_dollar_drag": 6498.21,
+              "historical_avg_alpha_pct": null,
+              "sample_size": 8,
+              "confidence_level": "moderate",
+              "suggested_adjustment": "Confirm thesis invalidation rather than reacting to intraday volatility."
+            }
+          ],
+          "edge_alignments": [],
+          "suggested_position_size": null,
+          "summary": "CAUTION (25/100): SELL AMD matches 1 personal leak(s) \u2014 Potential Panic-Sell on Red Day."
+        }
+      },
+      "diagnostics": {
+        "raw_trade_count": 96,
+        "normalized_trade_count": 96,
+        "skipped_invalid_trades": 0,
+        "enriched_with_ohlcv": 48,
+        "market_data": {},
+        "total_elapsed_ms": 10.2
+      },
+      "sample_closed_trades": [
+        {
+          "trade_id": "rt_1_NVDA",
+          "symbol": "NVDA",
+          "broker": "robinhood",
+          "quantity": 54.6807,
+          "entry_date": "2024-03-21",
+          "exit_date": "2024-04-04",
+          "entry_price": 91.44,
+          "exit_price": 86.41,
+          "cost_basis": 5000.0,
+          "proceeds": 4724.96,
+          "fees": 0.0,
+          "pnl_dollars": -275.04,
+          "return_pct": -5.5,
+          "holding_days": 14,
+          "holding_trading_days": 9,
+          "holding_bucket": "swing_4_15d",
+          "mfe_pct": 5.83,
+          "mae_pct": -6.08,
+          "profit_capture_ratio": -0.944,
+          "entry_day_gap_pct": 2.14,
+          "entry_day_intraday_pct": -0.93,
+          "entry_day_change_pct": 1.18,
+          "entry_vs_prev_close_pct": 1.18,
+          "entry_rvol": 0.77,
+          "pre_entry_5d_return_pct": -0.57,
+          "spy_return_pct": -1.75,
+          "alpha_pct": -3.75,
+          "alpha_dollars": -187.63,
+          "post_exit_5d_return_pct": 4.87,
+          "post_exit_20d_return_pct": -0.68,
+          "size_vs_median": 1.0,
+          "is_oversized": false,
+          "days_since_last_loss": null,
+          "last_closed_trade_pnl": null,
+          "consecutive_prior_losses": 0,
+          "is_post_loss_entry": false,
+          "is_revenge_oversized": false,
+          "same_symbol_revenge": false,
+          "is_chasing_green": false,
+          "is_panic_sold_bottom": false,
+          "is_early_winner_cut": false,
+          "is_good_stop": false
+        },
+        {
+          "trade_id": "rt_2_AMZN",
+          "symbol": "AMZN",
+          "broker": "robinhood",
+          "quantity": 26.4887,
+          "entry_date": "2024-05-07",
+          "exit_date": "2024-05-30",
+          "entry_price": 188.76,
+          "exit_price": 178.38,
+          "cost_basis": 5000.01,
+          "proceeds": 4725.05,
+          "fees": 0.0,
+          "pnl_dollars": -274.95,
+          "return_pct": -5.5,
+          "holding_days": 23,
+          "holding_trading_days": 16,
+          "holding_bucket": "position_15d_plus",
+          "mfe_pct": 1.56,
+          "mae_pct": -5.51,
+          "profit_capture_ratio": -3.531,
+          "entry_day_gap_pct": 0.12,
+          "entry_day_intraday_pct": -0.08,
+          "entry_day_change_pct": 0.03,
+          "entry_vs_prev_close_pct": 0.03,
+          "entry_rvol": 0.74,
+          "pre_entry_5d_return_pct": 4.28,
+          "spy_return_pct": 1.06,
+          "alpha_pct": -6.56,
+          "alpha_dollars": -327.84,
+          "post_exit_5d_return_pct": 3.71,
+          "post_exit_20d_return_pct": 8.34,
+          "size_vs_median": 1.0,
+          "is_oversized": false,
+          "days_since_last_loss": 23,
+          "last_closed_trade_pnl": -275.04,
+          "consecutive_prior_losses": 1,
+          "is_post_loss_entry": false,
+          "is_revenge_oversized": false,
+          "same_symbol_revenge": false,
+          "is_chasing_green": false,
+          "is_panic_sold_bottom": false,
+          "is_early_winner_cut": false,
+          "is_good_stop": false
+        },
+        {
+          "trade_id": "rt_3_META",
+          "symbol": "META",
+          "broker": "robinhood",
+          "quantity": 9.8528,
+          "entry_date": "2024-06-11",
+          "exit_date": "2024-07-02",
+          "entry_price": 507.47,
+          "exit_price": 509.5,
+          "cost_basis": 5000.0,
+          "proceeds": 5020.0,
+          "fees": 0.0,
+          "pnl_dollars": 20.0,
+          "return_pct": 0.4,
+          "holding_days": 21,
+          "holding_trading_days": 14,
+          "holding_bucket": "swing_4_15d",
+          "mfe_pct": 3.04,
+          "mae_pct": -2.97,
+          "profit_capture_ratio": 0.132,
+          "entry_day_gap_pct": -0.49,
+          "entry_day_intraday_pct": 1.46,
+          "entry_day_change_pct": 0.97,
+          "entry_vs_prev_close_pct": 0.97,
+          "entry_rvol": 0.82,
+          "pre_entry_5d_return_pct": 5.26,
+          "spy_return_pct": 2.25,
+          "alpha_pct": -1.85,
+          "alpha_dollars": -92.3,
+          "post_exit_5d_return_pct": 4.94,
+          "post_exit_20d_return_pct": -6.8,
+          "size_vs_median": 1.0,
+          "is_oversized": false,
+          "days_since_last_loss": 8,
+          "last_closed_trade_pnl": -274.95,
+          "consecutive_prior_losses": 2,
+          "is_post_loss_entry": false,
+          "is_revenge_oversized": false,
+          "same_symbol_revenge": false,
+          "is_chasing_green": false,
+          "is_panic_sold_bottom": false,
+          "is_early_winner_cut": false,
+          "is_good_stop": false
+        }
+      ]
+    }
+  },
+  "real_db_anonymized": [
+    {
+      "label": "Real Brokerage User A",
+      "raw_db_txn_count": 915,
+      "cold_elapsed_ms": 2944.4,
+      "warm_elapsed_ms": 1432.4,
+      "market_data_stats": {
+        "symbols_requested": 79,
+        "symbols_loaded": 79,
+        "mem_cache_hits": 0,
+        "disk_cache_hits": 0,
+        "api_fetches": 79,
+        "polygon_fallbacks": 0,
+        "elapsed_ms": 1571.8,
+        "failed_symbol_count": 0
+      },
+      "summary": {
+        "closed_trade_count": 548,
+        "open_lot_count": 108,
+        "unmatched_sell_count": 52,
+        "unique_symbols_closed": 75,
+        "date_range": [
+          "2024-12-02",
+          "2026-11-30"
+        ],
+        "benchmark": "SPY",
+        "total_realized_pnl_dollars": 258762.08,
+        "total_unrealized_pnl_dollars": 72782.03,
+        "open_market_value_dollars": 904949.8,
+        "win_rate_pct": 70.6,
+        "avg_return_pct": 25.42,
+        "median_return_pct": 7.13,
+        "avg_spy_return_pct": 3.32,
+        "avg_alpha_pct": 22.1,
+        "total_alpha_dollars": 197028.43,
+        "return_ci_95": [
+          20.19,
+          31.19
+        ],
+        "alpha_ci_95": [
+          16.9,
+          27.72
+        ],
+        "p_value_vs_zero": 0.0,
+        "profit_factor": 2.62,
+        "expectancy_dollars": 472.19,
+        "avg_holding_days": 61.5,
+        "median_position_size": 2604.6
+      },
+      "top_dollar_leaks": [
+        {
+          "leak_id": "disposition_bag_holding",
+          "title": "Disposition Effect / Bag-Holding Losers",
+          "dollar_cost": 73988.07,
+          "alpha_drag_dollars": 92306.57,
+          "headline": "Bag-holding 40 losers >=80d cost ~$73,988 (losers held 59.6d vs winners 62.3d; capping at -8% would have saved ~$54,615)",
+          "n": 40,
+          "win_rate_pct": 0.0,
+          "avg_return_pct": -35.34,
+          "avg_alpha_pct": -42.64,
+          "p_value": 0.9129,
+          "confidence_level": "low",
+          "confidence_note": "Observable dollar impact (n=40, p=0.913), though variance is high; track for stability.",
+          "actionable_rule": "Set an explicit thesis invalidation or -8% max loss rule; stop holding losers longer than your winners."
+        },
+        {
+          "leak_id": "panic_selling_bottoms",
+          "title": "Panic-Selling Local Bottoms",
+          "dollar_cost": 70506.45,
+          "alpha_drag_dollars": 183501.76,
+          "headline": "61 losing exits rebounded >=+5% (5d) or >=+10% (20d) right after you sold (-$70,506 realized; ~$183,502 rebound missed)",
+          "n": 61,
+          "win_rate_pct": 0.0,
+          "avg_return_pct": -24.24,
+          "avg_alpha_pct": -27.55,
+          "p_value": null,
+          "confidence_level": "low",
+          "confidence_note": "Observable dollar impact (n=61), though variance is high; track for stability.",
+          "actionable_rule": "Before selling a sharp red move, check whether your thesis actually broke vs routine volatility."
+        }
+      ],
+      "personal_edge_strengths": [
+        {
+          "edge_id": "calm_entries",
+          "title": "Calm (Non-Tilt) Entries",
+          "headline": "Calm (Non-Tilt) Entries: +29.73% avg alpha vs SPY (+$154,039 alpha, 72% win rate, n=332)",
+          "n": 332,
+          "win_rate_pct": 72.3,
+          "avg_return_pct": 33.05,
+          "avg_alpha_pct": 29.73,
+          "total_alpha_dollars": 154038.83,
+          "total_pnl_dollars": 189786.41,
+          "confidence_level": "high"
+        },
+        {
+          "edge_id": "normal_sized_entries",
+          "title": "Normal-Sized Positions (<=1.5\u00d7 Median)",
+          "headline": "Normal-Sized Positions (<=1.5\u00d7 Median): +34.43% avg alpha vs SPY (+$137,825 alpha, 75% win rate, n=319)",
+          "n": 319,
+          "win_rate_pct": 75.2,
+          "avg_return_pct": 38.53,
+          "avg_alpha_pct": 34.43,
+          "total_alpha_dollars": 137824.88,
+          "total_pnl_dollars": 153442.64,
+          "confidence_level": "high"
+        },
+        {
+          "edge_id": "holding_period_position_15d_plus",
+          "title": "Position 15d+ Holding Window",
+          "headline": "Position 15d+ trades beat SPY by +28.26% avg (+$96,115 alpha, 74% win rate, n=329)",
+          "n": 329,
+          "win_rate_pct": 74.2,
+          "avg_return_pct": 33.13,
+          "avg_alpha_pct": 28.26,
+          "total_alpha_dollars": 96115.22,
+          "total_pnl_dollars": 147249.2,
+          "confidence_level": "high"
+        },
+        {
+          "edge_id": "non_chasing_entries",
+          "title": "Disciplined Non-Chasing Entries",
+          "headline": "Disciplined Non-Chasing Entries: +17.80% avg alpha vs SPY (+$67,485 alpha, 68% win rate, n=204)",
+          "n": 204,
+          "win_rate_pct": 68.1,
+          "avg_return_pct": 21.67,
+          "avg_alpha_pct": 17.8,
+          "total_alpha_dollars": 67484.89,
+          "total_pnl_dollars": 89624.22,
+          "confidence_level": "high"
+        }
+      ],
+      "best_holding_period": "position_15d_plus",
+      "behavioral_buckets_summary": {
+        "chasing": {
+          "n": 344,
+          "win_rate_pct": 72.1,
+          "total_pnl_dollars": 169137.86,
+          "avg_pnl_dollars": 491.68,
+          "avg_return_pct": 27.64,
+          "median_return_pct": 5.96,
+          "return_ci_95": [
+            20.35,
+            35.95
+          ],
+          "avg_alpha_pct": 24.65,
+          "total_alpha_dollars": 129543.54,
+          "alpha_ci_95": [
+            17.61,
+            32.92
+          ],
+          "avg_holding_days": 52.5,
+          "avg_size_dollars": 5285.72,
+          "p_value_vs_zero": 0.0,
+          "p_value_vs_baseline": 0.2452,
+          "p_value": 0.0,
+          "confidence_level": "high",
+          "confidence_note": "Statistically significant pattern (n=344, p=0.0000 < 0.05)."
+        },
+        "non_chasing": {
+          "n": 204,
+          "win_rate_pct": 68.1,
+          "total_pnl_dollars": 89624.22,
+          "avg_pnl_dollars": 439.33,
+          "avg_return_pct": 21.67,
+          "median_return_pct": 9.4,
+          "return_ci_95": [
+            15.72,
+            28.4
+          ],
+          "avg_alpha_pct": 17.8,
+          "total_alpha_dollars": 67484.89,
+          "alpha_ci_95": [
+            11.97,
+            24.38
+          ],
+          "avg_holding_days": 76.6,
+          "avg_size_dollars": 4294.89,
+          "p_value_vs_zero": 0.0,
+          "p_value_vs_baseline": 0.2452,
+          "p_value": 0.0,
+          "confidence_level": "high",
+          "confidence_note": "Statistically significant pattern (n=204, p=0.0000 < 0.05)."
+        },
+        "tilt": {
+          "n": 216,
+          "win_rate_pct": 68.1,
+          "total_pnl_dollars": 68975.67,
+          "avg_pnl_dollars": 319.33,
+          "avg_return_pct": 13.68,
+          "median_return_pct": 5.22,
+          "return_ci_95": [
+            9.12,
+            18.52
+          ],
+          "avg_alpha_pct": 10.37,
+          "total_alpha_dollars": 42989.6,
+          "alpha_ci_95": [
+            5.92,
+            14.97
+          ],
+          "avg_holding_days": 60.0,
+          "avg_size_dollars": 4850.88,
+          "p_value_vs_zero": 0.0,
+          "p_value_vs_baseline": 0.0001,
+          "p_value": 0.0,
+          "confidence_level": "high",
+          "confidence_note": "Statistically significant pattern (n=216, p=0.0000 < 0.05)."
+        },
+        "calm": {
+          "n": 332,
+          "win_rate_pct": 72.3,
+          "total_pnl_dollars": 189786.41,
+          "avg_pnl_dollars": 571.65,
+          "avg_return_pct": 33.05,
+          "median_return_pct": 11.94,
+          "return_ci_95": [
+            25.4,
+            41.83
+          ],
+          "avg_alpha_pct": 29.73,
+          "total_alpha_dollars": 154038.83,
+          "alpha_ci_95": [
+            22.19,
+            38.38
+          ],
+          "avg_holding_days": 62.5,
+          "avg_size_dollars": 4959.8,
+          "p_value_vs_zero": 0.0,
+          "p_value_vs_baseline": 0.0001,
+          "p_value": 0.0,
+          "confidence_level": "high",
+          "confidence_note": "Statistically significant pattern (n=332, p=0.0000 < 0.05)."
+        },
+        "disposition": {
+          "winner_count": 387,
+          "loser_count": 161,
+          "winner_avg_hold_days": 62.3,
+          "loser_avg_hold_days": 59.6,
+          "winner_median_hold_days": 40.0,
+          "loser_median_hold_days": 28.0,
+          "loser_to_winner_hold_ratio": 0.96,
+          "avg_winner_return_pct": 43.23,
+          "avg_loser_return_pct": -17.41,
+          "payoff_ratio": 2.48,
+          "winner_avg_post_exit_20d_pct": 20.21,
+          "loser_avg_mae_pct": -24.0,
+          "bag_hold_threshold_days": 80,
+          "estimated_stop_cap_savings_dollars": 54615.05,
+          "has_disposition_bias": false,
+          "hold_asymmetry_p_value": 0.9129,
+          "confidence_level": "low",
+          "confidence_note": "Observable dollar impact (n=40, p=0.913), though variance is high; track for stability.",
+          "bag_held_losers_n": 40
+        },
+        "holding_period": {
+          "intraday_short": {
+            "label": "Intraday / 1\u20133d",
+            "n": 125,
+            "win_rate_pct": 61.6,
+            "total_pnl_dollars": 60004.98,
+            "avg_pnl_dollars": 480.04,
+            "avg_return_pct": 7.8,
+            "median_return_pct": 1.18,
+            "return_ci_95": [
+              5.19,
+              10.61
+            ],
+            "avg_alpha_pct": 7.72,
+            "total_alpha_dollars": 60330.46,
+            "alpha_ci_95": [
+              5.08,
+              10.54
+            ],
+            "avg_holding_days": 1.9,
+            "avg_size_dollars": 6691.3,
+            "p_value_vs_zero": 0.0,
+            "p_value_vs_baseline": 0.0,
+            "p_value": 0.0,
+            "confidence_level": "high",
+            "confidence_note": "Statistically significant pattern (n=125, p=0.0000 < 0.05)."
+          },
+          "swing_4_15d": {
+            "label": "Swing 4\u201315d",
+            "n": 94,
+            "win_rate_pct": 70.2,
+            "total_pnl_dollars": 51507.9,
+            "avg_pnl_dollars": 547.96,
+            "avg_return_pct": 21.85,
+            "median_return_pct": 7.13,
+            "return_ci_95": [
+              12.68,
+              34.18
+            ],
+            "avg_alpha_pct": 19.65,
+            "total_alpha_dollars": 40582.75,
+            "alpha_ci_95": [
+              10.64,
+              31.77
+            ],
+            "avg_holding_days": 13.8,
+            "avg_size_dollars": 5938.17,
+            "p_value_vs_zero": 0.0001,
+            "p_value_vs_baseline": 0.48,
+            "p_value": 0.0001,
+            "confidence_level": "high",
+            "confidence_note": "Statistically significant pattern (n=94, p=0.0001 < 0.05)."
+          },
+          "position_15d_plus": {
+            "label": "Position 15d+",
+            "n": 329,
+            "win_rate_pct": 74.2,
+            "total_pnl_dollars": 147249.2,
+            "avg_pnl_dollars": 447.57,
+            "avg_return_pct": 33.13,
+            "median_return_pct": 16.79,
+            "return_ci_95": [
+              25.34,
+              42.32
+            ],
+            "avg_alpha_pct": 28.26,
+            "total_alpha_dollars": 96115.22,
+            "alpha_ci_95": [
+              20.49,
+              37.32
+            ],
+            "avg_holding_days": 97.8,
+            "avg_size_dollars": 3950.89,
+            "p_value_vs_zero": 0.0,
+            "p_value_vs_baseline": 0.0001,
+            "p_value": 0.0,
+            "confidence_level": "high",
+            "confidence_note": "Statistically significant pattern (n=329, p=0.0000 < 0.05)."
+          }
+        },
+        "sizing": {
+          "median_position_size": 2604.6,
+          "oversized": {
+            "n": 229,
+            "win_rate_pct": 64.2,
+            "total_pnl_dollars": 105319.43,
+            "avg_pnl_dollars": 459.91,
+            "avg_return_pct": 7.15,
+            "median_return_pct": 2.89,
+            "return_ci_95": [
+              2.97,
+              11.34
+            ],
+            "avg_alpha_pct": 4.92,
+            "total_alpha_dollars": 59203.55,
+            "alpha_ci_95": [
+              0.71,
+              9.22
+            ],
+            "avg_holding_days": 47.6,
+            "avg_size_dollars": 9758.78,
+            "p_value_vs_zero": 0.0009,
+            "p_value_vs_baseline": 0.0,
+            "p_value": 0.0,
+            "confidence_level": "high",
+            "confidence_note": "Statistically significant pattern (n=229, p=0.0000 < 0.05)."
+          },
+          "normal_sized": {
+            "n": 319,
+            "win_rate_pct": 75.2,
+            "total_pnl_dollars": 153442.64,
+            "avg_pnl_dollars": 481.01,
+            "avg_return_pct": 38.53,
+            "median_return_pct": 18.64,
+            "return_ci_95": [
+              30.82,
+              47.3
+            ],
+            "avg_alpha_pct": 34.43,
+            "total_alpha_dollars": 137824.88,
+            "alpha_ci_95": [
+              26.92,
+              43.04
+            ],
+            "avg_holding_days": 71.4,
+            "avg_size_dollars": 1441.01,
+            "p_value_vs_zero": 0.0,
+            "p_value_vs_baseline": 0.0,
+            "p_value": 0.0,
+            "confidence_level": "high",
+            "confidence_note": "Statistically significant pattern (n=319, p=0.0000 < 0.05)."
+          },
+          "sizing_alpha_dollars": -103998.31,
+          "size_return_spearman_rho": -0.318
+        },
+        "exit_timing": {
+          "trades_with_5d_post_exit": 540,
+          "trades_with_20d_post_exit": 535,
+          "avg_post_exit_5d_pct": 40.62,
+          "avg_post_exit_20d_pct": 21.0,
+          "winners_post_exit_5d_pct": 43.46,
+          "winners_post_exit_20d_pct": 20.21,
+          "losers_post_exit_5d_pct": 33.94,
+          "losers_post_exit_20d_pct": 22.87,
+          "panic_sold_bottoms": {
+            "count": 61,
+            "pct_of_losers": 37.9,
+            "realized_loss_dollars": -70506.45,
+            "missed_rebound_dollars": 183501.76
+          },
+          "early_winner_cuts": {
+            "count": 130,
+            "pct_of_winners": 33.6,
+            "left_on_table_20d_dollars": 1226605.96
+          },
+          "good_stops": {
+            "count": 60,
+            "pct_of_losers": 37.3,
+            "further_loss_avoided_dollars": 93202.04
+          }
+        }
+      },
+      "guard_test_risky": {
+        "risk_score": 0,
+        "verdict": "clear",
+        "warning_ids": [],
+        "summary": "CLEAR (0/100): No personal behavioral leaks triggered for BUY TEST_SYM; aligns with your profitable edge."
+      },
+      "guard_test_clean": {
+        "risk_score": 0,
+        "verdict": "clear",
+        "warning_ids": [],
+        "summary": "CLEAR (0/100): No personal behavioral leaks triggered for BUY TEST_SYM; aligns with your profitable edge."
+      }
+    },
+    {
+      "label": "Real Brokerage User B",
+      "raw_db_txn_count": 94,
+      "cold_elapsed_ms": 2320.2,
+      "warm_elapsed_ms": 1051.1,
+      "market_data_stats": {
+        "symbols_requested": 27,
+        "symbols_loaded": 27,
+        "mem_cache_hits": 0,
+        "disk_cache_hits": 0,
+        "api_fetches": 27,
+        "polygon_fallbacks": 0,
+        "elapsed_ms": 1194.3,
+        "failed_symbol_count": 0
+      },
+      "summary": {
+        "closed_trade_count": 17,
+        "open_lot_count": 10,
+        "unmatched_sell_count": 56,
+        "unique_symbols_closed": 16,
+        "date_range": [
+          "2025-06-05",
+          "2025-09-26"
+        ],
+        "benchmark": "SPY",
+        "total_realized_pnl_dollars": 21469.28,
+        "total_unrealized_pnl_dollars": -24904.7,
+        "open_market_value_dollars": 49966.77,
+        "win_rate_pct": 64.7,
+        "avg_return_pct": 28.34,
+        "median_return_pct": 1.38,
+        "avg_spy_return_pct": 2.89,
+        "avg_alpha_pct": 25.45,
+        "total_alpha_dollars": 20309.32,
+        "return_ci_95": [
+          9.34,
+          50.22
+        ],
+        "alpha_ci_95": [
+          6.86,
+          47.0
+        ],
+        "p_value_vs_zero": 0.0211,
+        "profit_factor": 14426.59,
+        "expectancy_dollars": 1262.9,
+        "avg_holding_days": 22.2,
+        "median_position_size": 19.51
+      },
+      "top_dollar_leaks": [],
+      "personal_edge_strengths": [
+        {
+          "edge_id": "calm_entries",
+          "title": "Calm (Non-Tilt) Entries",
+          "headline": "Calm (Non-Tilt) Entries: +25.45% avg alpha vs SPY (+$20,309 alpha, 65% win rate, n=17)",
+          "n": 17,
+          "win_rate_pct": 64.7,
+          "avg_return_pct": 28.34,
+          "avg_alpha_pct": 25.45,
+          "total_alpha_dollars": 20309.32,
+          "total_pnl_dollars": 21469.28,
+          "confidence_level": "high"
+        },
+        {
+          "edge_id": "holding_period_position_15d_plus",
+          "title": "Position 15d+ Holding Window",
+          "headline": "Position 15d+ trades beat SPY by +75.05% avg (+$20,232 alpha, 100% win rate, n=6)",
+          "n": 6,
+          "win_rate_pct": 100.0,
+          "avg_return_pct": 80.46,
+          "avg_alpha_pct": 75.05,
+          "total_alpha_dollars": 20232.34,
+          "total_pnl_dollars": 21403.32,
+          "confidence_level": "low"
+        },
+        {
+          "edge_id": "non_chasing_entries",
+          "title": "Disciplined Non-Chasing Entries",
+          "headline": "Disciplined Non-Chasing Entries: +20.99% avg alpha vs SPY (+$13,277 alpha, 62% win rate, n=16)",
+          "n": 16,
+          "win_rate_pct": 62.5,
+          "avg_return_pct": 23.85,
+          "avg_alpha_pct": 20.99,
+          "total_alpha_dollars": 13276.58,
+          "total_pnl_dollars": 14189.28,
+          "confidence_level": "high"
+        },
+        {
+          "edge_id": "normal_sized_entries",
+          "title": "Normal-Sized Positions (<=1.5\u00d7 Median)",
+          "headline": "Normal-Sized Positions (<=1.5\u00d7 Median): +3.41% avg alpha vs SPY (+$1 alpha, 50% win rate, n=10)",
+          "n": 10,
+          "win_rate_pct": 50.0,
+          "avg_return_pct": 6.01,
+          "avg_alpha_pct": 3.41,
+          "total_alpha_dollars": 0.68,
+          "total_pnl_dollars": 3.54,
+          "confidence_level": "high"
+        }
+      ],
+      "best_holding_period": "position_15d_plus",
+      "behavioral_buckets_summary": {
+        "chasing": {
+          "n": 1,
+          "win_rate_pct": 100.0,
+          "total_pnl_dollars": 7280.0,
+          "avg_pnl_dollars": 7280.0,
+          "avg_return_pct": 100.14,
+          "median_return_pct": 100.14,
+          "return_ci_95": [
+            null,
+            null
+          ],
+          "avg_alpha_pct": 96.74,
+          "total_alpha_dollars": 7032.74,
+          "alpha_ci_95": [
+            null,
+            null
+          ],
+          "avg_holding_days": 34.0,
+          "avg_size_dollars": 7270.0,
+          "p_value_vs_zero": null,
+          "p_value_vs_baseline": null,
+          "p_value": null,
+          "confidence_level": "insufficient",
+          "confidence_note": "Very small sample (n=1) \u2014 directional only; need >=10 trades for statistical confidence."
+        },
+        "non_chasing": {
+          "n": 16,
+          "win_rate_pct": 62.5,
+          "total_pnl_dollars": 14189.28,
+          "avg_pnl_dollars": 886.83,
+          "avg_return_pct": 23.85,
+          "median_return_pct": 1.36,
+          "return_ci_95": [
+            6.25,
+            45.81
+          ],
+          "avg_alpha_pct": 20.99,
+          "total_alpha_dollars": 13276.58,
+          "alpha_ci_95": [
+            4.08,
+            42.46
+          ],
+          "avg_holding_days": 21.4,
+          "avg_size_dollars": 1575.94,
+          "p_value_vs_zero": 0.0429,
+          "p_value_vs_baseline": null,
+          "p_value": 0.0429,
+          "confidence_level": "high",
+          "confidence_note": "Statistically significant pattern (n=16, p=0.0429 < 0.05)."
+        },
+        "tilt": {
+          "n": 0,
+          "win_rate_pct": null,
+          "total_pnl_dollars": 0.0,
+          "avg_pnl_dollars": null,
+          "avg_return_pct": null,
+          "median_return_pct": null,
+          "return_ci_95": [
+            null,
+            null
+          ],
+          "avg_alpha_pct": null,
+          "total_alpha_dollars": 0.0,
+          "alpha_ci_95": [
+            null,
+            null
+          ],
+          "avg_holding_days": null,
+          "avg_size_dollars": null,
+          "p_value_vs_zero": null,
+          "p_value_vs_baseline": null,
+          "p_value": null,
+          "confidence_level": "insufficient",
+          "confidence_note": "No trades observed in this bucket."
+        },
+        "calm": {
+          "n": 17,
+          "win_rate_pct": 64.7,
+          "total_pnl_dollars": 21469.28,
+          "avg_pnl_dollars": 1262.9,
+          "avg_return_pct": 28.34,
+          "median_return_pct": 1.38,
+          "return_ci_95": [
+            9.34,
+            50.22
+          ],
+          "avg_alpha_pct": 25.45,
+          "total_alpha_dollars": 20309.32,
+          "alpha_ci_95": [
+            6.86,
+            47.0
+          ],
+          "avg_holding_days": 22.2,
+          "avg_size_dollars": 1910.89,
+          "p_value_vs_zero": 0.0211,
+          "p_value_vs_baseline": null,
+          "p_value": 0.0211,
+          "confidence_level": "high",
+          "confidence_note": "Statistically significant pattern (n=17, p=0.0211 < 0.05)."
+        },
+        "disposition": {
+          "winner_count": 11,
+          "loser_count": 6,
+          "winner_avg_hold_days": 31.5,
+          "loser_avg_hold_days": 5.0,
+          "winner_median_hold_days": 33.0,
+          "loser_median_hold_days": 5.0,
+          "loser_to_winner_hold_ratio": 0.16,
+          "avg_winner_return_pct": 44.63,
+          "avg_loser_return_pct": -1.53,
+          "payoff_ratio": 29.23,
+          "winner_avg_post_exit_20d_pct": -6.66,
+          "loser_avg_mae_pct": -2.53,
+          "bag_hold_threshold_days": 66,
+          "estimated_stop_cap_savings_dollars": 0.0,
+          "has_disposition_bias": false,
+          "hold_asymmetry_p_value": 0.9923,
+          "confidence_level": "low",
+          "confidence_note": "Small sample (n=6, p=0.992) \u2014 early pattern; monitor across more trades before hard-blocking.",
+          "bag_held_losers_n": 0
+        },
+        "holding_period": {
+          "intraday_short": {
+            "label": "Intraday / 1\u20133d",
+            "n": 10,
+            "win_rate_pct": 40.0,
+            "total_pnl_dollars": -0.41,
+            "avg_pnl_dollars": -0.04,
+            "avg_return_pct": -0.24,
+            "median_return_pct": -0.77,
+            "return_ci_95": [
+              -1.34,
+              0.9
+            ],
+            "avg_alpha_pct": -1.93,
+            "total_alpha_dollars": -3.15,
+            "alpha_ci_95": [
+              -3.03,
+              -0.79
+            ],
+            "avg_holding_days": 5.0,
+            "avg_size_dollars": 16.2,
+            "p_value_vs_zero": 0.7139,
+            "p_value_vs_baseline": 0.0083,
+            "p_value": 0.0083,
+            "confidence_level": "high",
+            "confidence_note": "Statistically significant pattern (n=10, p=0.0083 < 0.05)."
+          },
+          "swing_4_15d": {
+            "label": "Swing 4\u201315d",
+            "n": 1,
+            "win_rate_pct": 100.0,
+            "total_pnl_dollars": 66.37,
+            "avg_pnl_dollars": 66.37,
+            "avg_return_pct": 1.33,
+            "median_return_pct": 1.33,
+            "return_ci_95": [
+              null,
+              null
+            ],
+            "avg_alpha_pct": 1.6,
+            "total_alpha_dollars": 80.12,
+            "alpha_ci_95": [
+              null,
+              null
+            ],
+            "avg_holding_days": 8.0,
+            "avg_size_dollars": 5000.0,
+            "p_value_vs_zero": null,
+            "p_value_vs_baseline": null,
+            "p_value": null,
+            "confidence_level": "insufficient",
+            "confidence_note": "Very small sample (n=1) \u2014 directional only; need >=10 trades for statistical confidence."
+          },
+          "position_15d_plus": {
+            "label": "Position 15d+",
+            "n": 6,
+            "win_rate_pct": 100.0,
+            "total_pnl_dollars": 21403.32,
+            "avg_pnl_dollars": 3567.22,
+            "avg_return_pct": 80.46,
+            "median_return_pct": 64.4,
+            "return_ci_95": [
+              54.8,
+              112.25
+            ],
+            "avg_alpha_pct": 75.05,
+            "total_alpha_dollars": 20232.34,
+            "alpha_ci_95": [
+              48.54,
+              108.28
+            ],
+            "avg_holding_days": 53.2,
+            "avg_size_dollars": 4553.84,
+            "p_value_vs_zero": 0.0045,
+            "p_value_vs_baseline": 0.0045,
+            "p_value": 0.0045,
+            "confidence_level": "low",
+            "confidence_note": "Small sample (n=6, p=0.005) \u2014 early pattern; monitor across more trades before hard-blocking."
+          }
+        },
+        "sizing": {
+          "median_position_size": 19.51,
+          "oversized": {
+            "n": 7,
+            "win_rate_pct": 85.7,
+            "total_pnl_dollars": 21465.74,
+            "avg_pnl_dollars": 3066.53,
+            "avg_return_pct": 60.23,
+            "median_return_pct": 50.01,
+            "return_ci_95": [
+              24.06,
+              96.87
+            ],
+            "avg_alpha_pct": 56.93,
+            "total_alpha_dollars": 20308.64,
+            "alpha_ci_95": [
+              21.73,
+              93.57
+            ],
+            "avg_holding_days": 33.3,
+            "avg_size_dollars": 4621.24,
+            "p_value_vs_zero": 0.0263,
+            "p_value_vs_baseline": 0.0391,
+            "p_value": 0.0263,
+            "confidence_level": "low",
+            "confidence_note": "Small sample (n=7, p=0.026) \u2014 early pattern; monitor across more trades before hard-blocking."
+          },
+          "normal_sized": {
+            "n": 10,
+            "win_rate_pct": 50.0,
+            "total_pnl_dollars": 3.54,
+            "avg_pnl_dollars": 0.35,
+            "avg_return_pct": 6.01,
+            "median_return_pct": -0.37,
+            "return_ci_95": [
+              -1.18,
+              19.02
+            ],
+            "avg_alpha_pct": 3.41,
+            "total_alpha_dollars": 0.68,
+            "alpha_ci_95": [
+              -2.87,
+              14.6
+            ],
+            "avg_holding_days": 14.4,
+            "avg_size_dollars": 13.64,
+            "p_value_vs_zero": 0.3609,
+            "p_value_vs_baseline": 0.0391,
+            "p_value": 0.0391,
+            "confidence_level": "high",
+            "confidence_note": "Statistically significant pattern (n=10, p=0.0391 < 0.05)."
+          },
+          "sizing_alpha_dollars": 21375.3,
+          "size_return_spearman_rho": 0.456
+        },
+        "exit_timing": {
+          "trades_with_5d_post_exit": 16,
+          "trades_with_20d_post_exit": 16,
+          "avg_post_exit_5d_pct": -6.27,
+          "avg_post_exit_20d_pct": -4.04,
+          "winners_post_exit_5d_pct": -9.8,
+          "winners_post_exit_20d_pct": -6.66,
+          "losers_post_exit_5d_pct": -0.39,
+          "losers_post_exit_20d_pct": 0.33,
+          "panic_sold_bottoms": {
+            "count": 1,
+            "pct_of_losers": 16.7,
+            "realized_loss_dollars": -0.72,
+            "missed_rebound_dollars": 0.96
+          },
+          "early_winner_cuts": {
+            "count": 1,
+            "pct_of_winners": 9.1,
+            "left_on_table_20d_dollars": 435.39
+          },
+          "good_stops": {
+            "count": 1,
+            "pct_of_losers": 16.7,
+            "further_loss_avoided_dollars": 0.46
+          }
+        }
+      },
+      "guard_test_risky": {
+        "risk_score": 25,
+        "verdict": "caution",
+        "warning_ids": [
+          "holding_period_intraday_short"
+        ],
+        "summary": "CAUTION (25/100): BUY TEST_SYM matches 1 personal leak(s) \u2014 Weak Holding Horizon (Intraday / 1\u20133d)."
+      },
+      "guard_test_clean": {
+        "risk_score": 0,
+        "verdict": "clear",
+        "warning_ids": [],
+        "summary": "CLEAR (0/100): No personal behavioral leaks triggered for BUY TEST_SYM; aligns with your profitable edge."
+      }
+    }
+  ],
+  "sample_markdown": "# 60-Second Trade Autopsy \u2014 Persona A: Chaser / Tilt Trader\n\n- **Closed Round-Trips:** 46 (Open lots: 2, Unmatched pre-window sells: 0)\n- **Realized P&L:** $-4,456.22 | **Win Rate:** 37.0% | **Profit Factor:** 0.4\n- **Benchmark (SPY) Alpha:** -2.93% avg/trade ($-5,004.39 total $ alpha)\n- **Avg Hold:** 6.6d | **Median Size:** $2,500.01\n\n## Top Dollar Leaks\n1. **Intraday / 1\u20133d Trades** \u2014 Stopping Intraday / 1\u20133d Trades would have saved ~$5,555 (15% win rate, n=34, avg return -4.89%) _(confidence: high)_\n   - Rule: Reduce or eliminate Intraday / 1\u20133d trades and shift capital to your higher-alpha holding window.\n2. **Panic-Selling Local Bottoms** \u2014 17 losing exits rebounded >=+5% (5d) or >=+10% (20d) right after you sold (-$4,611 realized; ~$16,823 rebound missed) _(confidence: low)_\n   - Rule: Before selling a sharp red move, check whether your thesis actually broke vs routine volatility.\n3. **Tilt / Post-Loss Entries** \u2014 Stopping Tilt / Post-Loss Entries would have saved ~$2,694 (19% win rate, n=16, avg return -3.24%) _(confidence: low)_\n   - Rule: Enforce a 3-trading-day cooldown (or 50% size cap) immediately after closing a losing trade.\n4. **Oversized Positions (>1.5\u00d7 Median)** \u2014 Stopping Oversized Positions (>1.5\u00d7 Median) would have saved ~$2,694 (19% win rate, n=16, avg return -3.24%) _(confidence: low)_\n   - Rule: Cap single-trade size near your $2,500 median (<=1.5\u00d7) until edge on high-conviction bets improves.\n5. **Chasing Green Days** \u2014 Stopping Chasing Green Days would have saved ~$2,293 (17% win rate, n=24, avg return -4.31%) _(confidence: high)_\n   - Rule: Avoid buying stocks already up >4% on the day or >10% over the prior 5 sessions; wait for a pullback or halve size.\n\n## Personal Edge Profile (Where You Beat SPY)\n- **Swing 4\u201315d Holding Window** \u2014 Swing 4\u201315d trades beat SPY by +2.59% avg (+$778 alpha, 100% win rate, n=12)\n\n## Holding-Period Breakdown\n| Horizon | Trades (n) | Win Rate | Avg Return | Avg SPY Alpha | Total P&L | Total Alpha $ |\n|---|---:|---:|---:|---:|---:|---:|\n| Intraday / 1\u20133d | 34 | 14.7% | -4.89% | -4.88% | $-5,554.58 | $-5,782.52 |\n| Swing 4\u201315d | 12 | 100.0% | +3.66% | +2.59% | $+1,098.37 | $+778.14 |\n\n_Computed in 16.0 ms (OHLCV loaded: n/a symbols)._\n"
+}

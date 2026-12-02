@@ -1327,8 +1327,449 @@ export interface IdeaScorecard {
 export const ideasApi = {
   list: async (limit = 50): Promise<{ ideas: TradeIdea[]; scorecard: IdeaScorecard }> =>
     (await api.get('/ideas', { params: { limit } })).data,
+  propose: async (body: {
+    symbol: string;
+    catalyst_type: string;
+    catalyst_summary: string;
+    thesis: string;
+    bear_case?: string;
+    entry_ref: number;
+    stop: number;
+    target: number;
+    horizon_days?: number;
+    conviction?: number;
+    direction?: 'long' | 'short';
+    sources?: Array<{ title: string; url?: string }>;
+  }): Promise<TradeIdea> => (await api.post('/ideas', body)).data,
   decide: async (ideaId: string, approve: boolean, execution_mode?: 'auto' | 'manual'): Promise<TradeIdea> =>
     (await api.post(`/ideas/${ideaId}/decide`, { approve, execution_mode })).data,
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Catalyst Drift (Model B2) + Robinhood MCP Auto-Trader API
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface CatalystModelRegime {
+  available: boolean;
+  spy_uptrend: boolean | null;
+  spy_ret_20d_pct: number | null;
+  spy_vol_20d_pct: number | null;
+  spy_close: number | null;
+  as_of: string | null;
+  label: string;
+}
+
+export interface CatalystTierStats {
+  total: number;
+  scored: number;
+  wins: number;
+  losses: number;
+  expired?: number;
+  hit_rate: number | null;
+  positive_alpha_rate?: number | null;
+  avg_return_pct: number | null;
+  avg_alpha_pct: number | null;
+  median_alpha_pct?: number | null;
+  avg_r_multiple: number | null;
+}
+
+export interface CatalystEquityPoint {
+  week_end: string;
+  trades: number;
+  weekly_ret_pct: number;
+  weekly_spy_pct: number;
+  weekly_alpha_pct: number;
+  strategy_index: number;
+  spy_index: number;
+  excess_index: number;
+  drawdown_pct: number;
+}
+
+export interface CatalystModelScorecardResponse {
+  model_name: string;
+  model_id: string;
+  generated_at: string | null;
+  window: { start_date: string; end_date: string } | null;
+  scoring_rules: {
+    mode: string;
+    benchmark: string;
+    stop_atr_mult: number;
+    target_atr_mult: number;
+    horizon_trading_days: number;
+    round_trip_slippage_bps: number;
+  } | null;
+  regime: CatalystModelRegime;
+  scorecard: CatalystTierStats;
+  by_liquidity: Record<string, CatalystTierStats>;
+  by_year: Record<string, CatalystTierStats>;
+  equity_curve_weekly: CatalystEquityPoint[];
+  highlights: {
+    small_liquid_alpha_pct: number;
+    small_liquid_hit_rate_pct: number;
+    small_liquid_sharpe: number;
+    small_liquid_p_value: number;
+    all_tiers_alpha_pct: number;
+    all_tiers_sharpe: number;
+    all_tiers_p_value: number;
+    baseline_beats_alpha_pct: number;
+    entry_window_et: string;
+    schedule_et: string;
+  };
+}
+
+export interface CatalystScanCandidate {
+  symbol: string;
+  announce_date: string;
+  rx_date: string;
+  timing: string;
+  liquidity_tier: string;
+  p_hit_target: number;
+  p_trade_alpha_pos: number;
+  p_alpha_pos: number;
+  expected_alpha_10d_pct: number;
+  passes_target_top10_cutoff: boolean;
+  passes_target_top20_cutoff: boolean;
+  conviction: number;
+  levels: {
+    entry_ref: number;
+    stop: number;
+    target: number;
+    atr14_pre: number;
+    atr14_pct: number;
+    reward_risk: number;
+    horizon_days: number;
+  };
+  snapshot: {
+    eps_surprise_pct: number;
+    rev_surprise_pct: number | null;
+    both_beat: boolean;
+    day0_gap_pct: number;
+    day0_return_pct: number;
+    rvol: number;
+    pre_earnings_ret_60d: number;
+    dollar_vol_20d_m: number;
+  };
+  top_drivers: Array<{
+    feature: string;
+    value: number;
+    z_score: number;
+    signed_contribution: number;
+    direction: 'bullish' | 'bearish';
+  }>;
+}
+
+export interface CatalystScanResponse {
+  as_of: string;
+  window: [string, string];
+  raw_calendar_rows: number;
+  scored_count: number;
+  qualifying_count: number;
+  liquidity_focus: string;
+  regime: CatalystModelRegime;
+  qualifying_candidates: CatalystScanCandidate[];
+  candidates: CatalystScanCandidate[];
+}
+
+export interface PeadAutoTraderConfig {
+  enabled: boolean;
+  auto_execute: boolean;
+  risk_pct: number;
+  max_trade_dollars: number;
+  max_open_positions: number;
+  liquidity_focus: 'small' | 'small_mid' | 'all';
+  require_spy_uptrend: boolean;
+  only_top10: boolean;
+}
+
+export interface PeadAutoTraderStatusResponse {
+  config: PeadAutoTraderConfig;
+  job: {
+    id: string;
+    name: string;
+    status: string;
+    run_at: string | null;
+    recurrence: string | null;
+    last_run_at: string | null;
+    run_count: number;
+    last_error: string | null;
+  } | null;
+  robinhood: {
+    is_connected: boolean;
+    account_number: string | null;
+    total_value: string | number | null;
+    buying_power: string | number | null;
+  };
+  regime: CatalystModelRegime;
+}
+
+export const catalystModelApi = {
+  getScorecard: async (): Promise<CatalystModelScorecardResponse> =>
+    (await api.get('/catalyst-model/scorecard')).data,
+  scan: async (params?: {
+    days_back?: number;
+    top_n?: number;
+    only_beats?: boolean;
+    liquidity_focus?: 'small' | 'small_mid' | 'all';
+    refresh?: boolean;
+  }): Promise<CatalystScanResponse> =>
+    (await api.get('/catalyst-model/scan', { params })).data,
+  getAutoTrader: async (): Promise<PeadAutoTraderStatusResponse> =>
+    (await api.get('/catalyst-model/autotrader')).data,
+  updateAutoTrader: async (body: Partial<PeadAutoTraderConfig>): Promise<PeadAutoTraderStatusResponse> =>
+    (await api.post('/catalyst-model/autotrader', body)).data,
+  runAutoTraderNow: async (): Promise<{ success: boolean; job_id: string; message: string }> =>
+    (await api.post('/catalyst-model/autotrader/run-now')).data,
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Trade Autopsy & Personal Mistake Guard API (Engine 1)
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface TradeAutopsyLeak {
+  leak_id: string;
+  title: string;
+  dollar_cost: number;
+  alpha_drag_dollars: number;
+  headline: string;
+  n: number;
+  win_rate_pct: number;
+  avg_return_pct: number;
+  avg_alpha_pct: number;
+  p_value: number | null;
+  confidence_level: string;
+  confidence_note: string;
+  actionable_rule: string;
+}
+
+export interface TradeAutopsyEdgeItem {
+  edge_id: string;
+  title: string;
+  headline: string;
+  n: number;
+  win_rate_pct: number;
+  avg_return_pct: number;
+  avg_alpha_pct: number;
+  total_alpha_dollars: number;
+  total_pnl_dollars: number;
+  confidence_level: string;
+}
+
+export interface TradeAutopsySymbolStat {
+  symbol: string;
+  n: number;
+  win_rate_pct: number;
+  total_pnl_dollars: number;
+  avg_return_pct: number;
+  avg_alpha_pct: number;
+  total_alpha_dollars: number;
+}
+
+export interface TradeAutopsyResponse {
+  connected?: boolean;
+  broker?: string | null;
+  summary: {
+    closed_trade_count: number;
+    open_lot_count: number;
+    unmatched_sell_count: number;
+    unique_symbols_closed: number;
+    date_range: [string, string] | null;
+    total_realized_pnl_dollars: number;
+    total_unrealized_pnl_dollars: number;
+    win_rate_pct: number;
+    avg_return_pct: number;
+    avg_alpha_pct: number;
+    total_alpha_dollars: number;
+    profit_factor: number | null;
+    avg_holding_days: number;
+    median_position_size: number;
+    p_value_vs_zero?: number | null;
+  };
+  top_dollar_leaks: TradeAutopsyLeak[];
+  personal_edge: {
+    best_holding_period: string | null;
+    strengths: TradeAutopsyEdgeItem[];
+    top_symbols: TradeAutopsySymbolStat[];
+    worst_symbols: TradeAutopsySymbolStat[];
+  };
+  thesis_coverage?: {
+    open_symbols: string[];
+    open_symbols_missing_thesis: string[];
+  };
+  markdown_summary?: string;
+}
+
+export interface MistakeGuardResponse {
+  planned: {
+    symbol: string;
+    side: 'BUY' | 'SELL';
+    amount: number;
+    current_day_change_pct?: number;
+    rvol?: number;
+  };
+  autopsy_closed_count: number;
+  guard: {
+    symbol: string;
+    side: string;
+    amount: number;
+    risk_score: number;
+    verdict: 'clear' | 'caution' | 'high_risk' | 'block_recommended';
+    warnings: Array<{
+      leak_id: string;
+      severity: string;
+      title: string;
+      message: string;
+      historical_win_rate_pct: number;
+      historical_dollar_drag: number;
+      sample_size: number;
+      confidence_level: string;
+      suggested_adjustment: string;
+    }>;
+    edge_alignments: Array<{
+      edge_id: string;
+      title: string;
+      message: string;
+    }>;
+    suggested_position_size: number | null;
+    summary: string;
+  };
+}
+
+export const tradeAutopsyApi = {
+  get: async (params?: { limit?: number; source?: 'auto' | 'recent_trades' | 'db'; refresh?: boolean }): Promise<TradeAutopsyResponse> =>
+    (await api.get('/trade-autopsy', { params })).data,
+  evaluateGuard: async (body: {
+    symbol: string;
+    side: 'BUY' | 'SELL';
+    amount: number;
+    current_day_change_pct?: number;
+    rvol?: number;
+    recent_5d_return_pct?: number;
+    intended_hold_days?: number;
+  }): Promise<MistakeGuardResponse> =>
+    (await api.post('/trade-autopsy/guard', body)).data,
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Biotech Clinical Trial & FDA Outcome Odds API (Engine 2)
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface BiotechTrialPrediction {
+  probability: number;
+  ta_phase_base_rate: number | null;
+  overall_base_rate: number | null;
+  lift_vs_ta_base: number | null;
+  champion_model: string;
+  top_drivers: Array<{
+    feature: string;
+    value: number;
+    prob_impact: number;
+    direction: 'positive' | 'negative';
+  }>;
+}
+
+export interface BiotechScoredTrial {
+  nct_id: string;
+  brief_title: string;
+  sponsor: string;
+  phase: string;
+  status: string;
+  start_date: string | null;
+  primary_completion_date: string | null;
+  therapeutic_area: string;
+  conditions: string[];
+  experimental_drugs: string[];
+  primary_target: string;
+  primary_probability: number;
+  predictions: Record<string, BiotechTrialPrediction>;
+  caveats: string[];
+  ticker_info?: {
+    ticker: string;
+    company_name: string | null;
+    price: number | null;
+    market_cap_b: number | null;
+  };
+  market_edge?: {
+    model_prob: number;
+    kalshi_comparison?: {
+      market_implied_prob: number;
+      prob_edge: number;
+      preferred_side: string;
+      ev_yes_per_dollar: number;
+      roi_yes_pct: number;
+      ev_no_per_dollar: number;
+      roi_no_pct: number;
+      quarter_kelly_fraction: number;
+    };
+    options_comparison?: {
+      ticker: string;
+      underlying_price: number;
+      expiration_date: string;
+      dte: number;
+      atm_iv: number | null;
+      atm_straddle_pct: number;
+      options_implied_move_pct: number;
+      risk_neutral_implied_prob: number;
+      prob_gap_vs_market: number;
+      expected_stock_return_pct: number;
+    };
+  };
+}
+
+export interface BiotechModelOverviewResponse {
+  model_name: string;
+  dataset_summary: {
+    resolved_trials: number;
+    active_phase3_trials: number;
+    openfda_applications: number;
+    drug_cluster_overlap: string;
+  };
+  highlights: {
+    completed_p3_fda_auc: number;
+    completed_p3_base_auc: number;
+    completed_p3_test_n: number;
+    trial_completion_auc: number;
+    trial_completion_bss_pct: number;
+    trial_completion_ece: number;
+    trial_completion_test_n: number;
+    novel_p3_program_auc: number;
+    phase2_advancement_auc: number;
+  };
+  featured_trials: BiotechScoredTrial[];
+}
+
+export interface BiotechSearchResponse {
+  ticker_info?: { ticker: string; company_name: string | null } | null;
+  count: number;
+  trials: Array<{
+    nct_id: string;
+    brief_title: string;
+    sponsor: string;
+    phase: string;
+    status: string;
+    primary_completion_date: string | null;
+    experimental_drugs?: string[];
+  }>;
+}
+
+export const biotechModelApi = {
+  getOverview: async (): Promise<BiotechModelOverviewResponse> =>
+    (await api.get('/biotech-model/overview')).data,
+  search: async (params: {
+    ticker?: string;
+    sponsor?: string;
+    condition?: string;
+    phase?: 'PHASE2' | 'PHASE3';
+    limit?: number;
+  }): Promise<BiotechSearchResponse> =>
+    (await api.get('/biotech-model/search', { params })).data,
+  score: async (params: {
+    nct_id: string;
+    ticker?: string;
+    kalshi_yes_price?: number;
+    completed?: boolean;
+    refresh?: boolean;
+  }): Promise<BiotechScoredTrial> =>
+    (await api.get('/biotech-model/score', { params })).data,
 };
 
 // ─────────────────────────────────────────────────────────────────────────────

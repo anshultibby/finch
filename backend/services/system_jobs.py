@@ -24,7 +24,7 @@ from core.database import get_db_session
 from models.jobs import (
     ScheduledJob,
     SYS_DAY_TRADING_NIGHTLY, SYS_MORNING_BRIEF, SYS_HEARTBEAT,
-    SYS_HEARTBEAT_TRIGGER, SYS_CATALYST_IDEAS,
+    SYS_HEARTBEAT_TRIGGER, SYS_CATALYST_IDEAS, SYS_PEAD_AUTOTRADER,
 )
 from services.job_scheduler import schedule, set_enabled
 from utils.logger import get_logger
@@ -36,6 +36,7 @@ MORNING_BRIEF = SYS_MORNING_BRIEF
 HEARTBEAT = SYS_HEARTBEAT
 HEARTBEAT_TRIGGER = SYS_HEARTBEAT_TRIGGER  # one-off runs the market monitor fires
 CATALYST_IDEAS = SYS_CATALYST_IDEAS
+PEAD_AUTOTRADER = SYS_PEAD_AUTOTRADER
 
 
 # ── nightly day-trading plan ─────────────────────────────────────────────────
@@ -378,3 +379,109 @@ async def trigger_heartbeat_now(user_id: str, reason: str) -> bool:
         await db.commit()
     logger.info(f"Heartbeat tripwire enqueued for {user_id}: {reason}")
     return True
+
+
+# ── PEAD Catalyst Drift Model B2 Auto-Trader (Robinhood MCP) ─────────────────
+
+def _next_pead_utc() -> datetime:
+    """Next weekday at 15:35 America/New_York (just ahead of the 3:45-4:00 PM ET entry window)."""
+    et = ZoneInfo("America/New_York")
+    now_et = datetime.now(et)
+    run_et = now_et.replace(hour=15, minute=35, second=0, microsecond=0)
+    if run_et <= now_et:
+        run_et += timedelta(days=1)
+    while run_et.weekday() >= 5:
+        run_et += timedelta(days=1)
+    return run_et.astimezone(timezone.utc)
+
+
+def build_pead_autotrader_message(config: dict) -> str:
+    """Build the self-contained Robinhood MCP execution mandate from user config."""
+    auto_exec = bool(config.get("auto_execute", False))
+    risk_pct = float(config.get("risk_pct", 1.0))
+    max_dollars = float(config.get("max_trade_dollars", 500.0))
+    max_pos = int(config.get("max_open_positions", 4))
+    liq = str(config.get("liquidity_focus", "small_mid"))
+    spy_gate = bool(config.get("require_spy_uptrend", True))
+    only_top10 = bool(config.get("only_top10", True))
+
+    exec_clause = (
+        f"EXECUTION MODE: LIVE AUTO-EXECUTE (user explicitly opted in). "
+        f"After review_order passes with no blocking alerts, call place_order directly "
+        f"on the Robinhood agentic account — hard cap ${max_dollars:,.2f} per position, "
+        f"risk {risk_pct:.2f}% of account equity to the -1.5x ATR stop, max {max_pos} open PEAD positions."
+        if auto_exec
+        else (
+            f"EXECUTION MODE: APPROVAL REQUIRED. "
+            f"After review_order passes, call request_trade_approval(...) so the user approves "
+            f"by one-click email/card — never call place_order directly. Cap ${max_dollars:,.2f} "
+            f"per position, risk {risk_pct:.2f}% to -1.5x ATR stop, max {max_pos} open PEAD positions."
+        )
+    )
+
+    return (
+        "PEAD Catalyst Drift (Model B2) Robinhood MCP run (built-in automation — user can "
+        "pause or adjust limits anytime on the Trader tab).\n"
+        "Read `skills/pead_autotrader/SKILL.md` and follow every step strictly.\n"
+        f"{exec_clause}\n"
+        f"FILTERS: liquidity_focus={liq} | only_top10={only_top10} | require_spy_uptrend={spy_gate} | "
+        f"horizon=15 trading days | stop=-1.5x ATR | target=+3.0x ATR (2:1 R:R) | longs only.\n"
+        "Checklist:\n"
+        "1) Verify market session & Robinhood MCP connection (`connection_status`, `portfolio_snapshot`).\n"
+        "2) EXITS BEFORE ENTRIES: reconcile open PEAD positions in `/home/user/store/pead_autotrader/positions.json` "
+        "against live Robinhood positions & orders. Ensure every open position has a resting protective stop; "
+        "take profit at >= +3.0x ATR target; close any position at >= 15 trading days held.\n"
+        "3) Call `scan_catalyst_model(days_back=2, liquidity_focus=...)` from `skills.finch_api.scripts`. "
+        "If `require_spy_uptrend` is True and `regime['spy_uptrend']` is False, stand down on new entries and log why.\n"
+        "4) For qualifying setups (`passes_target_top10_cutoff=True`), log each via `propose_idea(...)` so "
+        "Finch's live scorecard tracks it honestly against SPY, compute exact fixed-risk share quantity, "
+        "`review_order`, and execute per EXECUTION MODE above.\n"
+        "5) Log a concise summary via `report_insight(...)` (alert=True only if an order was placed, "
+        "requested for approval, or a position was exited)."
+    )
+
+
+async def configure_pead_autotrader(user_id: str, config: dict) -> dict:
+    """Provision, update, or pause the user's Model B2 PEAD Robinhood auto-trader job."""
+    enabled = bool(config.get("enabled", False))
+    message = build_pead_autotrader_message(config)
+    run_at = _next_pead_utc()
+    job = await schedule(
+        user_id,
+        key=PEAD_AUTOTRADER,
+        name="Catalyst Drift (Model B2) — Robinhood Auto-Trader",
+        message=message,
+        run_at=run_at,
+        recurrence="weekdays",
+        comped=True,
+        enforce_limits=False,
+    )
+    await set_enabled(user_id, PEAD_AUTOTRADER, enabled)
+    logger.info(
+        f"PEAD autotrader for {user_id}: enabled={enabled} "
+        f"auto_execute={config.get('auto_execute')} next_run={run_at.isoformat()}"
+    )
+    return {
+        "job_id": job.id,
+        "enabled": enabled,
+        "run_at": run_at.isoformat(),
+    }
+
+
+async def trigger_pead_autotrader_now(user_id: str, config: dict) -> str:
+    """Enqueue an immediate one-off PEAD Model B2 Robinhood MCP run."""
+    message = (
+        "ON-DEMAND RUN triggered from Finch Trader UI.\n"
+        + build_pead_autotrader_message(config)
+    )
+    job = await schedule(
+        user_id,
+        name="Catalyst Drift (Model B2) — Manual Run",
+        message=message,
+        run_at=datetime.now(timezone.utc),
+        recurrence=None,
+        comped=True,
+        enforce_limits=False,
+    )
+    logger.info(f"Enqueued immediate PEAD autotrader run {job.id} for {user_id}")
+    return job.id

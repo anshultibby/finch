@@ -7,7 +7,7 @@ from slowapi.errors import RateLimitExceeded
 
 from core.config import Config
 from core.rate_limit import limiter
-from routes import chat_router, snaptrade_router, robinhood_router, resources_router, chat_files_router, api_keys_router, credits_router, market_router, watchlist_router, push_router, analysis_router, bot_store_router, account_router, trades_router, apple_notifications_router, casparser_router, widget_router, trade_ideas_router, strategies_router, theses_router
+from routes import chat_router, snaptrade_router, robinhood_router, resources_router, chat_files_router, api_keys_router, credits_router, market_router, watchlist_router, push_router, analysis_router, bot_store_router, account_router, trades_router, apple_notifications_router, casparser_router, widget_router, trade_ideas_router, strategies_router, theses_router, catalyst_model_router, trade_autopsy_router, biotech_model_router
 from routes.analytics import router as analytics_router
 from routes.jobs import router as jobs_router
 from routes.brief import router as brief_router
@@ -145,6 +145,9 @@ app.include_router(trade_ideas_router)
 app.include_router(tasks_router)
 app.include_router(strategies_router)
 app.include_router(theses_router)
+app.include_router(catalyst_model_router)
+app.include_router(trade_autopsy_router)
+app.include_router(biotech_model_router)
 
 
 import asyncio

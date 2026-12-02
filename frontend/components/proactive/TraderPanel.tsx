@@ -12,6 +12,9 @@ import { usePendingTrades, invalidatePendingTrades } from '@/hooks/usePendingTra
 import PageHeader from '@/components/ui/PageHeader';
 import ApprovalCard from '@/components/activity/ApprovalCard';
 import AgentTabView from '@/components/home/AgentTabView';
+import CatalystModelPanel from '@/components/proactive/CatalystModelPanel';
+import TradeAutopsyPanel from '@/components/proactive/TradeAutopsyPanel';
+import BiotechModelPanel from '@/components/proactive/BiotechModelPanel';
 import { fmtUsd, fmtPct, ui } from './shared';
 
 // The trust surface. Nothing executes without the user: approvals are
@@ -30,6 +33,7 @@ export default function TraderPanel({ embedded = false }: { embedded?: boolean }
   const [events, setEvents] = useState<AgentEvent[]>([]);
   const [requireApproval, setRequireApproval] = useState<boolean | null>(null);
   const [toggling, setToggling] = useState(false);
+  const [engineTab, setEngineTab] = useState<'all' | 'catalyst' | 'biotech' | 'autopsy'>('all');
 
   const load = useCallback(async () => {
     if (!user) return;
@@ -107,6 +111,34 @@ export default function TraderPanel({ embedded = false }: { embedded?: boolean }
             ))}
           </div>
         )}
+
+        {/* Trained Models & Personal Edge Hub */}
+        <div className={ui.section}>Trained models &amp; edge</div>
+        <div className="mb-3 inline-flex flex-wrap gap-1.5 rounded-xl border border-stone-200/80 bg-white p-1">
+          {[
+            { key: 'all' as const, label: 'All Engines' },
+            { key: 'catalyst' as const, label: 'Catalyst Drift · Model B2' },
+            { key: 'biotech' as const, label: 'Biotech / FDA Odds' },
+            { key: 'autopsy' as const, label: 'Trade Autopsy & Guard' },
+          ].map(t => (
+            <button
+              key={t.key}
+              onClick={() => setEngineTab(t.key)}
+              className={`rounded-lg px-3 py-1.5 text-[12.5px] font-semibold transition ${
+                engineTab === t.key
+                  ? 'bg-gray-900 text-white shadow-sm'
+                  : 'text-stone-600 hover:bg-stone-100 hover:text-gray-900'
+              }`}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+        <div className="space-y-4">
+          {(engineTab === 'all' || engineTab === 'catalyst') && <CatalystModelPanel />}
+          {(engineTab === 'all' || engineTab === 'biotech') && <BiotechModelPanel onIdeaLogged={load} />}
+          {(engineTab === 'all' || engineTab === 'autopsy') && <TradeAutopsyPanel />}
+        </div>
 
         {/* Finch's calls + scorecard */}
         <div className={ui.section}>Finch&apos;s calls</div>

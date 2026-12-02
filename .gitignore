@@ -78,3 +78,7 @@ kalshi-bot/logs/
 
 # Personal entity/tax details — not for the repo
 docs/compliance/entity-formation.md
+
+# Large raw ML research caches & parquet datasets (reproducible via data_pipeline.py)
+research/*/cache/
+research/*/*.parquet

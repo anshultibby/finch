@@ -1,0 +1,128 @@
+{
+  "models": {
+    "trial_completion": {
+      "artifact_file": "trial_completion_model.joblib",
+      "champion_name": "calibrated_hgb_sigmoid",
+      "feature_count": 85,
+      "include_post_completion": false,
+      "global_base_rate_train": 0.8086,
+      "splits": {
+        "train_n": 14316,
+        "train_pos_rate": 0.8086,
+        "val_n": 1646,
+        "val_pos_rate": 0.7491,
+        "test_n": 4494,
+        "test_pos_rate": 0.7034
+      },
+      "champion_oos_metrics": {
+        "n": 4494,
+        "pos_rate": 0.7034,
+        "pred_mean": 0.7497,
+        "roc_auc": 0.7352,
+        "pr_auc": 0.8576,
+        "brier": 0.1823,
+        "brier_skill_vs_base": 0.1703,
+        "log_loss": 0.5419,
+        "log_loss_skill_vs_base": 0.153,
+        "ece": 0.0493,
+        "roc_auc_ci95": [
+          0.7194,
+          0.7509
+        ]
+      }
+    },
+    "phase3_fda_approval": {
+      "artifact_file": "phase3_fda_approval_model.joblib",
+      "champion_name": "calibrated_blend_sigmoid",
+      "feature_count": 83,
+      "include_post_completion": false,
+      "global_base_rate_train": 0.3524,
+      "splits": {
+        "train_n": 2029,
+        "train_pos_rate": 0.3524,
+        "val_n": 152,
+        "val_pos_rate": 0.2697,
+        "test_n": 369,
+        "test_pos_rate": 0.1734
+      },
+      "champion_oos_metrics": {
+        "n": 369,
+        "pos_rate": 0.1734,
+        "pred_mean": 0.2616,
+        "roc_auc": 0.6746,
+        "pr_auc": 0.278,
+        "brier": 0.1455,
+        "brier_skill_vs_base": 0.1705,
+        "log_loss": 0.4593,
+        "log_loss_skill_vs_base": 0.1494,
+        "ece": 0.0882,
+        "roc_auc_ci95": [
+          0.5973,
+          0.7463
+        ]
+      }
+    },
+    "phase3_completed_fda": {
+      "artifact_file": "phase3_completed_fda_model.joblib",
+      "champion_name": "calibrated_blend_sigmoid",
+      "feature_count": 86,
+      "include_post_completion": true,
+      "global_base_rate_train": 0.3026,
+      "splits": {
+        "train_n": 1477,
+        "train_pos_rate": 0.3026,
+        "val_n": 291,
+        "val_pos_rate": 0.299,
+        "test_n": 213,
+        "test_pos_rate": 0.1596
+      },
+      "champion_oos_metrics": {
+        "n": 213,
+        "pos_rate": 0.1596,
+        "pred_mean": 0.289,
+        "roc_auc": 0.8137,
+        "pr_auc": 0.3564,
+        "brier": 0.1309,
+        "brier_skill_vs_base": 0.1531,
+        "log_loss": 0.4111,
+        "log_loss_skill_vs_base": 0.1674,
+        "ece": 0.1324,
+        "roc_auc_ci95": [
+          0.7507,
+          0.8698
+        ]
+      }
+    },
+    "phase2_advancement": {
+      "artifact_file": "phase2_advancement_model.joblib",
+      "champion_name": "calibrated_blend_sigmoid",
+      "feature_count": 81,
+      "include_post_completion": false,
+      "global_base_rate_train": 0.2832,
+      "splits": {
+        "train_n": 2334,
+        "train_pos_rate": 0.2832,
+        "val_n": 258,
+        "val_pos_rate": 0.2403,
+        "test_n": 985,
+        "test_pos_rate": 0.1817
+      },
+      "champion_oos_metrics": {
+        "n": 985,
+        "pos_rate": 0.1817,
+        "pred_mean": 0.2361,
+        "roc_auc": 0.6416,
+        "pr_auc": 0.2894,
+        "brier": 0.146,
+        "brier_skill_vs_base": 0.082,
+        "log_loss": 0.4655,
+        "log_loss_skill_vs_base": 0.0722,
+        "ece": 0.0592,
+        "roc_auc_ci95": [
+          0.5953,
+          0.6871
+        ]
+      }
+    }
+  }
+}

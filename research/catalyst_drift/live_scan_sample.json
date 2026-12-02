@@ -1,0 +1,893 @@
+{
+  "as_of": "2026-12-02",
+  "window": [
+    "2026-11-20",
+    "2026-12-02"
+  ],
+  "model_trained_at": "2026-12-02T09:45:51.865442+00:00",
+  "raw_calendar_rows": 2923,
+  "liquid_pre_filtered": 47,
+  "scored_count": 36,
+  "candidates": [
+    {
+      "symbol": "ANF",
+      "announce_date": "2026-11-24",
+      "rx_date": "2026-11-24",
+      "timing": "bmo",
+      "liquidity_tier": "Large/Mega (>$150M)",
+      "p_hit_target": 0.2436,
+      "p_trade_alpha_pos": 0.386,
+      "p_alpha_pos": 0.4362,
+      "p_logreg_trade": 0.439,
+      "expected_alpha_10d_pct": 1.757,
+      "composite_score": 1.535,
+      "passes_target_top10_cutoff": false,
+      "passes_target_top20_cutoff": true,
+      "passes_comp_top10_cutoff": true,
+      "conviction": 3,
+      "levels": {
+        "entry_ref": 168.1,
+        "stop": 155.5,
+        "target": 193.31,
+        "atr14_pre": 8.402,
+        "atr14_pct": 5.98,
+        "reward_risk": 2.0,
+        "horizon_days": 15
+      },
+      "snapshot": {
+        "eps_surprise_pct": 24.0,
+        "rev_surprise_pct": 4.8,
+        "both_beat": true,
+        "day0_gap_pct": 13.13,
+        "day0_return_pct": 19.69,
+        "day0_intraday_fade": 5.8,
+        "rvol": 4.5,
+        "pre_earnings_ret_60d": -5.37,
+        "dist_52w_high_pct": -5.76,
+        "dollar_vol_20d_m": 159.4,
+        "beat_streak": 8
+      },
+      "top_drivers": [
+        {
+          "feature": "day0_gap_pct",
+          "value": 13.129,
+          "z_score": 1.8,
+          "signed_contribution": -0.245,
+          "direction": "bearish"
+        },
+        {
+          "feature": "day0_return_atr",
+          "value": 3.291,
+          "z_score": 1.31,
+          "signed_contribution": 0.2077,
+          "direction": "bullish"
+        },
+        {
+          "feature": "day0_intraday_fade",
+          "value": 5.796,
+          "z_score": 1.0,
+          "signed_contribution": -0.1357,
+          "direction": "bearish"
+        },
+        {
+          "feature": "day0_return_pct",
+          "value": 19.687,
+          "z_score": 2.14,
+          "signed_contribution": 0.1057,
+          "direction": "bullish"
+        }
+      ],
+      "idea_create_payload": {
+        "symbol": "ANF",
+        "catalyst_type": "earnings_beat",
+        "catalyst_summary": "Earnings (BMO 2026-11-24): EPS +24.0%, Rev +4.8%; Day-0 +19.7% on 4.5x RVOL",
+        "thesis": "Calibrated PEAD P(hit +2R target)=24.4%, P(trade alpha>0)=38.6%, P(10d alpha>0)=43.6%, liquidity=Large/Mega (>$150M). Top drivers: day0_gap_pct=13.129, day0_return_atr=3.291, day0_intraday_fade=5.796",
+        "bear_case": "Post-earnings reversal or macro beta drawdown; pre-event ATR14=6.0% places stop at $155.50 (-1.5x ATR). Large-cap names show minimal PEAD edge historically.",
+        "entry_ref": 168.1,
+        "stop": 155.5,
+        "target": 193.31,
+        "direction": "long",
+        "horizon_days": 15,
+        "conviction": 3,
+        "sources": [
+          {
+            "title": "FMP Earnings Calendar & Daily OHLCV",
+            "url": "https://financialmodelingprep.com"
+          }
+        ]
+      }
+    },
+    {
+      "symbol": "CHA",
+      "announce_date": "2026-11-30",
+      "rx_date": "2026-11-30",
+      "timing": "bmo",
+      "liquidity_tier": "Small-Liquid ($2M-$25M)",
+      "p_hit_target": 0.2303,
+      "p_trade_alpha_pos": 0.383,
+      "p_alpha_pos": 0.4313,
+      "p_logreg_trade": 0.4374,
+      "expected_alpha_10d_pct": 1.325,
+      "composite_score": 1.287,
+      "passes_target_top10_cutoff": false,
+      "passes_target_top20_cutoff": false,
+      "passes_comp_top10_cutoff": true,
+      "conviction": 3,
+      "levels": {
+        "entry_ref": 10.95,
+        "stop": 9.84,
+        "target": 13.18,
+        "atr14_pre": 0.743,
+        "atr14_pct": 6.93,
+        "reward_risk": 2.01,
+        "horizon_days": 15
+      },
+      "snapshot": {
+        "eps_surprise_pct": 5.1,
+        "rev_surprise_pct": 2.7,
+        "both_beat": true,
+        "day0_gap_pct": 5.32,
+        "day0_return_pct": 2.15,
+        "day0_intraday_fade": -3.01,
+        "rvol": 2.78,
+        "pre_earnings_ret_60d": -7.67,
+        "dist_52w_high_pct": -33.88,
+        "dollar_vol_20d_m": 12.5,
+        "beat_streak": 2
+      },
+      "top_drivers": [
+        {
+          "feature": "atr14_pct",
+          "value": 6.93,
+          "z_score": 1.57,
+          "signed_contribution": 0.1085,
+          "direction": "bullish"
+        },
+        {
+          "feature": "day0_gap_pct",
+          "value": 5.317,
+          "z_score": 0.72,
+          "signed_contribution": -0.0978,
+          "direction": "bearish"
+        },
+        {
+          "feature": "day0_intraday_fade",
+          "value": -3.012,
+          "z_score": -0.53,
+          "signed_contribution": 0.0725,
+          "direction": "bullish"
+        },
+        {
+          "feature": "both_beat",
+          "value": 1.0,
+          "z_score": 1.07,
+          "signed_contribution": 0.0649,
+          "direction": "bullish"
+        }
+      ],
+      "idea_create_payload": {
+        "symbol": "CHA",
+        "catalyst_type": "earnings_beat",
+        "catalyst_summary": "Earnings (BMO 2026-11-30): EPS +5.1%, Rev +2.7%; Day-0 +2.1% on 2.8x RVOL",
+        "thesis": "Calibrated PEAD P(hit +2R target)=23.0%, P(trade alpha>0)=38.3%, P(10d alpha>0)=43.1%, liquidity=Small-Liquid ($2M-$25M). Top drivers: atr14_pct=6.93, day0_gap_pct=5.317, day0_intraday_fade=-3.012",
+        "bear_case": "Post-earnings reversal or macro beta drawdown; pre-event ATR14=6.9% places stop at $9.84 (-1.5x ATR). Smaller-cap drift carries higher spread/gap risk.",
+        "entry_ref": 10.95,
+        "stop": 9.84,
+        "target": 13.18,
+        "direction": "long",
+        "horizon_days": 15,
+        "conviction": 3,
+        "sources": [
+          {
+            "title": "FMP Earnings Calendar & Daily OHLCV",
+            "url": "https://financialmodelingprep.com"
+          }
+        ]
+      }
+    },
+    {
+      "symbol": "HPQ",
+      "announce_date": "2026-11-24",
+      "rx_date": "2026-11-25",
+      "timing": "amc",
+      "liquidity_tier": "Large/Mega (>$150M)",
+      "p_hit_target": 0.2104,
+      "p_trade_alpha_pos": 0.381,
+      "p_alpha_pos": 0.4329,
+      "p_logreg_trade": 0.3986,
+      "expected_alpha_10d_pct": 0.805,
+      "composite_score": 1.001,
+      "passes_target_top10_cutoff": false,
+      "passes_target_top20_cutoff": false,
+      "passes_comp_top10_cutoff": false,
+      "conviction": 3,
+      "levels": {
+        "entry_ref": 31.15,
+        "stop": 29.54,
+        "target": 34.36,
+        "atr14_pre": 1.07,
+        "atr14_pct": 3.83,
+        "reward_risk": 1.99,
+        "horizon_days": 15
+      },
+      "snapshot": {
+        "eps_surprise_pct": 11.0,
+        "rev_surprise_pct": 3.8,
+        "both_beat": true,
+        "day0_gap_pct": 7.19,
+        "day0_return_pct": 11.49,
+        "day0_intraday_fade": 4.01,
+        "rvol": 2.72,
+        "pre_earnings_ret_60d": -6.93,
+        "dist_52w_high_pct": -14.02,
+        "dollar_vol_20d_m": 416.2,
+        "beat_streak": 5
+      },
+      "top_drivers": [
+        {
+          "feature": "day0_return_atr",
+          "value": 3.0,
+          "z_score": 1.19,
+          "signed_contribution": 0.1891,
+          "direction": "bullish"
+        },
+        {
+          "feature": "day0_gap_pct",
+          "value": 7.194,
+          "z_score": 0.98,
+          "signed_contribution": -0.1331,
+          "direction": "bearish"
+        },
+        {
+          "feature": "day0_intraday_fade",
+          "value": 4.007,
+          "z_score": 0.69,
+          "signed_contribution": -0.0934,
+          "direction": "bearish"
+        },
+        {
+          "feature": "both_beat",
+          "value": 1.0,
+          "z_score": 1.07,
+          "signed_contribution": 0.0649,
+          "direction": "bullish"
+        }
+      ],
+      "idea_create_payload": {
+        "symbol": "HPQ",
+        "catalyst_type": "earnings_beat",
+        "catalyst_summary": "Earnings (AMC 2026-11-24): EPS +11.0%, Rev +3.8%; Day-0 +11.5% on 2.7x RVOL",
+        "thesis": "Calibrated PEAD P(hit +2R target)=21.0%, P(trade alpha>0)=38.1%, P(10d alpha>0)=43.3%, liquidity=Large/Mega (>$150M). Top drivers: day0_return_atr=3.0, day0_gap_pct=7.194, day0_intraday_fade=4.007",
+        "bear_case": "Post-earnings reversal or macro beta drawdown; pre-event ATR14=3.8% places stop at $29.54 (-1.5x ATR). Large-cap names show minimal PEAD edge historically.",
+        "entry_ref": 31.15,
+        "stop": 29.54,
+        "target": 34.36,
+        "direction": "long",
+        "horizon_days": 15,
+        "conviction": 3,
+        "sources": [
+          {
+            "title": "FMP Earnings Calendar & Daily OHLCV",
+            "url": "https://financialmodelingprep.com"
+          }
+        ]
+      }
+    },
+    {
+      "symbol": "DKS",
+      "announce_date": "2026-11-24",
+      "rx_date": "2026-11-24",
+      "timing": "bmo",
+      "liquidity_tier": "Large/Mega (>$150M)",
+      "p_hit_target": 0.2058,
+      "p_trade_alpha_pos": 0.3734,
+      "p_alpha_pos": 0.4376,
+      "p_logreg_trade": 0.3954,
+      "expected_alpha_10d_pct": 0.026,
+      "composite_score": 0.694,
+      "passes_target_top10_cutoff": false,
+      "passes_target_top20_cutoff": false,
+      "passes_comp_top10_cutoff": false,
+      "conviction": 3,
+      "levels": {
+        "entry_ref": 153.17,
+        "stop": 143.23,
+        "target": 173.05,
+        "atr14_pre": 6.626,
+        "atr14_pct": 4.96,
+        "reward_risk": 2.0,
+        "horizon_days": 15
+      },
+      "snapshot": {
+        "eps_surprise_pct": 37.6,
+        "rev_surprise_pct": 1.1,
+        "both_beat": true,
+        "day0_gap_pct": 11.28,
+        "day0_return_pct": 14.59,
+        "day0_intraday_fade": 2.97,
+        "rvol": 2.92,
+        "pre_earnings_ret_60d": -1.05,
+        "dist_52w_high_pct": -37.32,
+        "dollar_vol_20d_m": 280.1,
+        "beat_streak": 0
+      },
+      "top_drivers": [
+        {
+          "feature": "day0_gap_pct",
+          "value": 11.282,
+          "z_score": 1.54,
+          "signed_contribution": -0.2102,
+          "direction": "bearish"
+        },
+        {
+          "feature": "day0_return_atr",
+          "value": 2.943,
+          "z_score": 1.17,
+          "signed_contribution": 0.1854,
+          "direction": "bullish"
+        },
+        {
+          "feature": "day0_return_pct",
+          "value": 14.588,
+          "z_score": 1.58,
+          "signed_contribution": 0.0781,
+          "direction": "bullish"
+        },
+        {
+          "feature": "day0_intraday_fade",
+          "value": 2.971,
+          "z_score": 0.51,
+          "signed_contribution": -0.069,
+          "direction": "bearish"
+        }
+      ],
+      "idea_create_payload": {
+        "symbol": "DKS",
+        "catalyst_type": "earnings_beat",
+        "catalyst_summary": "Earnings (BMO 2026-11-24): EPS +37.6%, Rev +1.1%; Day-0 +14.6% on 2.9x RVOL",
+        "thesis": "Calibrated PEAD P(hit +2R target)=20.6%, P(trade alpha>0)=37.3%, P(10d alpha>0)=43.8%, liquidity=Large/Mega (>$150M). Top drivers: day0_gap_pct=11.282, day0_return_atr=2.943, day0_return_pct=14.588",
+        "bear_case": "Post-earnings reversal or macro beta drawdown; pre-event ATR14=5.0% places stop at $143.23 (-1.5x ATR). Large-cap names show minimal PEAD edge historically.",
+        "entry_ref": 153.17,
+        "stop": 143.23,
+        "target": 173.05,
+        "direction": "long",
+        "horizon_days": 15,
+        "conviction": 3,
+        "sources": [
+          {
+            "title": "FMP Earnings Calendar & Daily OHLCV",
+            "url": "https://financialmodelingprep.com"
+          }
+        ]
+      }
+    },
+    {
+      "symbol": "EMBC",
+      "announce_date": "2026-11-24",
+      "rx_date": "2026-11-24",
+      "timing": "bmo",
+      "liquidity_tier": "Small-Liquid ($2M-$25M)",
+      "p_hit_target": 0.193,
+      "p_trade_alpha_pos": 0.3618,
+      "p_alpha_pos": 0.4316,
+      "p_logreg_trade": 0.3738,
+      "expected_alpha_10d_pct": 2.146,
+      "composite_score": 0.157,
+      "passes_target_top10_cutoff": false,
+      "passes_target_top20_cutoff": false,
+      "passes_comp_top10_cutoff": false,
+      "conviction": 1,
+      "levels": {
+        "entry_ref": 8.08,
+        "stop": 7.48,
+        "target": 9.28,
+        "atr14_pre": 0.4,
+        "atr14_pct": 6.96,
+        "reward_risk": 2.0,
+        "horizon_days": 15
+      },
+      "snapshot": {
+        "eps_surprise_pct": 148.5,
+        "rev_surprise_pct": 11.7,
+        "both_beat": true,
+        "day0_gap_pct": 19.65,
+        "day0_return_pct": 40.52,
+        "day0_intraday_fade": 17.44,
+        "rvol": 8.31,
+        "pre_earnings_ret_60d": 13.86,
+        "dist_52w_high_pct": -45.44,
+        "dollar_vol_20d_m": 5.3,
+        "beat_streak": 1
+      },
+      "top_drivers": [
+        {
+          "feature": "day0_intraday_fade",
+          "value": 17.442,
+          "z_score": 3.03,
+          "signed_contribution": -0.411,
+          "direction": "bearish"
+        },
+        {
+          "feature": "day0_return_atr",
+          "value": 5.825,
+          "z_score": 2.33,
+          "signed_contribution": 0.37,
+          "direction": "bullish"
+        },
+        {
+          "feature": "day0_gap_pct",
+          "value": 19.652,
+          "z_score": 2.7,
+          "signed_contribution": -0.368,
+          "direction": "bearish"
+        },
+        {
+          "feature": "day0_return_pct",
+          "value": 40.522,
+          "z_score": 4.43,
+          "signed_contribution": 0.2185,
+          "direction": "bullish"
+        }
+      ],
+      "idea_create_payload": {
+        "symbol": "EMBC",
+        "catalyst_type": "earnings_beat",
+        "catalyst_summary": "Earnings (BMO 2026-11-24): EPS +148.5%, Rev +11.7%; Day-0 +40.5% on 8.3x RVOL",
+        "thesis": "Calibrated PEAD P(hit +2R target)=19.3%, P(trade alpha>0)=36.2%, P(10d alpha>0)=43.2%, liquidity=Small-Liquid ($2M-$25M). Top drivers: day0_intraday_fade=17.442, day0_return_atr=5.825, day0_gap_pct=19.652",
+        "bear_case": "Post-earnings reversal or macro beta drawdown; pre-event ATR14=7.0% places stop at $7.48 (-1.5x ATR). Smaller-cap drift carries higher spread/gap risk.",
+        "entry_ref": 8.08,
+        "stop": 7.48,
+        "target": 9.28,
+        "direction": "long",
+        "horizon_days": 15,
+        "conviction": 1,
+        "sources": [
+          {
+            "title": "FMP Earnings Calendar & Daily OHLCV",
+            "url": "https://financialmodelingprep.com"
+          }
+        ]
+      }
+    },
+    {
+      "symbol": "VSTS",
+      "announce_date": "2026-12-01",
+      "rx_date": "2026-12-01",
+      "timing": "bmo",
+      "liquidity_tier": "Small-Liquid ($2M-$25M)",
+      "p_hit_target": 0.1924,
+      "p_trade_alpha_pos": 0.3583,
+      "p_alpha_pos": 0.4299,
+      "p_logreg_trade": 0.3787,
+      "expected_alpha_10d_pct": 0.847,
+      "composite_score": 0.031,
+      "passes_target_top10_cutoff": false,
+      "passes_target_top20_cutoff": false,
+      "passes_comp_top10_cutoff": false,
+      "conviction": 1,
+      "levels": {
+        "entry_ref": 15.78,
+        "stop": 14.91,
+        "target": 17.52,
+        "atr14_pre": 0.579,
+        "atr14_pct": 3.96,
+        "reward_risk": 2.0,
+        "horizon_days": 15
+      },
+      "snapshot": {
+        "eps_surprise_pct": 25.1,
+        "rev_surprise_pct": -0.4,
+        "both_beat": false,
+        "day0_gap_pct": 2.53,
+        "day0_return_pct": 8.01,
+        "day0_intraday_fade": 5.34,
+        "rvol": 3.1,
+        "pre_earnings_ret_60d": 16.51,
+        "dist_52w_high_pct": -6.63,
+        "dollar_vol_20d_m": 15.1,
+        "beat_streak": 0
+      },
+      "top_drivers": [
+        {
+          "feature": "day0_return_atr",
+          "value": 2.02,
+          "z_score": 0.79,
+          "signed_contribution": 0.1263,
+          "direction": "bullish"
+        },
+        {
+          "feature": "day0_intraday_fade",
+          "value": 5.34,
+          "z_score": 0.92,
+          "signed_contribution": -0.125,
+          "direction": "bearish"
+        },
+        {
+          "feature": "dist_52w_high_pct",
+          "value": -6.627,
+          "z_score": 0.9,
+          "signed_contribution": 0.0857,
+          "direction": "bullish"
+        },
+        {
+          "feature": "pre_earnings_ret_60d",
+          "value": 16.507,
+          "z_score": 0.59,
+          "signed_contribution": -0.08,
+          "direction": "bearish"
+        }
+      ],
+      "idea_create_payload": {
+        "symbol": "VSTS",
+        "catalyst_type": "earnings_beat",
+        "catalyst_summary": "Earnings (BMO 2026-12-01): EPS +25.1%, Rev -0.4%; Day-0 +8.0% on 3.1x RVOL",
+        "thesis": "Calibrated PEAD P(hit +2R target)=19.2%, P(trade alpha>0)=35.8%, P(10d alpha>0)=43.0%, liquidity=Small-Liquid ($2M-$25M). Top drivers: day0_return_atr=2.02, day0_intraday_fade=5.34, dist_52w_high_pct=-6.627",
+        "bear_case": "Post-earnings reversal or macro beta drawdown; pre-event ATR14=4.0% places stop at $14.91 (-1.5x ATR). Smaller-cap drift carries higher spread/gap risk.",
+        "entry_ref": 15.78,
+        "stop": 14.91,
+        "target": 17.52,
+        "direction": "long",
+        "horizon_days": 15,
+        "conviction": 1,
+        "sources": [
+          {
+            "title": "FMP Earnings Calendar & Daily OHLCV",
+            "url": "https://financialmodelingprep.com"
+          }
+        ]
+      }
+    },
+    {
+      "symbol": "CMBT",
+      "announce_date": "2026-11-24",
+      "rx_date": "2026-11-24",
+      "timing": "bmo",
+      "liquidity_tier": "Small-Liquid ($2M-$25M)",
+      "p_hit_target": 0.1864,
+      "p_trade_alpha_pos": 0.3707,
+      "p_alpha_pos": 0.4275,
+      "p_logreg_trade": 0.4434,
+      "expected_alpha_10d_pct": 1.22,
+      "composite_score": 0.391,
+      "passes_target_top10_cutoff": false,
+      "passes_target_top20_cutoff": false,
+      "passes_comp_top10_cutoff": false,
+      "conviction": 3,
+      "levels": {
+        "entry_ref": 17.54,
+        "stop": 16.58,
+        "target": 19.47,
+        "atr14_pre": 0.642,
+        "atr14_pct": 3.82,
+        "reward_risk": 2.01,
+        "horizon_days": 15
+      },
+      "snapshot": {
+        "eps_surprise_pct": 66.5,
+        "rev_surprise_pct": 41.3,
+        "both_beat": true,
+        "day0_gap_pct": 4.4,
+        "day0_return_pct": 4.22,
+        "day0_intraday_fade": -0.17,
+        "rvol": 1.51,
+        "pre_earnings_ret_60d": -8.28,
+        "dist_52w_high_pct": -17.23,
+        "dollar_vol_20d_m": 14.7,
+        "beat_streak": 1
+      },
+      "top_drivers": [
+        {
+          "feature": "day0_gap_pct",
+          "value": 4.397,
+          "z_score": 0.59,
+          "signed_contribution": -0.0804,
+          "direction": "bearish"
+        },
+        {
+          "feature": "day0_return_atr",
+          "value": 1.106,
+          "z_score": 0.43,
+          "signed_contribution": 0.0678,
+          "direction": "bullish"
+        },
+        {
+          "feature": "both_beat",
+          "value": 1.0,
+          "z_score": 1.07,
+          "signed_contribution": 0.0649,
+          "direction": "bullish"
+        },
+        {
+          "feature": "pre_earnings_ret_60d",
+          "value": -8.283,
+          "z_score": -0.41,
+          "signed_contribution": 0.0565,
+          "direction": "bullish"
+        }
+      ],
+      "idea_create_payload": {
+        "symbol": "CMBT",
+        "catalyst_type": "earnings_beat",
+        "catalyst_summary": "Earnings (BMO 2026-11-24): EPS +66.5%, Rev +41.3%; Day-0 +4.2% on 1.5x RVOL",
+        "thesis": "Calibrated PEAD P(hit +2R target)=18.6%, P(trade alpha>0)=37.1%, P(10d alpha>0)=42.7%, liquidity=Small-Liquid ($2M-$25M). Top drivers: day0_gap_pct=4.397, day0_return_atr=1.106, both_beat=1.0",
+        "bear_case": "Post-earnings reversal or macro beta drawdown; pre-event ATR14=3.8% places stop at $16.58 (-1.5x ATR). Smaller-cap drift carries higher spread/gap risk.",
+        "entry_ref": 17.54,
+        "stop": 16.58,
+        "target": 19.47,
+        "direction": "long",
+        "horizon_days": 15,
+        "conviction": 3,
+        "sources": [
+          {
+            "title": "FMP Earnings Calendar & Daily OHLCV",
+            "url": "https://financialmodelingprep.com"
+          }
+        ]
+      }
+    },
+    {
+      "symbol": "AMTM",
+      "announce_date": "2026-11-23",
+      "rx_date": "2026-11-24",
+      "timing": "amc",
+      "liquidity_tier": "Mid-Liquid ($25M-$150M)",
+      "p_hit_target": 0.1807,
+      "p_trade_alpha_pos": 0.353,
+      "p_alpha_pos": 0.445,
+      "p_logreg_trade": 0.3584,
+      "expected_alpha_10d_pct": 0.082,
+      "composite_score": -0.275,
+      "passes_target_top10_cutoff": false,
+      "passes_target_top20_cutoff": false,
+      "passes_comp_top10_cutoff": false,
+      "conviction": 1,
+      "levels": {
+        "entry_ref": 24.8,
+        "stop": 23.38,
+        "target": 27.64,
+        "atr14_pre": 0.946,
+        "atr14_pct": 4.58,
+        "reward_risk": 2.0,
+        "horizon_days": 15
+      },
+      "snapshot": {
+        "eps_surprise_pct": 7.9,
+        "rev_surprise_pct": -2.1,
+        "both_beat": false,
+        "day0_gap_pct": 13.95,
+        "day0_return_pct": 20.1,
+        "day0_intraday_fade": 5.4,
+        "rvol": 5.54,
+        "pre_earnings_ret_60d": 1.67,
+        "dist_52w_high_pct": -34.93,
+        "dollar_vol_20d_m": 40.5,
+        "beat_streak": 8
+      },
+      "top_drivers": [
+        {
+          "feature": "day0_return_atr",
+          "value": 4.388,
+          "z_score": 1.75,
+          "signed_contribution": 0.278,
+          "direction": "bullish"
+        },
+        {
+          "feature": "day0_gap_pct",
+          "value": 13.947,
+          "z_score": 1.91,
+          "signed_contribution": -0.2604,
+          "direction": "bearish"
+        },
+        {
+          "feature": "day0_intraday_fade",
+          "value": 5.397,
+          "z_score": 0.93,
+          "signed_contribution": -0.1263,
+          "direction": "bearish"
+        },
+        {
+          "feature": "day0_return_pct",
+          "value": 20.097,
+          "z_score": 2.19,
+          "signed_contribution": 0.1079,
+          "direction": "bullish"
+        }
+      ],
+      "idea_create_payload": {
+        "symbol": "AMTM",
+        "catalyst_type": "earnings_beat",
+        "catalyst_summary": "Earnings (AMC 2026-11-23): EPS +7.9%, Rev -2.1%; Day-0 +20.1% on 5.5x RVOL",
+        "thesis": "Calibrated PEAD P(hit +2R target)=18.1%, P(trade alpha>0)=35.3%, P(10d alpha>0)=44.5%, liquidity=Mid-Liquid ($25M-$150M). Top drivers: day0_return_atr=4.388, day0_gap_pct=13.947, day0_intraday_fade=5.397",
+        "bear_case": "Post-earnings reversal or macro beta drawdown; pre-event ATR14=4.6% places stop at $23.38 (-1.5x ATR). Smaller-cap drift carries higher spread/gap risk.",
+        "entry_ref": 24.8,
+        "stop": 23.38,
+        "target": 27.64,
+        "direction": "long",
+        "horizon_days": 15,
+        "conviction": 1,
+        "sources": [
+          {
+            "title": "FMP Earnings Calendar & Daily OHLCV",
+            "url": "https://financialmodelingprep.com"
+          }
+        ]
+      }
+    },
+    {
+      "symbol": "SJM",
+      "announce_date": "2026-11-24",
+      "rx_date": "2026-11-24",
+      "timing": "bmo",
+      "liquidity_tier": "Large/Mega (>$150M)",
+      "p_hit_target": 0.1793,
+      "p_trade_alpha_pos": 0.3558,
+      "p_alpha_pos": 0.4463,
+      "p_logreg_trade": 0.4101,
+      "expected_alpha_10d_pct": 0.968,
+      "composite_score": -0.196,
+      "passes_target_top10_cutoff": false,
+      "passes_target_top20_cutoff": false,
+      "passes_comp_top10_cutoff": false,
+      "conviction": 1,
+      "levels": {
+        "entry_ref": 130.85,
+        "stop": 125.33,
+        "target": 141.89,
+        "atr14_pre": 3.68,
+        "atr14_pct": 2.77,
+        "reward_risk": 2.0,
+        "horizon_days": 15
+      },
+      "snapshot": {
+        "eps_surprise_pct": 25.0,
+        "rev_surprise_pct": 0.5,
+        "both_beat": true,
+        "day0_gap_pct": -4.72,
+        "day0_return_pct": -1.45,
+        "day0_intraday_fade": 3.43,
+        "rvol": 2.14,
+        "pre_earnings_ret_60d": 0.33,
+        "dist_52w_high_pct": -4.0,
+        "dollar_vol_20d_m": 168.7,
+        "beat_streak": 3
+      },
+      "top_drivers": [
+        {
+          "feature": "dist_52w_high_pct",
+          "value": -3.999,
+          "z_score": 1.03,
+          "signed_contribution": 0.0984,
+          "direction": "bullish"
+        },
+        {
+          "feature": "day0_gap_pct",
+          "value": -4.722,
+          "z_score": -0.67,
+          "signed_contribution": 0.0915,
+          "direction": "bullish"
+        },
+        {
+          "feature": "day0_intraday_fade",
+          "value": 3.431,
+          "z_score": 0.59,
+          "signed_contribution": -0.0798,
+          "direction": "bearish"
+        },
+        {
+          "feature": "both_beat",
+          "value": 1.0,
+          "z_score": 1.07,
+          "signed_contribution": 0.0649,
+          "direction": "bullish"
+        }
+      ],
+      "idea_create_payload": {
+        "symbol": "SJM",
+        "catalyst_type": "earnings_beat",
+        "catalyst_summary": "Earnings (BMO 2026-11-24): EPS +25.0%, Rev +0.5%; Day-0 -1.5% on 2.1x RVOL",
+        "thesis": "Calibrated PEAD P(hit +2R target)=17.9%, P(trade alpha>0)=35.6%, P(10d alpha>0)=44.6%, liquidity=Large/Mega (>$150M). Top drivers: dist_52w_high_pct=-3.999, day0_gap_pct=-4.722, day0_intraday_fade=3.431",
+        "bear_case": "Post-earnings reversal or macro beta drawdown; pre-event ATR14=2.8% places stop at $125.33 (-1.5x ATR). Large-cap names show minimal PEAD edge historically.",
+        "entry_ref": 130.85,
+        "stop": 125.33,
+        "target": 141.89,
+        "direction": "long",
+        "horizon_days": 15,
+        "conviction": 1,
+        "sources": [
+          {
+            "title": "FMP Earnings Calendar & Daily OHLCV",
+            "url": "https://financialmodelingprep.com"
+          }
+        ]
+      }
+    },
+    {
+      "symbol": "ZM",
+      "announce_date": "2026-11-23",
+      "rx_date": "2026-11-24",
+      "timing": "amc",
+      "liquidity_tier": "Large/Mega (>$150M)",
+      "p_hit_target": 0.1733,
+      "p_trade_alpha_pos": 0.3682,
+      "p_alpha_pos": 0.4321,
+      "p_logreg_trade": 0.4103,
+      "expected_alpha_10d_pct": 1.362,
+      "composite_score": 0.16,
+      "passes_target_top10_cutoff": false,
+      "passes_target_top20_cutoff": false,
+      "passes_comp_top10_cutoff": false,
+      "conviction": 3,
+      "levels": {
+        "entry_ref": 88.4,
+        "stop": 81.15,
+        "target": 102.9,
+        "atr14_pre": 4.833,
+        "atr14_pct": 5.62,
+        "reward_risk": 2.0,
+        "horizon_days": 15
+      },
+      "snapshot": {
+        "eps_surprise_pct": 6.7,
+        "rev_surprise_pct": 0.9,
+        "both_beat": true,
+        "day0_gap_pct": 0.98,
+        "day0_return_pct": 2.75,
+        "day0_intraday_fade": 1.76,
+        "rvol": 1.97,
+        "pre_earnings_ret_60d": -12.6,
+        "dist_52w_high_pct": -22.96,
+        "dollar_vol_20d_m": 299.8,
+        "beat_streak": 2
+      },
+      "top_drivers": [
+        {
+          "feature": "pre_earnings_ret_60d",
+          "value": -12.598,
+          "z_score": -0.59,
+          "signed_contribution": 0.0802,
+          "direction": "bullish"
+        },
+        {
+          "feature": "atr14_pct",
+          "value": 5.618,
+          "z_score": 0.94,
+          "signed_contribution": 0.065,
+          "direction": "bullish"
+        },
+        {
+          "feature": "both_beat",
+          "value": 1.0,
+          "z_score": 1.07,
+          "signed_contribution": 0.0649,
+          "direction": "bullish"
+        },
+        {
+          "feature": "log_dollar_vol_20d",
+          "value": 8.477,
+          "z_score": 1.22,
+          "signed_contribution": -0.0428,
+          "direction": "bearish"
+        }
+      ],
+      "idea_create_payload": {
+        "symbol": "ZM",
+        "catalyst_type": "earnings_beat",
+        "catalyst_summary": "Earnings (AMC 2026-11-23): EPS +6.7%, Rev +0.9%; Day-0 +2.8% on 2.0x RVOL",
+        "thesis": "Calibrated PEAD P(hit +2R target)=17.3%, P(trade alpha>0)=36.8%, P(10d alpha>0)=43.2%, liquidity=Large/Mega (>$150M). Top drivers: pre_earnings_ret_60d=-12.598, atr14_pct=5.618, both_beat=1.0",
+        "bear_case": "Post-earnings reversal or macro beta drawdown; pre-event ATR14=5.6% places stop at $81.15 (-1.5x ATR). Large-cap names show minimal PEAD edge historically.",
+        "entry_ref": 88.4,
+        "stop": 81.15,
+        "target": 102.9,
+        "direction": "long",
+        "horizon_days": 15,
+        "conviction": 3,
+        "sources": [
+          {
+            "title": "FMP Earnings Calendar & Daily OHLCV",
+            "url": "https://financialmodelingprep.com"
+          }
+        ]
+      }
+    }
+  ]
+}

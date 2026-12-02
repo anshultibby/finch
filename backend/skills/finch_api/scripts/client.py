@@ -510,3 +510,133 @@ def adopt_strategy(starter_slug=None, spec=None, name=None, style=None, source="
             "style": style, "source": source}
     body = {k: v for k, v in body.items() if v is not None}
     return _request("POST", "/strategies/adopt", body=body)
+
+
+# ── Catalyst Drift (Model B2) trained PEAD model ─────────────────────────────
+
+def get_catalyst_model_scorecard() -> Dict[str, Any]:
+    """Fetch Model B2's audited 14-quarter walk-forward OOS scorecard + live SPY regime.
+
+    Returns {model_name, regime: {spy_uptrend, spy_ret_20d_pct, ...}, scorecard,
+    by_liquidity, by_year, equity_curve_weekly, highlights}.
+    """
+    return _request("GET", "/catalyst-model/scorecard", timeout=30)
+
+
+def scan_catalyst_model(
+    days_back: int = 2,
+    top_n: int = 20,
+    only_beats: bool = True,
+    liquidity_focus: str = "small_mid",
+    refresh: bool = False,
+) -> Dict[str, Any]:
+    """Run the trained calibrated PEAD Model B2 over recent FMP earnings.
+
+    Returns {as_of, window, regime: {spy_uptrend, spy_ret_20d_pct, ...},
+    qualifying_count, qualifying_candidates: [...], candidates: [...]}.
+    Each candidate carries p_hit_target, passes_target_top10_cutoff, liquidity_tier,
+    levels: {entry_ref, stop, target, atr14_pre, horizon_days}, top_drivers,
+    and a ready-to-submit `idea_create_payload` for propose_idea().
+    """
+    params = {
+        "days_back": days_back,
+        "top_n": top_n,
+        "only_beats": str(only_beats).lower(),
+        "liquidity_focus": liquidity_focus,
+        "refresh": str(refresh).lower(),
+    }
+    return _request("GET", "/catalyst-model/scan", params=params, timeout=90)
+
+
+# ── Trade Autopsy & Personal Mistake Guard (Engine 1) ────────────────────────
+
+def get_trade_autopsy(
+    limit: int = 500,
+    source: str = "auto",
+    refresh: bool = False,
+) -> Dict[str, Any]:
+    """Run the 60-Second Brokerage Trade Autopsy on the user's real trade history.
+
+    Reconstructs FIFO closed round-trips, benchmarks every trade against SPY,
+    detects quantified behavioral leaks (Chasing, Tilt, Disposition/Bag-Holding,
+    Holding Period, Sizing Alpha, Exit Timing), and returns `top_dollar_leaks`,
+    `personal_edge`, `summary`, `thesis_coverage`, and `markdown_summary`.
+    """
+    params = {"limit": limit, "source": source, "refresh": str(refresh).lower()}
+    return _request("GET", "/trade-autopsy", params=params, timeout=60)
+
+
+def check_mistake_guard(
+    symbol: str,
+    side: str,
+    amount: float,
+    current_day_change_pct: Optional[float] = None,
+    rvol: Optional[float] = None,
+    recent_5d_return_pct: Optional[float] = None,
+    intended_hold_days: Optional[int] = None,
+) -> Dict[str, Any]:
+    """Score a planned trade strictly against THIS user's own historical losing patterns.
+
+    Returns {planned, autopsy_closed_count, guard: {risk_score, verdict, warnings,
+    edge_alignments, suggested_position_size, summary}}. Zero false positives on
+    behaviors where the user historically makes money.
+    """
+    body: Dict[str, Any] = {
+        "symbol": symbol.upper(),
+        "side": side.upper(),
+        "amount": float(amount),
+    }
+    if current_day_change_pct is not None:
+        body["current_day_change_pct"] = float(current_day_change_pct)
+    if rvol is not None:
+        body["rvol"] = float(rvol)
+    if recent_5d_return_pct is not None:
+        body["recent_5d_return_pct"] = float(recent_5d_return_pct)
+    if intended_hold_days is not None:
+        body["intended_hold_days"] = int(intended_hold_days)
+    return _request("POST", "/trade-autopsy/guard", body=body, timeout=45)
+
+
+# ── Biotech Clinical Trial & FDA Outcome Odds Model (Engine 2) ───────────────
+
+def get_biotech_model_overview() -> Dict[str, Any]:
+    """Fetch audited OOS Biotech/FDA model validation metrics + featured Phase 3 trials."""
+    return _request("GET", "/biotech-model/overview", timeout=30)
+
+
+def search_biotech_trials(
+    ticker: Optional[str] = None,
+    sponsor: Optional[str] = None,
+    condition: Optional[str] = None,
+    phase: str = "PHASE3",
+    limit: int = 8,
+) -> Dict[str, Any]:
+    """Search active industry Phase 2/3 biotech trials on ClinicalTrials.gov v2."""
+    params: Dict[str, Any] = {"phase": phase, "limit": limit}
+    if ticker:
+        params["ticker"] = ticker
+    if sponsor:
+        params["sponsor"] = sponsor
+    if condition:
+        params["condition"] = condition
+    return _request("GET", "/biotech-model/search", params=params, timeout=45)
+
+
+def score_biotech_trial(
+    nct_id: str,
+    ticker: Optional[str] = None,
+    kalshi_yes_price: Optional[float] = None,
+    completed: bool = False,
+) -> Dict[str, Any]:
+    """Score any live ClinicalTrials.gov trial with calibrated FDA/completion odds + options/Kalshi edge.
+
+    Returns calibrated P(Complete), P(FDA Approval), TA base-rate comparison,
+    local feature drivers, caveats, and live MarketData.app options implied move /
+    Kalshi binary EV & quarter-Kelly sizing.
+    """
+    params: Dict[str, Any] = {"nct_id": nct_id, "completed": str(completed).lower()}
+    if ticker:
+        params["ticker"] = ticker
+    if kalshi_yes_price is not None:
+        params["kalshi_yes_price"] = kalshi_yes_price
+    return _request("GET", "/biotech-model/score", params=params, timeout=60)

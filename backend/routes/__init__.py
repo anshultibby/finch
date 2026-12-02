@@ -21,6 +21,9 @@ from .widget import router as widget_router
 from .trade_ideas import router as trade_ideas_router
 from .strategies import router as strategies_router
 from .theses import router as theses_router
+from .catalyst_model import router as catalyst_model_router
+from .trade_autopsy import router as trade_autopsy_router
+from .biotech_model import router as biotech_model_router
 
 __all__ = [
     "chat_router",
@@ -43,5 +46,8 @@ __all__ = [
     "trade_ideas_router",
     "strategies_router",
     "theses_router",
+    "catalyst_model_router",
+    "trade_autopsy_router",
+    "biotech_model_router",
 ]
 

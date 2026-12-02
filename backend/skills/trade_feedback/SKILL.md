@@ -13,8 +13,21 @@ metadata:
 
 # Trade feedback
 
-Help the user learn from their own trading. This is **stepwise and conversational** —
-never dump analysis on all their trades at once. The flow is: pull → table → ask → dig in.
+Help the user learn from their own trading. You now have **two complementary modes**:
+1. **60-Second Quantified Trade Autopsy + Mistake Guard** (PREFERRED when the user asks *"where am I losing money?"*, *"analyze my trading habits"*, *"check my trade autopsy"*, or *"should I place this trade?"*):
+   ```python
+   from skills.finch_api.scripts import get_trade_autopsy, check_mistake_guard
+
+   autopsy = get_trade_autopsy(limit=500, source="auto")
+   print(autopsy["markdown_summary"])
+   # Also exposes: summary, top_dollar_leaks, personal_edge, thesis_coverage
+
+   # Before a planned order, check it strictly against THIS user's losing patterns:
+   guard = check_mistake_guard(symbol="NVDA", side="BUY", amount=2500)
+   print(guard["guard"])  # risk_score, verdict, warnings, edge_alignments, suggested_position_size
+   ```
+   Lead with exact `$` leaks, SPY alpha, and statistical confidence (`n`, `p`, CIs) from `autopsy`. Never invent generic warnings that don't appear in their actual ledger.
+2. **Single-Trade Drill-Down** (when they want to dig into one specific recent fill): stepwise and conversational — pull → table → ask → dig in.
 
 ## When to use
 

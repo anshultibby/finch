@@ -29,6 +29,7 @@ SYS_MORNING_BRIEF = "morning_brief"
 SYS_HEARTBEAT = "heartbeat"
 SYS_HEARTBEAT_TRIGGER = "heartbeat_trigger"
 SYS_CATALYST_IDEAS = "catalyst_ideas"
+SYS_PEAD_AUTOTRADER = "pead_autotrader"
 
 
 class ScheduledJob(Base):

@@ -1,0 +1,3899 @@
+{
+  "total_cached_trials": 30041,
+  "tasks": {
+    "target_a_trial_completion": {
+      "task_name": "target_a_trial_completion",
+      "champion_name": "calibrated_hgb_sigmoid",
+      "hgb_config": {
+        "max_depth": 5,
+        "max_leaf_nodes": 24,
+        "min_samples_leaf": 50,
+        "l2_regularization": 10.0,
+        "learning_rate": 0.03,
+        "max_iter": 280
+      },
+      "blend_hgb_weight": 1.0,
+      "feature_names": [
+        "is_phase3",
+        "is_phase2_phase3",
+        "is_randomized",
+        "is_non_randomized",
+        "model_parallel",
+        "model_single_group",
+        "model_crossover",
+        "masking_level",
+        "is_open_label",
+        "is_double_plus_blind",
+        "purpose_treatment",
+        "purpose_prevention",
+        "num_arms",
+        "num_exp_arms",
+        "has_placebo_arm",
+        "has_active_comparator_arm",
+        "is_single_arm",
+        "has_dmc_true",
+        "has_dmc_missing",
+        "is_fda_reg_true",
+        "is_fda_reg_missing",
+        "has_us_site",
+        "has_biological",
+        "has_small_mol_drug",
+        "is_combination_therapy",
+        "num_exp_drugs",
+        "num_drug_bio_interventions",
+        "is_vaccine",
+        "title_is_biosimilar",
+        "title_is_extension",
+        "title_is_adaptive",
+        "title_is_dose_finding",
+        "num_conditions",
+        "ta_oncology",
+        "ta_rare_orphan",
+        "ta_cns_neuro",
+        "ta_immunology",
+        "ta_metabolic_cardio",
+        "ta_infectious",
+        "ta_ophthalmology",
+        "ta_respiratory",
+        "ta_hematology",
+        "ta_dermatology",
+        "is_solid_tumor",
+        "is_heme_malignancy",
+        "num_primary_outcomes",
+        "log_num_secondary_outcomes",
+        "ep_overall_survival",
+        "ep_pfs_dfs_efs",
+        "ep_response_rate",
+        "ep_biomarker_surrogate",
+        "ep_safety_pk_pd",
+        "ep_symptom_pro_scale",
+        "ep_change_from_baseline",
+        "ep_time_to_event",
+        "log_primary_timeframe_months",
+        "has_primary_timeframe",
+        "log_elig_char_len",
+        "log_elig_num_lines",
+        "elig_biomarker_selected",
+        "elig_refractory_relapsed",
+        "elig_first_line",
+        "min_age_years",
+        "max_age_years",
+        "has_max_age_cap",
+        "is_pediatric_eligible",
+        "is_elderly_focused",
+        "sex_all",
+        "sex_female_only",
+        "sex_male_only",
+        "healthy_volunteers",
+        "log_sponsor_prior_p23_started",
+        "log_sponsor_prior_p23_resolved",
+        "sponsor_prior_completion_rate",
+        "log_sponsor_prior_p3_resolved",
+        "log_sponsor_prior_fda_approvals",
+        "sponsor_has_prior_fda_approval",
+        "is_big_pharma",
+        "num_collaborators",
+        "has_academic_collab",
+        "has_industry_collab",
+        "log_drug_prior_p23_started",
+        "log_drug_prior_p23_completed",
+        "drug_has_prior_completed_p23",
+        "drug_already_approved_at_start"
+      ],
+      "global_base_rate_train": 0.8086,
+      "ta_base_rates_train": {
+        "cns_neuro": 0.8035,
+        "dermatology": 0.9475,
+        "hematology": 0.8289,
+        "immunology": 0.8169,
+        "infectious": 0.8841,
+        "metabolic_cardio": 0.8518,
+        "oncology": 0.6998,
+        "ophthalmology": 0.8389,
+        "other": 0.8502,
+        "rare_orphan": 0.7885,
+        "respiratory": 0.8748
+      },
+      "cell_base_rates_train": {
+        "PHASE2__cns_neuro": 0.7966,
+        "PHASE2__dermatology": 0.942,
+        "PHASE2__hematology": 0.7795,
+        "PHASE2__immunology": 0.7819,
+        "PHASE2__infectious": 0.8439,
+        "PHASE2__metabolic_cardio": 0.8435,
+        "PHASE2__oncology": 0.6638,
+        "PHASE2__ophthalmology": 0.8291,
+        "PHASE2__other": 0.829,
+        "PHASE2__rare_orphan": 0.7662,
+        "PHASE2__respiratory": 0.8499,
+        "PHASE2_PHASE3__cns_neuro": 0.7961,
+        "PHASE2_PHASE3__dermatology": 0.9657,
+        "PHASE2_PHASE3__hematology": 0.8302,
+        "PHASE2_PHASE3__immunology": 0.757,
+        "PHASE2_PHASE3__infectious": 0.8404,
+        "PHASE2_PHASE3__metabolic_cardio": 0.739,
+        "PHASE2_PHASE3__oncology": 0.6103,
+        "PHASE2_PHASE3__ophthalmology": 0.8364,
+        "PHASE2_PHASE3__other": 0.8144,
+        "PHASE2_PHASE3__rare_orphan": 0.7444,
+        "PHASE2_PHASE3__respiratory": 0.9218,
+        "PHASE3__cns_neuro": 0.8105,
+        "PHASE3__dermatology": 0.9673,
+        "PHASE3__hematology": 0.8707,
+        "PHASE3__immunology": 0.8558,
+        "PHASE3__infectious": 0.9274,
+        "PHASE3__metabolic_cardio": 0.8642,
+        "PHASE3__oncology": 0.7961,
+        "PHASE3__ophthalmology": 0.8543,
+        "PHASE3__other": 0.879,
+        "PHASE3__rare_orphan": 0.8242,
+        "PHASE3__respiratory": 0.896
+      },
+      "splits": {
+        "train_n": 14316,
+        "train_pos_rate": 0.8086,
+        "val_n": 1646,
+        "val_pos_rate": 0.7491,
+        "test_n": 4494,
+        "test_pos_rate": 0.7034
+      },
+      "metrics_oos": {
+        "base_rate_dummy": {
+          "n": 4494,
+          "pos_rate": 0.7034,
+          "pred_mean": 0.8086,
+          "roc_auc": 0.5,
+          "pr_auc": 0.7034,
+          "brier": 0.2197,
+          "brier_skill_vs_base": 0.0,
+          "log_loss": 0.6399,
+          "log_loss_skill_vs_base": 0.0,
+          "ece": 0.1052
+        },
+        "phase_ta_base_rate": {
+          "n": 4494,
+          "pos_rate": 0.7034,
+          "pred_mean": 0.8044,
+          "roc_auc": 0.6659,
+          "pr_auc": 0.7975,
+          "brier": 0.2053,
+          "brier_skill_vs_base": 0.0658,
+          "log_loss": 0.6035,
+          "log_loss_skill_vs_base": 0.0568,
+          "ece": 0.101,
+          "roc_auc_ci95": [
+            0.6482,
+            0.6837
+          ]
+        },
+        "logreg_raw": {
+          "n": 4494,
+          "pos_rate": 0.7034,
+          "pred_mean": 0.7979,
+          "roc_auc": 0.7266,
+          "pr_auc": 0.8516,
+          "brier": 0.1938,
+          "brier_skill_vs_base": 0.1181,
+          "log_loss": 0.5702,
+          "log_loss_skill_vs_base": 0.1088,
+          "ece": 0.0945,
+          "roc_auc_ci95": [
+            0.7111,
+            0.742
+          ]
+        },
+        "logreg_calibrated": {
+          "n": 4494,
+          "pos_rate": 0.7034,
+          "pred_mean": 0.7509,
+          "roc_auc": 0.7266,
+          "pr_auc": 0.8516,
+          "brier": 0.1847,
+          "brier_skill_vs_base": 0.1591,
+          "log_loss": 0.5481,
+          "log_loss_skill_vs_base": 0.1434,
+          "ece": 0.0521,
+          "roc_auc_ci95": [
+            0.7111,
+            0.742
+          ]
+        },
+        "hgb_raw": {
+          "n": 4494,
+          "pos_rate": 0.7034,
+          "pred_mean": 0.7918,
+          "roc_auc": 0.7352,
+          "pr_auc": 0.8576,
+          "brier": 0.1897,
+          "brier_skill_vs_base": 0.1364,
+          "log_loss": 0.5604,
+          "log_loss_skill_vs_base": 0.1242,
+          "ece": 0.0884,
+          "roc_auc_ci95": [
+            0.7194,
+            0.7509
+          ]
+        },
+        "hgb_calibrated_sigmoid": {
+          "n": 4494,
+          "pos_rate": 0.7034,
+          "pred_mean": 0.7497,
+          "roc_auc": 0.7352,
+          "pr_auc": 0.8576,
+          "brier": 0.1823,
+          "brier_skill_vs_base": 0.1703,
+          "log_loss": 0.5419,
+          "log_loss_skill_vs_base": 0.153,
+          "ece": 0.0493,
+          "roc_auc_ci95": [
+            0.7194,
+            0.7509
+          ]
+        },
+        "hgb_calibrated_isotonic": {
+          "n": 4494,
+          "pos_rate": 0.7034,
+          "pred_mean": 0.753,
+          "roc_auc": 0.7324,
+          "pr_auc": 0.8457,
+          "brier": 0.1838,
+          "brier_skill_vs_base": 0.1633,
+          "log_loss": 0.5499,
+          "log_loss_skill_vs_base": 0.1406,
+          "ece": 0.05,
+          "roc_auc_ci95": [
+            0.7164,
+            0.7475
+          ]
+        },
+        "blend_calibrated_sigmoid": {
+          "n": 4494,
+          "pos_rate": 0.7034,
+          "pred_mean": 0.7497,
+          "roc_auc": 0.7352,
+          "pr_auc": 0.8576,
+          "brier": 0.1823,
+          "brier_skill_vs_base": 0.1703,
+          "log_loss": 0.5419,
+          "log_loss_skill_vs_base": 0.153,
+          "ece": 0.0493,
+          "roc_auc_ci95": [
+            0.7194,
+            0.7509
+          ]
+        }
+      },
+      "calibration_quintiles": [
+        {
+          "bin": 1,
+          "range": "0.214-0.628",
+          "n": 899,
+          "pred_mean": 0.5256,
+          "obs_rate": 0.4416,
+          "diff": -0.084
+        },
+        {
+          "bin": 2,
+          "range": "0.628-0.735",
+          "n": 899,
+          "pred_mean": 0.6851,
+          "obs_rate": 0.5973,
+          "diff": -0.0878
+        },
+        {
+          "bin": 3,
+          "range": "0.736-0.813",
+          "n": 898,
+          "pred_mean": 0.7756,
+          "obs_rate": 0.7294,
+          "diff": -0.0462
+        },
+        {
+          "bin": 4,
+          "range": "0.813-0.876",
+          "n": 899,
+          "pred_mean": 0.8456,
+          "obs_rate": 0.8331,
+          "diff": -0.0125
+        },
+        {
+          "bin": 5,
+          "range": "0.877-0.978",
+          "n": 899,
+          "pred_mean": 0.9168,
+          "obs_rate": 0.9155,
+          "diff": -0.0013
+        }
+      ],
+      "calibration_deciles": [
+        {
+          "bin": 1,
+          "range": "0.214-0.541",
+          "n": 450,
+          "pred_mean": 0.4654,
+          "obs_rate": 0.3911,
+          "diff": -0.0743
+        },
+        {
+          "bin": 2,
+          "range": "0.542-0.628",
+          "n": 449,
+          "pred_mean": 0.5859,
+          "obs_rate": 0.4922,
+          "diff": -0.0937
+        },
+        {
+          "bin": 3,
+          "range": "0.628-0.687",
+          "n": 449,
+          "pred_mean": 0.659,
+          "obs_rate": 0.5991,
+          "diff": -0.0599
+        },
+        {
+          "bin": 4,
+          "range": "0.687-0.735",
+          "n": 450,
+          "pred_mean": 0.7111,
+          "obs_rate": 0.5956,
+          "diff": -0.1156
+        },
+        {
+          "bin": 5,
+          "range": "0.736-0.776",
+          "n": 449,
+          "pred_mean": 0.7568,
+          "obs_rate": 0.686,
+          "diff": -0.0709
+        },
+        {
+          "bin": 6,
+          "range": "0.776-0.813",
+          "n": 449,
+          "pred_mean": 0.7944,
+          "obs_rate": 0.7728,
+          "diff": -0.0216
+        },
+        {
+          "bin": 7,
+          "range": "0.813-0.846",
+          "n": 450,
+          "pred_mean": 0.8296,
+          "obs_rate": 0.8267,
+          "diff": -0.0029
+        },
+        {
+          "bin": 8,
+          "range": "0.846-0.876",
+          "n": 449,
+          "pred_mean": 0.8618,
+          "obs_rate": 0.8396,
+          "diff": -0.0221
+        },
+        {
+          "bin": 9,
+          "range": "0.877-0.912",
+          "n": 449,
+          "pred_mean": 0.8938,
+          "obs_rate": 0.9087,
+          "diff": 0.0149
+        },
+        {
+          "bin": 10,
+          "range": "0.912-0.978",
+          "n": 450,
+          "pred_mean": 0.9397,
+          "obs_rate": 0.9222,
+          "diff": -0.0175
+        }
+      ],
+      "top_permutation_importances": [
+        {
+          "feature": "has_dmc_true",
+          "auc_drop_mean": 0.02408,
+          "auc_drop_std": 0.00166
+        },
+        {
+          "feature": "is_phase3",
+          "auc_drop_mean": 0.01978,
+          "auc_drop_std": 0.00177
+        },
+        {
+          "feature": "ta_oncology",
+          "auc_drop_mean": 0.01595,
+          "auc_drop_std": 0.00184
+        },
+        {
+          "feature": "log_primary_timeframe_months",
+          "auc_drop_mean": 0.01442,
+          "auc_drop_std": 0.00188
+        },
+        {
+          "feature": "sponsor_prior_completion_rate",
+          "auc_drop_mean": 0.01247,
+          "auc_drop_std": 0.00132
+        },
+        {
+          "feature": "healthy_volunteers",
+          "auc_drop_mean": 0.00996,
+          "auc_drop_std": 0.00123
+        },
+        {
+          "feature": "is_fda_reg_true",
+          "auc_drop_mean": 0.00977,
+          "auc_drop_std": 0.00139
+        },
+        {
+          "feature": "ta_dermatology",
+          "auc_drop_mean": 0.00652,
+          "auc_drop_std": 0.00132
+        },
+        {
+          "feature": "log_sponsor_prior_p23_started",
+          "auc_drop_mean": 0.00538,
+          "auc_drop_std": 0.00191
+        },
+        {
+          "feature": "max_age_years",
+          "auc_drop_mean": 0.0038,
+          "auc_drop_std": 0.00126
+        },
+        {
+          "feature": "min_age_years",
+          "auc_drop_mean": 0.00376,
+          "auc_drop_std": 0.00166
+        },
+        {
+          "feature": "log_sponsor_prior_fda_approvals",
+          "auc_drop_mean": 0.00366,
+          "auc_drop_std": 0.00062
+        },
+        {
+          "feature": "log_num_secondary_outcomes",
+          "auc_drop_mean": 0.00267,
+          "auc_drop_std": 0.00184
+        },
+        {
+          "feature": "has_us_site",
+          "auc_drop_mean": 0.00241,
+          "auc_drop_std": 0.00039
+        },
+        {
+          "feature": "log_drug_prior_p23_started",
+          "auc_drop_mean": 0.00221,
+          "auc_drop_std": 0.00137
+        },
+        {
+          "feature": "log_sponsor_prior_p3_resolved",
+          "auc_drop_mean": 0.00182,
+          "auc_drop_std": 0.00046
+        },
+        {
+          "feature": "ta_immunology",
+          "auc_drop_mean": 0.00173,
+          "auc_drop_std": 0.0004
+        },
+        {
+          "feature": "ep_time_to_event",
+          "auc_drop_mean": 0.00152,
+          "auc_drop_std": 0.00015
+        }
+      ],
+      "therapeutic_area_breakdown": [
+        {
+          "therapeutic_area": "oncology",
+          "n": 880,
+          "obs_rate": 0.45,
+          "pred_mean": 0.5802,
+          "roc_auc": 0.5939,
+          "brier": 0.2588,
+          "bss_vs_global_base": 0.3119
+        },
+        {
+          "therapeutic_area": "infectious",
+          "n": 674,
+          "obs_rate": 0.7463,
+          "pred_mean": 0.8419,
+          "roc_auc": 0.745,
+          "brier": 0.1762,
+          "bss_vs_global_base": 0.0881
+        },
+        {
+          "therapeutic_area": "cns_neuro",
+          "n": 566,
+          "obs_rate": 0.7403,
+          "pred_mean": 0.7478,
+          "roc_auc": 0.657,
+          "brier": 0.1806,
+          "bss_vs_global_base": 0.0829
+        },
+        {
+          "therapeutic_area": "rare_orphan",
+          "n": 547,
+          "obs_rate": 0.702,
+          "pred_mean": 0.7444,
+          "roc_auc": 0.6885,
+          "brier": 0.1917,
+          "bss_vs_global_base": 0.1306
+        },
+        {
+          "therapeutic_area": "metabolic_cardio",
+          "n": 539,
+          "obs_rate": 0.8553,
+          "pred_mean": 0.805,
+          "roc_auc": 0.7147,
+          "brier": 0.1163,
+          "bss_vs_global_base": 0.0763
+        },
+        {
+          "therapeutic_area": "other",
+          "n": 531,
+          "obs_rate": 0.806,
+          "pred_mean": 0.8067,
+          "roc_auc": 0.7607,
+          "brier": 0.1362,
+          "bss_vs_global_base": 0.1288
+        },
+        {
+          "therapeutic_area": "immunology",
+          "n": 431,
+          "obs_rate": 0.6891,
+          "pred_mean": 0.7716,
+          "roc_auc": 0.6412,
+          "brier": 0.2085,
+          "bss_vs_global_base": 0.0877
+        },
+        {
+          "therapeutic_area": "respiratory",
+          "n": 138,
+          "obs_rate": 0.8043,
+          "pred_mean": 0.7896,
+          "roc_auc": 0.7025,
+          "brier": 0.1442,
+          "bss_vs_global_base": 0.0837
+        },
+        {
+          "therapeutic_area": "ophthalmology",
+          "n": 127,
+          "obs_rate": 0.8661,
+          "pred_mean": 0.8253,
+          "roc_auc": 0.7412,
+          "brier": 0.1066,
+          "bss_vs_global_base": 0.1062
+        },
+        {
+          "therapeutic_area": "dermatology",
+          "n": 44,
+          "obs_rate": 0.9318,
+          "pred_mean": 0.8818,
+          "roc_auc": 0.4878,
+          "brier": 0.0693,
+          "bss_vs_global_base": 0.1194
+        },
+        {
+          "therapeutic_area": "hematology",
+          "n": 17,
+          "obs_rate": 0.6471,
+          "pred_mean": 0.7927,
+          "roc_auc": 0.697,
+          "brier": 0.2486,
+          "bss_vs_global_base": 0.0229
+        }
+      ]
+    },
+    "target_a_resolved_date_split": {
+      "task_name": "target_a_resolved_date_split",
+      "champion_name": "calibrated_blend_sigmoid",
+      "hgb_config": {
+        "max_depth": 5,
+        "max_leaf_nodes": 24,
+        "min_samples_leaf": 50,
+        "l2_regularization": 10.0,
+        "learning_rate": 0.03,
+        "max_iter": 280
+      },
+      "blend_hgb_weight": 0.8,
+      "feature_names": [
+        "is_phase3",
+        "is_phase2_phase3",
+        "is_randomized",
+        "is_non_randomized",
+        "model_parallel",
+        "model_single_group",
+        "model_crossover",
+        "masking_level",
+        "is_open_label",
+        "is_double_plus_blind",
+        "purpose_treatment",
+        "purpose_prevention",
+        "num_arms",
+        "num_exp_arms",
+        "has_placebo_arm",
+        "has_active_comparator_arm",
+        "is_single_arm",
+        "has_dmc_true",
+        "has_dmc_missing",
+        "is_fda_reg_true",
+        "is_fda_reg_missing",
+        "has_us_site",
+        "has_biological",
+        "has_small_mol_drug",
+        "is_combination_therapy",
+        "num_exp_drugs",
+        "num_drug_bio_interventions",
+        "is_vaccine",
+        "title_is_biosimilar",
+        "title_is_extension",
+        "title_is_adaptive",
+        "title_is_dose_finding",
+        "num_conditions",
+        "ta_oncology",
+        "ta_rare_orphan",
+        "ta_cns_neuro",
+        "ta_immunology",
+        "ta_metabolic_cardio",
+        "ta_infectious",
+        "ta_ophthalmology",
+        "ta_respiratory",
+        "ta_hematology",
+        "ta_dermatology",
+        "is_solid_tumor",
+        "is_heme_malignancy",
+        "num_primary_outcomes",
+        "log_num_secondary_outcomes",
+        "ep_overall_survival",
+        "ep_pfs_dfs_efs",
+        "ep_response_rate",
+        "ep_biomarker_surrogate",
+        "ep_safety_pk_pd",
+        "ep_symptom_pro_scale",
+        "ep_change_from_baseline",
+        "ep_time_to_event",
+        "log_primary_timeframe_months",
+        "has_primary_timeframe",
+        "log_elig_char_len",
+        "log_elig_num_lines",
+        "elig_biomarker_selected",
+        "elig_refractory_relapsed",
+        "elig_first_line",
+        "min_age_years",
+        "max_age_years",
+        "has_max_age_cap",
+        "is_pediatric_eligible",
+        "is_elderly_focused",
+        "sex_all",
+        "sex_female_only",
+        "sex_male_only",
+        "healthy_volunteers",
+        "log_sponsor_prior_p23_started",
+        "log_sponsor_prior_p23_resolved",
+        "sponsor_prior_completion_rate",
+        "log_sponsor_prior_p3_resolved",
+        "log_sponsor_prior_fda_approvals",
+        "sponsor_has_prior_fda_approval",
+        "is_big_pharma",
+        "num_collaborators",
+        "has_academic_collab",
+        "has_industry_collab",
+        "log_drug_prior_p23_started",
+        "log_drug_prior_p23_completed",
+        "drug_has_prior_completed_p23",
+        "drug_already_approved_at_start"
+      ],
+      "global_base_rate_train": 0.8216,
+      "ta_base_rates_train": {
+        "cns_neuro": 0.8217,
+        "dermatology": 0.9491,
+        "hematology": 0.8463,
+        "immunology": 0.8271,
+        "infectious": 0.8765,
+        "metabolic_cardio": 0.8558,
+        "oncology": 0.7179,
+        "ophthalmology": 0.8417,
+        "other": 0.8545,
+        "rare_orphan": 0.7972,
+        "respiratory": 0.8812
+      },
+      "cell_base_rates_train": {
+        "PHASE2__cns_neuro": 0.8019,
+        "PHASE2__dermatology": 0.9416,
+        "PHASE2__hematology": 0.7914,
+        "PHASE2__immunology": 0.791,
+        "PHASE2__infectious": 0.8396,
+        "PHASE2__metabolic_cardio": 0.8477,
+        "PHASE2__oncology": 0.6897,
+        "PHASE2__ophthalmology": 0.8288,
+        "PHASE2__other": 0.8347,
+        "PHASE2__rare_orphan": 0.7756,
+        "PHASE2__respiratory": 0.86,
+        "PHASE2_PHASE3__cns_neuro": 0.841,
+        "PHASE2_PHASE3__dermatology": 0.9653,
+        "PHASE2_PHASE3__hematology": 0.8347,
+        "PHASE2_PHASE3__immunology": 0.8002,
+        "PHASE2_PHASE3__infectious": 0.8137,
+        "PHASE2_PHASE3__metabolic_cardio": 0.7709,
+        "PHASE2_PHASE3__oncology": 0.6321,
+        "PHASE2_PHASE3__ophthalmology": 0.838,
+        "PHASE2_PHASE3__other": 0.8447,
+        "PHASE2_PHASE3__rare_orphan": 0.7741,
+        "PHASE2_PHASE3__respiratory": 0.934,
+        "PHASE3__cns_neuro": 0.8376,
+        "PHASE3__dermatology": 0.9696,
+        "PHASE3__hematology": 0.9045,
+        "PHASE3__immunology": 0.8657,
+        "PHASE3__infectious": 0.9189,
+        "PHASE3__metabolic_cardio": 0.8659,
+        "PHASE3__oncology": 0.7919,
+        "PHASE3__ophthalmology": 0.8614,
+        "PHASE3__other": 0.8788,
+        "PHASE3__rare_orphan": 0.8296,
+        "PHASE3__respiratory": 0.8982
+      },
+      "splits": {
+        "train_n": 14793,
+        "train_pos_rate": 0.8216,
+        "val_n": 1628,
+        "val_pos_rate": 0.777,
+        "test_n": 7058,
+        "test_pos_rate": 0.7229
+      },
+      "metrics_oos": {
+        "base_rate_dummy": {
+          "n": 7058,
+          "pos_rate": 0.7229,
+          "pred_mean": 0.8216,
+          "roc_auc": 0.5,
+          "pr_auc": 0.7229,
+          "brier": 0.2101,
+          "brier_skill_vs_base": 0.0,
+          "log_loss": 0.6197,
+          "log_loss_skill_vs_base": 0.0,
+          "ece": 0.0987
+        },
+        "phase_ta_base_rate": {
+          "n": 7058,
+          "pos_rate": 0.7229,
+          "pred_mean": 0.8078,
+          "roc_auc": 0.6563,
+          "pr_auc": 0.8108,
+          "brier": 0.1968,
+          "brier_skill_vs_base": 0.0631,
+          "log_loss": 0.583,
+          "log_loss_skill_vs_base": 0.0593,
+          "ece": 0.0849,
+          "roc_auc_ci95": [
+            0.6412,
+            0.6691
+          ]
+        },
+        "logreg_raw": {
+          "n": 7058,
+          "pos_rate": 0.7229,
+          "pred_mean": 0.7874,
+          "roc_auc": 0.6991,
+          "pr_auc": 0.8518,
+          "brier": 0.1867,
+          "brier_skill_vs_base": 0.1113,
+          "log_loss": 0.5539,
+          "log_loss_skill_vs_base": 0.1063,
+          "ece": 0.0646,
+          "roc_auc_ci95": [
+            0.6848,
+            0.7123
+          ]
+        },
+        "logreg_calibrated": {
+          "n": 7058,
+          "pos_rate": 0.7229,
+          "pred_mean": 0.7658,
+          "roc_auc": 0.6991,
+          "pr_auc": 0.8518,
+          "brier": 0.184,
+          "brier_skill_vs_base": 0.1243,
+          "log_loss": 0.5466,
+          "log_loss_skill_vs_base": 0.118,
+          "ece": 0.0438,
+          "roc_auc_ci95": [
+            0.6848,
+            0.7123
+          ]
+        },
+        "hgb_raw": {
+          "n": 7058,
+          "pos_rate": 0.7229,
+          "pred_mean": 0.7851,
+          "roc_auc": 0.711,
+          "pr_auc": 0.8565,
+          "brier": 0.183,
+          "brier_skill_vs_base": 0.1287,
+          "log_loss": 0.5456,
+          "log_loss_skill_vs_base": 0.1196,
+          "ece": 0.0623,
+          "roc_auc_ci95": [
+            0.6963,
+            0.7238
+          ]
+        },
+        "hgb_calibrated_sigmoid": {
+          "n": 7058,
+          "pos_rate": 0.7229,
+          "pred_mean": 0.7617,
+          "roc_auc": 0.711,
+          "pr_auc": 0.8565,
+          "brier": 0.1802,
+          "brier_skill_vs_base": 0.1422,
+          "log_loss": 0.5382,
+          "log_loss_skill_vs_base": 0.1317,
+          "ece": 0.0389,
+          "roc_auc_ci95": [
+            0.6963,
+            0.7238
+          ]
+        },
+        "hgb_calibrated_isotonic": {
+          "n": 7058,
+          "pos_rate": 0.7229,
+          "pred_mean": 0.7626,
+          "roc_auc": 0.7088,
+          "pr_auc": 0.8443,
+          "brier": 0.1808,
+          "brier_skill_vs_base": 0.1394,
+          "log_loss": 0.5417,
+          "log_loss_skill_vs_base": 0.1259,
+          "ece": 0.0398,
+          "roc_auc_ci95": [
+            0.6947,
+            0.7217
+          ]
+        },
+        "blend_calibrated_sigmoid": {
+          "n": 7058,
+          "pos_rate": 0.7229,
+          "pred_mean": 0.7616,
+          "roc_auc": 0.7142,
+          "pr_auc": 0.8587,
+          "brier": 0.1796,
+          "brier_skill_vs_base": 0.1453,
+          "log_loss": 0.5363,
+          "log_loss_skill_vs_base": 0.1347,
+          "ece": 0.0387,
+          "roc_auc_ci95": [
+            0.6996,
+            0.7271
+          ]
+        }
+      },
+      "calibration_quintiles": [
+        {
+          "bin": 1,
+          "range": "0.250-0.644",
+          "n": 1412,
+          "pred_mean": 0.5548,
+          "obs_rate": 0.4958,
+          "diff": -0.0591
+        },
+        {
+          "bin": 2,
+          "range": "0.644-0.746",
+          "n": 1411,
+          "pred_mean": 0.6994,
+          "obs_rate": 0.6471,
+          "diff": -0.0524
+        },
+        {
+          "bin": 3,
+          "range": "0.746-0.819",
+          "n": 1412,
+          "pred_mean": 0.7824,
+          "obs_rate": 0.7266,
+          "diff": -0.0558
+        },
+        {
+          "bin": 4,
+          "range": "0.819-0.885",
+          "n": 1411,
+          "pred_mean": 0.853,
+          "obs_rate": 0.8327,
+          "diff": -0.0203
+        },
+        {
+          "bin": 5,
+          "range": "0.885-0.980",
+          "n": 1412,
+          "pred_mean": 0.9182,
+          "obs_rate": 0.9122,
+          "diff": -0.006
+        }
+      ],
+      "calibration_deciles": [
+        {
+          "bin": 1,
+          "range": "0.250-0.570",
+          "n": 706,
+          "pred_mean": 0.5019,
+          "obs_rate": 0.449,
+          "diff": -0.0529
+        },
+        {
+          "bin": 2,
+          "range": "0.570-0.644",
+          "n": 706,
+          "pred_mean": 0.6078,
+          "obs_rate": 0.5425,
+          "diff": -0.0653
+        },
+        {
+          "bin": 3,
+          "range": "0.644-0.701",
+          "n": 706,
+          "pred_mean": 0.6744,
+          "obs_rate": 0.6176,
+          "diff": -0.0568
+        },
+        {
+          "bin": 4,
+          "range": "0.701-0.746",
+          "n": 705,
+          "pred_mean": 0.7245,
+          "obs_rate": 0.6766,
+          "diff": -0.0479
+        },
+        {
+          "bin": 5,
+          "range": "0.746-0.783",
+          "n": 706,
+          "pred_mean": 0.765,
+          "obs_rate": 0.6997,
+          "diff": -0.0653
+        },
+        {
+          "bin": 6,
+          "range": "0.783-0.819",
+          "n": 706,
+          "pred_mean": 0.7999,
+          "obs_rate": 0.7535,
+          "diff": -0.0464
+        },
+        {
+          "bin": 7,
+          "range": "0.819-0.854",
+          "n": 705,
+          "pred_mean": 0.8368,
+          "obs_rate": 0.7986,
+          "diff": -0.0382
+        },
+        {
+          "bin": 8,
+          "range": "0.854-0.885",
+          "n": 706,
+          "pred_mean": 0.8692,
+          "obs_rate": 0.8669,
+          "diff": -0.0024
+        },
+        {
+          "bin": 9,
+          "range": "0.885-0.915",
+          "n": 706,
+          "pred_mean": 0.8996,
+          "obs_rate": 0.8909,
+          "diff": -0.0087
+        },
+        {
+          "bin": 10,
+          "range": "0.915-0.980",
+          "n": 706,
+          "pred_mean": 0.9368,
+          "obs_rate": 0.9334,
+          "diff": -0.0034
+        }
+      ],
+      "top_permutation_importances": [
+        {
+          "feature": "has_dmc_true",
+          "auc_drop_mean": 0.02427,
+          "auc_drop_std": 0.00154
+        },
+        {
+          "feature": "is_phase3",
+          "auc_drop_mean": 0.01913,
+          "auc_drop_std": 0.00138
+        },
+        {
+          "feature": "log_primary_timeframe_months",
+          "auc_drop_mean": 0.01681,
+          "auc_drop_std": 0.00194
+        },
+        {
+          "feature": "sponsor_prior_completion_rate",
+          "auc_drop_mean": 0.0168,
+          "auc_drop_std": 0.00099
+        },
+        {
+          "feature": "log_sponsor_prior_fda_approvals",
+          "auc_drop_mean": 0.00917,
+          "auc_drop_std": 0.0014
+        },
+        {
+          "feature": "ta_oncology",
+          "auc_drop_mean": 0.00814,
+          "auc_drop_std": 0.00146
+        },
+        {
+          "feature": "healthy_volunteers",
+          "auc_drop_mean": 0.00735,
+          "auc_drop_std": 0.00114
+        },
+        {
+          "feature": "is_fda_reg_true",
+          "auc_drop_mean": 0.00698,
+          "auc_drop_std": 0.0007
+        },
+        {
+          "feature": "log_sponsor_prior_p23_started",
+          "auc_drop_mean": 0.00643,
+          "auc_drop_std": 0.00188
+        },
+        {
+          "feature": "log_num_secondary_outcomes",
+          "auc_drop_mean": 0.00475,
+          "auc_drop_std": 0.00256
+        },
+        {
+          "feature": "max_age_years",
+          "auc_drop_mean": 0.00418,
+          "auc_drop_std": 0.00069
+        },
+        {
+          "feature": "ta_dermatology",
+          "auc_drop_mean": 0.00408,
+          "auc_drop_std": 0.00048
+        },
+        {
+          "feature": "log_drug_prior_p23_started",
+          "auc_drop_mean": 0.00405,
+          "auc_drop_std": 0.00056
+        },
+        {
+          "feature": "ta_immunology",
+          "auc_drop_mean": 0.00319,
+          "auc_drop_std": 0.00033
+        },
+        {
+          "feature": "min_age_years",
+          "auc_drop_mean": 0.00308,
+          "auc_drop_std": 0.00088
+        },
+        {
+          "feature": "ta_ophthalmology",
+          "auc_drop_mean": 0.00187,
+          "auc_drop_std": 0.0004
+        },
+        {
+          "feature": "log_drug_prior_p23_completed",
+          "auc_drop_mean": 0.00178,
+          "auc_drop_std": 0.00131
+        },
+        {
+          "feature": "log_sponsor_prior_p3_resolved",
+          "auc_drop_mean": 0.00168,
+          "auc_drop_std": 0.00089
+        }
+      ],
+      "therapeutic_area_breakdown": [
+        {
+          "therapeutic_area": "oncology",
+          "n": 1701,
+          "obs_rate": 0.5532,
+          "pred_mean": 0.6309,
+          "roc_auc": 0.6404,
+          "brier": 0.2381,
+          "bss_vs_global_base": 0.254
+        },
+        {
+          "therapeutic_area": "cns_neuro",
+          "n": 902,
+          "obs_rate": 0.7561,
+          "pred_mean": 0.7759,
+          "roc_auc": 0.6476,
+          "brier": 0.1747,
+          "bss_vs_global_base": 0.0741
+        },
+        {
+          "therapeutic_area": "rare_orphan",
+          "n": 869,
+          "obs_rate": 0.7123,
+          "pred_mean": 0.7634,
+          "roc_auc": 0.665,
+          "brier": 0.1938,
+          "bss_vs_global_base": 0.1062
+        },
+        {
+          "therapeutic_area": "infectious",
+          "n": 842,
+          "obs_rate": 0.7518,
+          "pred_mean": 0.8423,
+          "roc_auc": 0.7285,
+          "brier": 0.1766,
+          "bss_vs_global_base": 0.0779
+        },
+        {
+          "therapeutic_area": "metabolic_cardio",
+          "n": 814,
+          "obs_rate": 0.8526,
+          "pred_mean": 0.8221,
+          "roc_auc": 0.7019,
+          "brier": 0.119,
+          "bss_vs_global_base": 0.0604
+        },
+        {
+          "therapeutic_area": "other",
+          "n": 809,
+          "obs_rate": 0.8319,
+          "pred_mean": 0.816,
+          "roc_auc": 0.7451,
+          "brier": 0.1256,
+          "bss_vs_global_base": 0.1028
+        },
+        {
+          "therapeutic_area": "immunology",
+          "n": 645,
+          "obs_rate": 0.7039,
+          "pred_mean": 0.7812,
+          "roc_auc": 0.6272,
+          "brier": 0.2065,
+          "bss_vs_global_base": 0.0709
+        },
+        {
+          "therapeutic_area": "respiratory",
+          "n": 212,
+          "obs_rate": 0.8349,
+          "pred_mean": 0.8119,
+          "roc_auc": 0.7002,
+          "brier": 0.1284,
+          "bss_vs_global_base": 0.0693
+        },
+        {
+          "therapeutic_area": "ophthalmology",
+          "n": 177,
+          "obs_rate": 0.8644,
+          "pred_mean": 0.8439,
+          "roc_auc": 0.7337,
+          "brier": 0.1071,
+          "bss_vs_global_base": 0.0999
+        },
+        {
+          "therapeutic_area": "dermatology",
+          "n": 56,
+          "obs_rate": 0.9107,
+          "pred_mean": 0.8933,
+          "roc_auc": 0.5765,
+          "brier": 0.0829,
+          "bss_vs_global_base": 0.0709
+        },
+        {
+          "therapeutic_area": "hematology",
+          "n": 31,
+          "obs_rate": 0.8065,
+          "pred_mean": 0.8024,
+          "roc_auc": 0.58,
+          "brier": 0.1632,
+          "bss_vs_global_base": -0.0439
+        }
+      ]
+    },
+    "target_a_leaky_enrollment_diagnostic": {
+      "task_name": "target_a_LEAKY_WITH_ENROLLMENT_DIAGNOSTIC",
+      "champion_name": "calibrated_hgb_sigmoid",
+      "hgb_config": {
+        "max_depth": 5,
+        "max_leaf_nodes": 24,
+        "min_samples_leaf": 50,
+        "l2_regularization": 10.0,
+        "learning_rate": 0.03,
+        "max_iter": 280
+      },
+      "blend_hgb_weight": 1.0,
+      "feature_names": [
+        "is_phase3",
+        "is_phase2_phase3",
+        "is_randomized",
+        "is_non_randomized",
+        "model_parallel",
+        "model_single_group",
+        "model_crossover",
+        "masking_level",
+        "is_open_label",
+        "is_double_plus_blind",
+        "purpose_treatment",
+        "purpose_prevention",
+        "num_arms",
+        "num_exp_arms",
+        "has_placebo_arm",
+        "has_active_comparator_arm",
+        "is_single_arm",
+        "has_dmc_true",
+        "has_dmc_missing",
+        "is_fda_reg_true",
+        "is_fda_reg_missing",
+        "has_us_site",
+        "has_biological",
+        "has_small_mol_drug",
+        "is_combination_therapy",
+        "num_exp_drugs",
+        "num_drug_bio_interventions",
+        "is_vaccine",
+        "title_is_biosimilar",
+        "title_is_extension",
+        "title_is_adaptive",
+        "title_is_dose_finding",
+        "num_conditions",
+        "ta_oncology",
+        "ta_rare_orphan",
+        "ta_cns_neuro",
+        "ta_immunology",
+        "ta_metabolic_cardio",
+        "ta_infectious",
+        "ta_ophthalmology",
+        "ta_respiratory",
+        "ta_hematology",
+        "ta_dermatology",
+        "is_solid_tumor",
+        "is_heme_malignancy",
+        "num_primary_outcomes",
+        "log_num_secondary_outcomes",
+        "ep_overall_survival",
+        "ep_pfs_dfs_efs",
+        "ep_response_rate",
+        "ep_biomarker_surrogate",
+        "ep_safety_pk_pd",
+        "ep_symptom_pro_scale",
+        "ep_change_from_baseline",
+        "ep_time_to_event",
+        "log_primary_timeframe_months",
+        "has_primary_timeframe",
+        "log_elig_char_len",
+        "log_elig_num_lines",
+        "elig_biomarker_selected",
+        "elig_refractory_relapsed",
+        "elig_first_line",
+        "min_age_years",
+        "max_age_years",
+        "has_max_age_cap",
+        "is_pediatric_eligible",
+        "is_elderly_focused",
+        "sex_all",
+        "sex_female_only",
+        "sex_male_only",
+        "healthy_volunteers",
+        "log_sponsor_prior_p23_started",
+        "log_sponsor_prior_p23_resolved",
+        "sponsor_prior_completion_rate",
+        "log_sponsor_prior_p3_resolved",
+        "log_sponsor_prior_fda_approvals",
+        "sponsor_has_prior_fda_approval",
+        "is_big_pharma",
+        "num_collaborators",
+        "has_academic_collab",
+        "has_industry_collab",
+        "log_drug_prior_p23_started",
+        "log_drug_prior_p23_completed",
+        "drug_has_prior_completed_p23",
+        "drug_already_approved_at_start",
+        "log_completed_enrollment",
+        "log_completed_locations",
+        "log_completed_countries"
+      ],
+      "global_base_rate_train": 0.8086,
+      "ta_base_rates_train": {
+        "cns_neuro": 0.8035,
+        "dermatology": 0.9475,
+        "hematology": 0.8289,
+        "immunology": 0.8169,
+        "infectious": 0.8841,
+        "metabolic_cardio": 0.8518,
+        "oncology": 0.6998,
+        "ophthalmology": 0.8389,
+        "other": 0.8502,
+        "rare_orphan": 0.7885,
+        "respiratory": 0.8748
+      },
+      "cell_base_rates_train": {
+        "PHASE2__cns_neuro": 0.7966,
+        "PHASE2__dermatology": 0.942,
+        "PHASE2__hematology": 0.7795,
+        "PHASE2__immunology": 0.7819,
+        "PHASE2__infectious": 0.8439,
+        "PHASE2__metabolic_cardio": 0.8435,
+        "PHASE2__oncology": 0.6638,
+        "PHASE2__ophthalmology": 0.8291,
+        "PHASE2__other": 0.829,
+        "PHASE2__rare_orphan": 0.7662,
+        "PHASE2__respiratory": 0.8499,
+        "PHASE2_PHASE3__cns_neuro": 0.7961,
+        "PHASE2_PHASE3__dermatology": 0.9657,
+        "PHASE2_PHASE3__hematology": 0.8302,
+        "PHASE2_PHASE3__immunology": 0.757,
+        "PHASE2_PHASE3__infectious": 0.8404,
+        "PHASE2_PHASE3__metabolic_cardio": 0.739,
+        "PHASE2_PHASE3__oncology": 0.6103,
+        "PHASE2_PHASE3__ophthalmology": 0.8364,
+        "PHASE2_PHASE3__other": 0.8144,
+        "PHASE2_PHASE3__rare_orphan": 0.7444,
+        "PHASE2_PHASE3__respiratory": 0.9218,
+        "PHASE3__cns_neuro": 0.8105,
+        "PHASE3__dermatology": 0.9673,
+        "PHASE3__hematology": 0.8707,
+        "PHASE3__immunology": 0.8558,
+        "PHASE3__infectious": 0.9274,
+        "PHASE3__metabolic_cardio": 0.8642,
+        "PHASE3__oncology": 0.7961,
+        "PHASE3__ophthalmology": 0.8543,
+        "PHASE3__other": 0.879,
+        "PHASE3__rare_orphan": 0.8242,
+        "PHASE3__respiratory": 0.896
+      },
+      "splits": {
+        "train_n": 14316,
+        "train_pos_rate": 0.8086,
+        "val_n": 1646,
+        "val_pos_rate": 0.7491,
+        "test_n": 4494,
+        "test_pos_rate": 0.7034
+      },
+      "metrics_oos": {
+        "base_rate_dummy": {
+          "n": 4494,
+          "pos_rate": 0.7034,
+          "pred_mean": 0.8086,
+          "roc_auc": 0.5,
+          "pr_auc": 0.7034,
+          "brier": 0.2197,
+          "brier_skill_vs_base": 0.0,
+          "log_loss": 0.6399,
+          "log_loss_skill_vs_base": 0.0,
+          "ece": 0.1052
+        },
+        "phase_ta_base_rate": {
+          "n": 4494,
+          "pos_rate": 0.7034,
+          "pred_mean": 0.8044,
+          "roc_auc": 0.6659,
+          "pr_auc": 0.7975,
+          "brier": 0.2053,
+          "brier_skill_vs_base": 0.0658,
+          "log_loss": 0.6035,
+          "log_loss_skill_vs_base": 0.0568,
+          "ece": 0.101,
+          "roc_auc_ci95": [
+            0.6482,
+            0.6837
+          ]
+        },
+        "logreg_raw": {
+          "n": 4494,
+          "pos_rate": 0.7034,
+          "pred_mean": 0.7448,
+          "roc_auc": 0.871,
+          "pr_auc": 0.9239,
+          "brier": 0.1213,
+          "brier_skill_vs_base": 0.448,
+          "log_loss": 0.3932,
+          "log_loss_skill_vs_base": 0.3856,
+          "ece": 0.0414,
+          "roc_auc_ci95": [
+            0.8587,
+            0.8819
+          ]
+        },
+        "logreg_calibrated": {
+          "n": 4494,
+          "pos_rate": 0.7034,
+          "pred_mean": 0.7213,
+          "roc_auc": 0.871,
+          "pr_auc": 0.9244,
+          "brier": 0.1198,
+          "brier_skill_vs_base": 0.4549,
+          "log_loss": 0.3881,
+          "log_loss_skill_vs_base": 0.3935,
+          "ece": 0.0255,
+          "roc_auc_ci95": [
+            0.8587,
+            0.8819
+          ]
+        },
+        "hgb_raw": {
+          "n": 4494,
+          "pos_rate": 0.7034,
+          "pred_mean": 0.7489,
+          "roc_auc": 0.888,
+          "pr_auc": 0.9424,
+          "brier": 0.1188,
+          "brier_skill_vs_base": 0.4592,
+          "log_loss": 0.3736,
+          "log_loss_skill_vs_base": 0.4161,
+          "ece": 0.0511,
+          "roc_auc_ci95": [
+            0.8767,
+            0.8986
+          ]
+        },
+        "hgb_calibrated_sigmoid": {
+          "n": 4494,
+          "pos_rate": 0.7034,
+          "pred_mean": 0.7148,
+          "roc_auc": 0.888,
+          "pr_auc": 0.9424,
+          "brier": 0.1146,
+          "brier_skill_vs_base": 0.4783,
+          "log_loss": 0.3635,
+          "log_loss_skill_vs_base": 0.4319,
+          "ece": 0.0234,
+          "roc_auc_ci95": [
+            0.8767,
+            0.8986
+          ]
+        },
+        "hgb_calibrated_isotonic": {
+          "n": 4494,
+          "pos_rate": 0.7034,
+          "pred_mean": 0.715,
+          "roc_auc": 0.8866,
+          "pr_auc": 0.937,
+          "brier": 0.116,
+          "brier_skill_vs_base": 0.472,
+          "log_loss": 0.37,
+          "log_loss_skill_vs_base": 0.4217,
+          "ece": 0.0338,
+          "roc_auc_ci95": [
+            0.8751,
+            0.8972
+          ]
+        },
+        "blend_calibrated_sigmoid": {
+          "n": 4494,
+          "pos_rate": 0.7034,
+          "pred_mean": 0.7148,
+          "roc_auc": 0.888,
+          "pr_auc": 0.9424,
+          "brier": 0.1146,
+          "brier_skill_vs_base": 0.4783,
+          "log_loss": 0.3635,
+          "log_loss_skill_vs_base": 0.4319,
+          "ece": 0.0234,
+          "roc_auc_ci95": [
+            0.8767,
+            0.8986
+          ]
+        }
+      },
+      "calibration_quintiles": [
+        {
+          "bin": 1,
+          "range": "0.005-0.522",
+          "n": 899,
+          "pred_mean": 0.1904,
+          "obs_rate": 0.1591,
+          "diff": -0.0313
+        },
+        {
+          "bin": 2,
+          "range": "0.522-0.770",
+          "n": 899,
+          "pred_mean": 0.6683,
+          "obs_rate": 0.6352,
+          "diff": -0.0331
+        },
+        {
+          "bin": 3,
+          "range": "0.770-0.884",
+          "n": 898,
+          "pred_mean": 0.8343,
+          "obs_rate": 0.8129,
+          "diff": -0.0214
+        },
+        {
+          "bin": 4,
+          "range": "0.884-0.943",
+          "n": 899,
+          "pred_mean": 0.9167,
+          "obs_rate": 0.9277,
+          "diff": 0.011
+        },
+        {
+          "bin": 5,
+          "range": "0.943-0.992",
+          "n": 899,
+          "pred_mean": 0.9646,
+          "obs_rate": 0.9822,
+          "diff": 0.0176
+        }
+      ],
+      "calibration_deciles": [
+        {
+          "bin": 1,
+          "range": "0.005-0.122",
+          "n": 450,
+          "pred_mean": 0.0285,
+          "obs_rate": 0.0311,
+          "diff": 0.0026
+        },
+        {
+          "bin": 2,
+          "range": "0.123-0.522",
+          "n": 449,
+          "pred_mean": 0.3526,
+          "obs_rate": 0.2873,
+          "diff": -0.0653
+        },
+        {
+          "bin": 3,
+          "range": "0.522-0.678",
+          "n": 449,
+          "pred_mean": 0.6083,
+          "obs_rate": 0.559,
+          "diff": -0.0492
+        },
+        {
+          "bin": 4,
+          "range": "0.679-0.770",
+          "n": 450,
+          "pred_mean": 0.7282,
+          "obs_rate": 0.7111,
+          "diff": -0.0171
+        },
+        {
+          "bin": 5,
+          "range": "0.770-0.838",
+          "n": 449,
+          "pred_mean": 0.8072,
+          "obs_rate": 0.7906,
+          "diff": -0.0166
+        },
+        {
+          "bin": 6,
+          "range": "0.838-0.884",
+          "n": 449,
+          "pred_mean": 0.8613,
+          "obs_rate": 0.8352,
+          "diff": -0.0261
+        },
+        {
+          "bin": 7,
+          "range": "0.884-0.918",
+          "n": 450,
+          "pred_mean": 0.9025,
+          "obs_rate": 0.9244,
+          "diff": 0.022
+        },
+        {
+          "bin": 8,
+          "range": "0.918-0.943",
+          "n": 449,
+          "pred_mean": 0.9309,
+          "obs_rate": 0.931,
+          "diff": 0.0001
+        },
+        {
+          "bin": 9,
+          "range": "0.943-0.965",
+          "n": 449,
+          "pred_mean": 0.9533,
+          "obs_rate": 0.98,
+          "diff": 0.0267
+        },
+        {
+          "bin": 10,
+          "range": "0.965-0.992",
+          "n": 450,
+          "pred_mean": 0.9759,
+          "obs_rate": 0.9844,
+          "diff": 0.0086
+        }
+      ],
+      "top_permutation_importances": [
+        {
+          "feature": "log_completed_enrollment",
+          "auc_drop_mean": 0.30998,
+          "auc_drop_std": 0.00504
+        },
+        {
+          "feature": "log_completed_locations",
+          "auc_drop_mean": 0.02654,
+          "auc_drop_std": 0.00153
+        },
+        {
+          "feature": "log_primary_timeframe_months",
+          "auc_drop_mean": 0.01101,
+          "auc_drop_std": 0.00112
+        },
+        {
+          "feature": "has_dmc_true",
+          "auc_drop_mean": 0.0062,
+          "auc_drop_std": 0.0007
+        },
+        {
+          "feature": "ta_oncology",
+          "auc_drop_mean": 0.00583,
+          "auc_drop_std": 0.00089
+        },
+        {
+          "feature": "has_us_site",
+          "auc_drop_mean": 0.00573,
+          "auc_drop_std": 0.00114
+        },
+        {
+          "feature": "log_completed_countries",
+          "auc_drop_mean": 0.00294,
+          "auc_drop_std": 0.00033
+        },
+        {
+          "feature": "model_parallel",
+          "auc_drop_mean": 0.00178,
+          "auc_drop_std": 0.00054
+        },
+        {
+          "feature": "sponsor_prior_completion_rate",
+          "auc_drop_mean": 0.00173,
+          "auc_drop_std": 0.00045
+        },
+        {
+          "feature": "log_sponsor_prior_p23_started",
+          "auc_drop_mean": 0.00119,
+          "auc_drop_std": 0.00033
+        },
+        {
+          "feature": "num_arms",
+          "auc_drop_mean": 0.00118,
+          "auc_drop_std": 0.00029
+        },
+        {
+          "feature": "min_age_years",
+          "auc_drop_mean": 0.00114,
+          "auc_drop_std": 0.0004
+        },
+        {
+          "feature": "log_sponsor_prior_fda_approvals",
+          "auc_drop_mean": 0.0011,
+          "auc_drop_std": 0.00033
+        },
+        {
+          "feature": "num_collaborators",
+          "auc_drop_mean": 0.0011,
+          "auc_drop_std": 0.00055
+        },
+        {
+          "feature": "is_phase3",
+          "auc_drop_mean": 0.00108,
+          "auc_drop_std": 0.00035
+        },
+        {
+          "feature": "title_is_extension",
+          "auc_drop_mean": 0.00104,
+          "auc_drop_std": 0.00016
+        },
+        {
+          "feature": "max_age_years",
+          "auc_drop_mean": 0.00101,
+          "auc_drop_std": 0.00022
+        },
+        {
+          "feature": "model_crossover",
+          "auc_drop_mean": 0.00084,
+          "auc_drop_std": 0.00017
+        }
+      ],
+      "therapeutic_area_breakdown": [
+        {
+          "therapeutic_area": "oncology",
+          "n": 880,
+          "obs_rate": 0.45,
+          "pred_mean": 0.5201,
+          "roc_auc": 0.8207,
+          "brier": 0.1787,
+          "bss_vs_global_base": 0.5248
+        },
+        {
+          "therapeutic_area": "infectious",
+          "n": 674,
+          "obs_rate": 0.7463,
+          "pred_mean": 0.7852,
+          "roc_auc": 0.8898,
+          "brier": 0.0982,
+          "bss_vs_global_base": 0.4918
+        },
+        {
+          "therapeutic_area": "cns_neuro",
+          "n": 566,
+          "obs_rate": 0.7403,
+          "pred_mean": 0.7281,
+          "roc_auc": 0.8735,
+          "brier": 0.1084,
+          "bss_vs_global_base": 0.4494
+        },
+        {
+          "therapeutic_area": "rare_orphan",
+          "n": 547,
+          "obs_rate": 0.702,
+          "pred_mean": 0.6778,
+          "roc_auc": 0.8415,
+          "brier": 0.137,
+          "bss_vs_global_base": 0.3789
+        },
+        {
+          "therapeutic_area": "metabolic_cardio",
+          "n": 539,
+          "obs_rate": 0.8553,
+          "pred_mean": 0.8178,
+          "roc_auc": 0.9044,
+          "brier": 0.0634,
+          "bss_vs_global_base": 0.4968
+        },
+        {
+          "therapeutic_area": "other",
+          "n": 531,
+          "obs_rate": 0.806,
+          "pred_mean": 0.8084,
+          "roc_auc": 0.9122,
+          "brier": 0.0806,
+          "bss_vs_global_base": 0.4848
+        },
+        {
+          "therapeutic_area": "immunology",
+          "n": 431,
+          "obs_rate": 0.6891,
+          "pred_mean": 0.7103,
+          "roc_auc": 0.8582,
+          "brier": 0.1302,
+          "bss_vs_global_base": 0.4303
+        },
+        {
+          "therapeutic_area": "respiratory",
+          "n": 138,
+          "obs_rate": 0.8043,
+          "pred_mean": 0.8125,
+          "roc_auc": 0.8862,
+          "brier": 0.0945,
+          "bss_vs_global_base": 0.3994
+        },
+        {
+          "therapeutic_area": "ophthalmology",
+          "n": 127,
+          "obs_rate": 0.8661,
+          "pred_mean": 0.8299,
+          "roc_auc": 0.9262,
+          "brier": 0.0516,
+          "bss_vs_global_base": 0.5677
+        },
+        {
+          "therapeutic_area": "dermatology",
+          "n": 44,
+          "obs_rate": 0.9318,
+          "pred_mean": 0.8667,
+          "roc_auc": 0.9675,
+          "brier": 0.0319,
+          "bss_vs_global_base": 0.5952
+        },
+        {
+          "therapeutic_area": "hematology",
+          "n": 17,
+          "obs_rate": 0.6471,
+          "pred_mean": 0.6326,
+          "roc_auc": 0.9545,
+          "brier": 0.0757,
+          "bss_vs_global_base": 0.7026
+        }
+      ]
+    },
+    "target_b1_phase3_fda_approval_5y": {
+      "task_name": "target_b1_phase3_fda_approval_5y",
+      "champion_name": "calibrated_blend_sigmoid",
+      "hgb_config": {
+        "max_depth": 3,
+        "max_leaf_nodes": 12,
+        "min_samples_leaf": 30,
+        "l2_regularization": 5.0,
+        "learning_rate": 0.03,
+        "max_iter": 220
+      },
+      "blend_hgb_weight": 0.65,
+      "feature_names": [
+        "is_phase3",
+        "is_phase2_phase3",
+        "is_randomized",
+        "is_non_randomized",
+        "model_parallel",
+        "model_single_group",
+        "model_crossover",
+        "masking_level",
+        "is_open_label",
+        "is_double_plus_blind",
+        "purpose_treatment",
+        "purpose_prevention",
+        "num_arms",
+        "num_exp_arms",
+        "has_placebo_arm",
+        "has_active_comparator_arm",
+        "is_single_arm",
+        "has_dmc_true",
+        "has_dmc_missing",
+        "is_fda_reg_true",
+        "is_fda_reg_missing",
+        "has_us_site",
+        "has_biological",
+        "has_small_mol_drug",
+        "is_combination_therapy",
+        "num_exp_drugs",
+        "num_drug_bio_interventions",
+        "title_is_biosimilar",
+        "title_is_extension",
+        "title_is_adaptive",
+        "title_is_dose_finding",
+        "num_conditions",
+        "ta_oncology",
+        "ta_rare_orphan",
+        "ta_cns_neuro",
+        "ta_immunology",
+        "ta_metabolic_cardio",
+        "ta_infectious",
+        "ta_ophthalmology",
+        "ta_respiratory",
+        "ta_hematology",
+        "ta_dermatology",
+        "is_solid_tumor",
+        "is_heme_malignancy",
+        "num_primary_outcomes",
+        "log_num_secondary_outcomes",
+        "ep_overall_survival",
+        "ep_pfs_dfs_efs",
+        "ep_response_rate",
+        "ep_biomarker_surrogate",
+        "ep_safety_pk_pd",
+        "ep_symptom_pro_scale",
+        "ep_change_from_baseline",
+        "ep_time_to_event",
+        "log_primary_timeframe_months",
+        "has_primary_timeframe",
+        "log_elig_char_len",
+        "log_elig_num_lines",
+        "elig_biomarker_selected",
+        "elig_refractory_relapsed",
+        "elig_first_line",
+        "min_age_years",
+        "max_age_years",
+        "has_max_age_cap",
+        "is_pediatric_eligible",
+        "is_elderly_focused",
+        "sex_all",
+        "sex_female_only",
+        "sex_male_only",
+        "healthy_volunteers",
+        "log_sponsor_prior_p23_started",
+        "log_sponsor_prior_p23_resolved",
+        "sponsor_prior_completion_rate",
+        "log_sponsor_prior_p3_resolved",
+        "log_sponsor_prior_fda_approvals",
+        "sponsor_has_prior_fda_approval",
+        "is_big_pharma",
+        "num_collaborators",
+        "has_academic_collab",
+        "has_industry_collab",
+        "log_drug_prior_p23_started",
+        "log_drug_prior_p23_completed",
+        "drug_has_prior_completed_p23"
+      ],
+      "global_base_rate_train": 0.3524,
+      "ta_base_rates_train": {
+        "cns_neuro": 0.3403,
+        "dermatology": 0.2268,
+        "hematology": 0.3972,
+        "immunology": 0.3782,
+        "infectious": 0.469,
+        "metabolic_cardio": 0.3808,
+        "oncology": 0.3786,
+        "ophthalmology": 0.2123,
+        "other": 0.2108,
+        "rare_orphan": 0.3988,
+        "respiratory": 0.4007
+      },
+      "cell_base_rates_train": {
+        "PHASE2_PHASE3__cns_neuro": 0.1885,
+        "PHASE2_PHASE3__dermatology": 0.189,
+        "PHASE2_PHASE3__hematology": 0.3724,
+        "PHASE2_PHASE3__immunology": 0.4031,
+        "PHASE2_PHASE3__infectious": 0.3678,
+        "PHASE2_PHASE3__metabolic_cardio": 0.3353,
+        "PHASE2_PHASE3__oncology": 0.2847,
+        "PHASE2_PHASE3__ophthalmology": 0.1448,
+        "PHASE2_PHASE3__other": 0.1095,
+        "PHASE2_PHASE3__rare_orphan": 0.1953,
+        "PHASE2_PHASE3__respiratory": 0.3339,
+        "PHASE3__cns_neuro": 0.3587,
+        "PHASE3__dermatology": 0.2067,
+        "PHASE3__hematology": 0.424,
+        "PHASE3__immunology": 0.3773,
+        "PHASE3__infectious": 0.5039,
+        "PHASE3__metabolic_cardio": 0.3857,
+        "PHASE3__oncology": 0.3921,
+        "PHASE3__ophthalmology": 0.2028,
+        "PHASE3__other": 0.2179,
+        "PHASE3__rare_orphan": 0.4411,
+        "PHASE3__respiratory": 0.4175
+      },
+      "splits": {
+        "train_n": 2029,
+        "train_pos_rate": 0.3524,
+        "val_n": 152,
+        "val_pos_rate": 0.2697,
+        "test_n": 369,
+        "test_pos_rate": 0.1734
+      },
+      "metrics_oos": {
+        "base_rate_dummy": {
+          "n": 369,
+          "pos_rate": 0.1734,
+          "pred_mean": 0.3524,
+          "roc_auc": 0.5,
+          "pr_auc": 0.1734,
+          "brier": 0.1754,
+          "brier_skill_vs_base": 0.0,
+          "log_loss": 0.54,
+          "log_loss_skill_vs_base": 0.0,
+          "ece": 0.1789
+        },
+        "phase_ta_base_rate": {
+          "n": 369,
+          "pos_rate": 0.1734,
+          "pred_mean": 0.364,
+          "roc_auc": 0.6063,
+          "pr_auc": 0.2196,
+          "brier": 0.1833,
+          "brier_skill_vs_base": -0.0453,
+          "log_loss": 0.5528,
+          "log_loss_skill_vs_base": -0.0237,
+          "ece": 0.1905,
+          "roc_auc_ci95": [
+            0.5421,
+            0.6825
+          ]
+        },
+        "logreg_raw": {
+          "n": 369,
+          "pos_rate": 0.1734,
+          "pred_mean": 0.2708,
+          "roc_auc": 0.699,
+          "pr_auc": 0.3266,
+          "brier": 0.1461,
+          "brier_skill_vs_base": 0.1672,
+          "log_loss": 0.4582,
+          "log_loss_skill_vs_base": 0.1515,
+          "ece": 0.0973,
+          "roc_auc_ci95": [
+            0.6184,
+            0.7657
+          ]
+        },
+        "logreg_calibrated": {
+          "n": 369,
+          "pos_rate": 0.1734,
+          "pred_mean": 0.2646,
+          "roc_auc": 0.699,
+          "pr_auc": 0.3266,
+          "brier": 0.142,
+          "brier_skill_vs_base": 0.1901,
+          "log_loss": 0.452,
+          "log_loss_skill_vs_base": 0.1629,
+          "ece": 0.0912,
+          "roc_auc_ci95": [
+            0.6184,
+            0.7657
+          ]
+        },
+        "hgb_raw": {
+          "n": 369,
+          "pos_rate": 0.1734,
+          "pred_mean": 0.2671,
+          "roc_auc": 0.6557,
+          "pr_auc": 0.2556,
+          "brier": 0.1547,
+          "brier_skill_vs_base": 0.1179,
+          "log_loss": 0.4784,
+          "log_loss_skill_vs_base": 0.114,
+          "ece": 0.1034,
+          "roc_auc_ci95": [
+            0.5843,
+            0.7274
+          ]
+        },
+        "hgb_calibrated_sigmoid": {
+          "n": 369,
+          "pos_rate": 0.1734,
+          "pred_mean": 0.2615,
+          "roc_auc": 0.6557,
+          "pr_auc": 0.2556,
+          "brier": 0.1487,
+          "brier_skill_vs_base": 0.152,
+          "log_loss": 0.4675,
+          "log_loss_skill_vs_base": 0.1342,
+          "ece": 0.093,
+          "roc_auc_ci95": [
+            0.5843,
+            0.7274
+          ]
+        },
+        "hgb_calibrated_isotonic": {
+          "n": 369,
+          "pos_rate": 0.1734,
+          "pred_mean": 0.2689,
+          "roc_auc": 0.6323,
+          "pr_auc": 0.2262,
+          "brier": 0.1615,
+          "brier_skill_vs_base": 0.079,
+          "log_loss": 0.5204,
+          "log_loss_skill_vs_base": 0.0363,
+          "ece": 0.1036,
+          "roc_auc_ci95": [
+            0.562,
+            0.7009
+          ]
+        },
+        "blend_calibrated_sigmoid": {
+          "n": 369,
+          "pos_rate": 0.1734,
+          "pred_mean": 0.2616,
+          "roc_auc": 0.6746,
+          "pr_auc": 0.278,
+          "brier": 0.1455,
+          "brier_skill_vs_base": 0.1705,
+          "log_loss": 0.4593,
+          "log_loss_skill_vs_base": 0.1494,
+          "ece": 0.0882,
+          "roc_auc_ci95": [
+            0.5973,
+            0.7463
+          ]
+        }
+      },
+      "calibration_quintiles": [
+        {
+          "bin": 1,
+          "range": "0.048-0.138",
+          "n": 74,
+          "pred_mean": 0.1091,
+          "obs_rate": 0.0676,
+          "diff": -0.0415
+        },
+        {
+          "bin": 2,
+          "range": "0.138-0.213",
+          "n": 74,
+          "pred_mean": 0.1748,
+          "obs_rate": 0.0811,
+          "diff": -0.0937
+        },
+        {
+          "bin": 3,
+          "range": "0.213-0.278",
+          "n": 73,
+          "pred_mean": 0.2479,
+          "obs_rate": 0.1781,
+          "diff": -0.0698
+        },
+        {
+          "bin": 4,
+          "range": "0.279-0.370",
+          "n": 74,
+          "pred_mean": 0.3202,
+          "obs_rate": 0.2568,
+          "diff": -0.0634
+        },
+        {
+          "bin": 5,
+          "range": "0.372-0.640",
+          "n": 74,
+          "pred_mean": 0.456,
+          "obs_rate": 0.2838,
+          "diff": -0.1722
+        }
+      ],
+      "calibration_deciles": [],
+      "top_permutation_importances": [
+        {
+          "feature": "log_drug_prior_p23_started",
+          "auc_drop_mean": 0.04257,
+          "auc_drop_std": 0.01568
+        },
+        {
+          "feature": "is_phase3",
+          "auc_drop_mean": 0.0205,
+          "auc_drop_std": 0.00612
+        },
+        {
+          "feature": "ep_pfs_dfs_efs",
+          "auc_drop_mean": 0.01466,
+          "auc_drop_std": 0.00558
+        },
+        {
+          "feature": "ta_rare_orphan",
+          "auc_drop_mean": 0.01223,
+          "auc_drop_std": 0.0024
+        },
+        {
+          "feature": "log_primary_timeframe_months",
+          "auc_drop_mean": 0.00666,
+          "auc_drop_std": 0.00444
+        },
+        {
+          "feature": "healthy_volunteers",
+          "auc_drop_mean": 0.00371,
+          "auc_drop_std": 0.00186
+        },
+        {
+          "feature": "drug_has_prior_completed_p23",
+          "auc_drop_mean": 0.00369,
+          "auc_drop_std": 0.00228
+        },
+        {
+          "feature": "has_small_mol_drug",
+          "auc_drop_mean": 0.00333,
+          "auc_drop_std": 0.00266
+        },
+        {
+          "feature": "log_sponsor_prior_p23_started",
+          "auc_drop_mean": 0.00311,
+          "auc_drop_std": 0.00271
+        },
+        {
+          "feature": "num_exp_drugs",
+          "auc_drop_mean": 0.00281,
+          "auc_drop_std": 0.00096
+        },
+        {
+          "feature": "num_collaborators",
+          "auc_drop_mean": 0.00232,
+          "auc_drop_std": 0.00235
+        },
+        {
+          "feature": "ta_dermatology",
+          "auc_drop_mean": 0.00213,
+          "auc_drop_std": 0.00148
+        },
+        {
+          "feature": "is_phase2_phase3",
+          "auc_drop_mean": 0.00196,
+          "auc_drop_std": 0.00202
+        },
+        {
+          "feature": "is_randomized",
+          "auc_drop_mean": 0.00181,
+          "auc_drop_std": 0.00118
+        },
+        {
+          "feature": "log_drug_prior_p23_completed",
+          "auc_drop_mean": 0.00167,
+          "auc_drop_std": 0.00336
+        },
+        {
+          "feature": "is_open_label",
+          "auc_drop_mean": 0.00158,
+          "auc_drop_std": 0.0008
+        },
+        {
+          "feature": "elig_refractory_relapsed",
+          "auc_drop_mean": 0.00125,
+          "auc_drop_std": 0.00078
+        },
+        {
+          "feature": "ep_time_to_event",
+          "auc_drop_mean": 0.0012,
+          "auc_drop_std": 0.00248
+        }
+      ],
+      "therapeutic_area_breakdown": [
+        {
+          "therapeutic_area": "infectious",
+          "n": 83,
+          "obs_rate": 0.0723,
+          "pred_mean": 0.2316,
+          "roc_auc": 0.8355,
+          "brier": 0.0852,
+          "bss_vs_global_base": 0.4142
+        },
+        {
+          "therapeutic_area": "cns_neuro",
+          "n": 58,
+          "obs_rate": 0.069,
+          "pred_mean": 0.2678,
+          "roc_auc": 0.4676,
+          "brier": 0.1206,
+          "bss_vs_global_base": 0.1657
+        },
+        {
+          "therapeutic_area": "rare_orphan",
+          "n": 50,
+          "obs_rate": 0.32,
+          "pred_mean": 0.2738,
+          "roc_auc": 0.7022,
+          "brier": 0.204,
+          "bss_vs_global_base": 0.0668
+        },
+        {
+          "therapeutic_area": "oncology",
+          "n": 49,
+          "obs_rate": 0.3265,
+          "pred_mean": 0.3489,
+          "roc_auc": 0.6212,
+          "brier": 0.2158,
+          "bss_vs_global_base": 0.0216
+        },
+        {
+          "therapeutic_area": "other",
+          "n": 35,
+          "obs_rate": 0.1429,
+          "pred_mean": 0.2249,
+          "roc_auc": 0.76,
+          "brier": 0.1212,
+          "bss_vs_global_base": 0.2716
+        },
+        {
+          "therapeutic_area": "metabolic_cardio",
+          "n": 28,
+          "obs_rate": 0.0714,
+          "pred_mean": 0.2279,
+          "roc_auc": 0.8077,
+          "brier": 0.0872,
+          "bss_vs_global_base": 0.4001
+        },
+        {
+          "therapeutic_area": "immunology",
+          "n": 27,
+          "obs_rate": 0.2222,
+          "pred_mean": 0.2911,
+          "roc_auc": 0.7698,
+          "brier": 0.1513,
+          "bss_vs_global_base": 0.2029
+        },
+        {
+          "therapeutic_area": "ophthalmology",
+          "n": 19,
+          "obs_rate": 0.1579,
+          "pred_mean": 0.2271,
+          "roc_auc": 0.4583,
+          "brier": 0.1589,
+          "bss_vs_global_base": 0.0694
+        },
+        {
+          "therapeutic_area": "respiratory",
+          "n": 15,
+          "obs_rate": 0.3333,
+          "pred_mean": 0.2231,
+          "roc_auc": 0.32,
+          "brier": 0.286,
+          "bss_vs_global_base": -0.2847
+        }
+      ]
+    },
+    "target_b2_unique_drug_program_fda_5y": {
+      "task_name": "target_b2_unique_drug_program_fda_5y",
+      "champion_name": "calibrated_blend_sigmoid",
+      "hgb_config": {
+        "max_depth": 3,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 20,
+        "l2_regularization": 2.0,
+        "learning_rate": 0.04,
+        "max_iter": 200
+      },
+      "blend_hgb_weight": 0.5,
+      "feature_names": [
+        "is_phase3",
+        "is_phase2_phase3",
+        "is_randomized",
+        "is_non_randomized",
+        "model_parallel",
+        "model_single_group",
+        "model_crossover",
+        "masking_level",
+        "is_open_label",
+        "is_double_plus_blind",
+        "purpose_treatment",
+        "purpose_prevention",
+        "num_arms",
+        "num_exp_arms",
+        "has_placebo_arm",
+        "has_active_comparator_arm",
+        "is_single_arm",
+        "has_dmc_true",
+        "has_dmc_missing",
+        "is_fda_reg_true",
+        "is_fda_reg_missing",
+        "has_us_site",
+        "has_biological",
+        "has_small_mol_drug",
+        "is_combination_therapy",
+        "num_exp_drugs",
+        "num_drug_bio_interventions",
+        "title_is_biosimilar",
+        "title_is_extension",
+        "title_is_adaptive",
+        "title_is_dose_finding",
+        "num_conditions",
+        "ta_oncology",
+        "ta_rare_orphan",
+        "ta_cns_neuro",
+        "ta_immunology",
+        "ta_metabolic_cardio",
+        "ta_infectious",
+        "ta_ophthalmology",
+        "ta_respiratory",
+        "ta_hematology",
+        "ta_dermatology",
+        "is_solid_tumor",
+        "is_heme_malignancy",
+        "num_primary_outcomes",
+        "log_num_secondary_outcomes",
+        "ep_overall_survival",
+        "ep_pfs_dfs_efs",
+        "ep_response_rate",
+        "ep_biomarker_surrogate",
+        "ep_safety_pk_pd",
+        "ep_symptom_pro_scale",
+        "ep_change_from_baseline",
+        "ep_time_to_event",
+        "log_primary_timeframe_months",
+        "has_primary_timeframe",
+        "log_elig_char_len",
+        "log_elig_num_lines",
+        "elig_biomarker_selected",
+        "elig_refractory_relapsed",
+        "elig_first_line",
+        "min_age_years",
+        "max_age_years",
+        "has_max_age_cap",
+        "is_pediatric_eligible",
+        "is_elderly_focused",
+        "sex_all",
+        "sex_female_only",
+        "sex_male_only",
+        "healthy_volunteers",
+        "log_sponsor_prior_p23_started",
+        "log_sponsor_prior_p23_resolved",
+        "sponsor_prior_completion_rate",
+        "log_sponsor_prior_p3_resolved",
+        "log_sponsor_prior_fda_approvals",
+        "sponsor_has_prior_fda_approval",
+        "is_big_pharma",
+        "num_collaborators",
+        "has_academic_collab",
+        "has_industry_collab",
+        "log_drug_prior_p23_started",
+        "log_drug_prior_p23_completed",
+        "drug_has_prior_completed_p23"
+      ],
+      "global_base_rate_train": 0.221,
+      "ta_base_rates_train": {
+        "cns_neuro": 0.1762,
+        "dermatology": 0.1579,
+        "hematology": 0.3327,
+        "immunology": 0.1888,
+        "infectious": 0.3331,
+        "metabolic_cardio": 0.1993,
+        "oncology": 0.2984,
+        "ophthalmology": 0.1181,
+        "other": 0.1643,
+        "rare_orphan": 0.235,
+        "respiratory": 0.2063
+      },
+      "cell_base_rates_train": {
+        "PHASE2_PHASE3__cns_neuro": 0.0778,
+        "PHASE2_PHASE3__dermatology": 0.1393,
+        "PHASE2_PHASE3__hematology": 0.3119,
+        "PHASE2_PHASE3__immunology": 0.2196,
+        "PHASE2_PHASE3__infectious": 0.3635,
+        "PHASE2_PHASE3__metabolic_cardio": 0.21,
+        "PHASE2_PHASE3__oncology": 0.2412,
+        "PHASE2_PHASE3__ophthalmology": 0.0805,
+        "PHASE2_PHASE3__other": 0.0795,
+        "PHASE2_PHASE3__rare_orphan": 0.0979,
+        "PHASE2_PHASE3__respiratory": 0.182,
+        "PHASE3__cns_neuro": 0.1937,
+        "PHASE3__dermatology": 0.1413,
+        "PHASE3__hematology": 0.3997,
+        "PHASE3__immunology": 0.1759,
+        "PHASE3__infectious": 0.3452,
+        "PHASE3__metabolic_cardio": 0.195,
+        "PHASE3__oncology": 0.3161,
+        "PHASE3__ophthalmology": 0.0992,
+        "PHASE3__other": 0.1778,
+        "PHASE3__rare_orphan": 0.2762,
+        "PHASE3__respiratory": 0.2103
+      },
+      "splits": {
+        "train_n": 964,
+        "train_pos_rate": 0.221,
+        "val_n": 122,
+        "val_pos_rate": 0.2541,
+        "test_n": 275,
+        "test_pos_rate": 0.1527
+      },
+      "metrics_oos": {
+        "base_rate_dummy": {
+          "n": 275,
+          "pos_rate": 0.1527,
+          "pred_mean": 0.221,
+          "roc_auc": 0.5,
+          "pr_auc": 0.1527,
+          "brier": 0.1341,
+          "brier_skill_vs_base": 0.0,
+          "log_loss": 0.4421,
+          "log_loss_skill_vs_base": 0.0,
+          "ece": 0.0682
+        },
+        "phase_ta_base_rate": {
+          "n": 275,
+          "pos_rate": 0.1527,
+          "pred_mean": 0.2447,
+          "roc_auc": 0.5089,
+          "pr_auc": 0.1637,
+          "brier": 0.1428,
+          "brier_skill_vs_base": -0.0649,
+          "log_loss": 0.4587,
+          "log_loss_skill_vs_base": -0.0375,
+          "ece": 0.1261,
+          "roc_auc_ci95": [
+            0.418,
+            0.588
+          ]
+        },
+        "logreg_raw": {
+          "n": 275,
+          "pos_rate": 0.1527,
+          "pred_mean": 0.2122,
+          "roc_auc": 0.7114,
+          "pr_auc": 0.3145,
+          "brier": 0.1255,
+          "brier_skill_vs_base": 0.0641,
+          "log_loss": 0.4074,
+          "log_loss_skill_vs_base": 0.0785,
+          "ece": 0.0594,
+          "roc_auc_ci95": [
+            0.6313,
+            0.7923
+          ]
+        },
+        "logreg_calibrated": {
+          "n": 275,
+          "pos_rate": 0.1527,
+          "pred_mean": 0.2494,
+          "roc_auc": 0.7114,
+          "pr_auc": 0.3145,
+          "brier": 0.1295,
+          "brier_skill_vs_base": 0.0341,
+          "log_loss": 0.4239,
+          "log_loss_skill_vs_base": 0.0413,
+          "ece": 0.0967,
+          "roc_auc_ci95": [
+            0.6313,
+            0.7923
+          ]
+        },
+        "hgb_raw": {
+          "n": 275,
+          "pos_rate": 0.1527,
+          "pred_mean": 0.2056,
+          "roc_auc": 0.6912,
+          "pr_auc": 0.2701,
+          "brier": 0.1303,
+          "brier_skill_vs_base": 0.028,
+          "log_loss": 0.419,
+          "log_loss_skill_vs_base": 0.0523,
+          "ece": 0.0629,
+          "roc_auc_ci95": [
+            0.5989,
+            0.7728
+          ]
+        },
+        "hgb_calibrated_sigmoid": {
+          "n": 275,
+          "pos_rate": 0.1527,
+          "pred_mean": 0.2521,
+          "roc_auc": 0.6912,
+          "pr_auc": 0.2701,
+          "brier": 0.1351,
+          "brier_skill_vs_base": -0.0078,
+          "log_loss": 0.4343,
+          "log_loss_skill_vs_base": 0.0178,
+          "ece": 0.0993,
+          "roc_auc_ci95": [
+            0.5989,
+            0.7728
+          ]
+        },
+        "hgb_calibrated_isotonic": {
+          "n": 275,
+          "pos_rate": 0.1527,
+          "pred_mean": 0.2481,
+          "roc_auc": 0.6883,
+          "pr_auc": 0.2523,
+          "brier": 0.1367,
+          "brier_skill_vs_base": -0.0199,
+          "log_loss": 0.4373,
+          "log_loss_skill_vs_base": 0.011,
+          "ece": 0.1017,
+          "roc_auc_ci95": [
+            0.6024,
+            0.7698
+          ]
+        },
+        "blend_calibrated_sigmoid": {
+          "n": 275,
+          "pos_rate": 0.1527,
+          "pred_mean": 0.2489,
+          "roc_auc": 0.7102,
+          "pr_auc": 0.2998,
+          "brier": 0.1306,
+          "brier_skill_vs_base": 0.0261,
+          "log_loss": 0.4241,
+          "log_loss_skill_vs_base": 0.0408,
+          "ece": 0.0961,
+          "roc_auc_ci95": [
+            0.627,
+            0.7889
+          ]
+        }
+      },
+      "calibration_quintiles": [
+        {
+          "bin": 1,
+          "range": "0.040-0.132",
+          "n": 55,
+          "pred_mean": 0.0981,
+          "obs_rate": 0.0182,
+          "diff": -0.0799
+        },
+        {
+          "bin": 2,
+          "range": "0.132-0.195",
+          "n": 55,
+          "pred_mean": 0.1611,
+          "obs_rate": 0.1091,
+          "diff": -0.052
+        },
+        {
+          "bin": 3,
+          "range": "0.196-0.266",
+          "n": 55,
+          "pred_mean": 0.2284,
+          "obs_rate": 0.1273,
+          "diff": -0.1012
+        },
+        {
+          "bin": 4,
+          "range": "0.270-0.351",
+          "n": 55,
+          "pred_mean": 0.3076,
+          "obs_rate": 0.1636,
+          "diff": -0.1439
+        },
+        {
+          "bin": 5,
+          "range": "0.352-0.646",
+          "n": 55,
+          "pred_mean": 0.4491,
+          "obs_rate": 0.3455,
+          "diff": -0.1037
+        }
+      ],
+      "calibration_deciles": [],
+      "top_permutation_importances": [
+        {
+          "feature": "log_drug_prior_p23_started",
+          "auc_drop_mean": 0.09822,
+          "auc_drop_std": 0.02144
+        },
+        {
+          "feature": "is_phase3",
+          "auc_drop_mean": 0.02281,
+          "auc_drop_std": 0.01395
+        },
+        {
+          "feature": "has_small_mol_drug",
+          "auc_drop_mean": 0.01872,
+          "auc_drop_std": 0.00945
+        },
+        {
+          "feature": "drug_has_prior_completed_p23",
+          "auc_drop_mean": 0.01559,
+          "auc_drop_std": 0.00616
+        },
+        {
+          "feature": "healthy_volunteers",
+          "auc_drop_mean": 0.00905,
+          "auc_drop_std": 0.00305
+        },
+        {
+          "feature": "ep_pfs_dfs_efs",
+          "auc_drop_mean": 0.00862,
+          "auc_drop_std": 0.00575
+        },
+        {
+          "feature": "log_primary_timeframe_months",
+          "auc_drop_mean": 0.00846,
+          "auc_drop_std": 0.0017
+        },
+        {
+          "feature": "log_sponsor_prior_p23_resolved",
+          "auc_drop_mean": 0.00738,
+          "auc_drop_std": 0.00337
+        },
+        {
+          "feature": "log_num_secondary_outcomes",
+          "auc_drop_mean": 0.00717,
+          "auc_drop_std": 0.01442
+        },
+        {
+          "feature": "log_drug_prior_p23_completed",
+          "auc_drop_mean": 0.00585,
+          "auc_drop_std": 0.00802
+        },
+        {
+          "feature": "elig_refractory_relapsed",
+          "auc_drop_mean": 0.00533,
+          "auc_drop_std": 0.00142
+        },
+        {
+          "feature": "is_phase2_phase3",
+          "auc_drop_mean": 0.00511,
+          "auc_drop_std": 0.0042
+        },
+        {
+          "feature": "is_open_label",
+          "auc_drop_mean": 0.00462,
+          "auc_drop_std": 0.00113
+        },
+        {
+          "feature": "ep_change_from_baseline",
+          "auc_drop_mean": 0.00392,
+          "auc_drop_std": 0.00162
+        },
+        {
+          "feature": "has_biological",
+          "auc_drop_mean": 0.00337,
+          "auc_drop_std": 0.00599
+        },
+        {
+          "feature": "num_exp_drugs",
+          "auc_drop_mean": 0.00319,
+          "auc_drop_std": 0.001
+        },
+        {
+          "feature": "has_academic_collab",
+          "auc_drop_mean": 0.00309,
+          "auc_drop_std": 0.00559
+        },
+        {
+          "feature": "log_elig_char_len",
+          "auc_drop_mean": 0.00276,
+          "auc_drop_std": 0.00529
+        }
+      ],
+      "therapeutic_area_breakdown": [
+        {
+          "therapeutic_area": "infectious",
+          "n": 66,
+          "obs_rate": 0.0303,
+          "pred_mean": 0.2252,
+          "roc_auc": 0.6953,
+          "brier": 0.0757,
+          "bss_vs_global_base": -0.1523
+        },
+        {
+          "therapeutic_area": "oncology",
+          "n": 39,
+          "obs_rate": 0.3333,
+          "pred_mean": 0.3516,
+          "roc_auc": 0.6213,
+          "brier": 0.2175,
+          "bss_vs_global_base": 0.0739
+        },
+        {
+          "therapeutic_area": "rare_orphan",
+          "n": 38,
+          "obs_rate": 0.3421,
+          "pred_mean": 0.2775,
+          "roc_auc": 0.7046,
+          "brier": 0.2094,
+          "bss_vs_global_base": 0.1267
+        },
+        {
+          "therapeutic_area": "cns_neuro",
+          "n": 35,
+          "obs_rate": 0.0857,
+          "pred_mean": 0.2131,
+          "roc_auc": 0.6458,
+          "brier": 0.0976,
+          "bss_vs_global_base": -0.0099
+        },
+        {
+          "therapeutic_area": "other",
+          "n": 28,
+          "obs_rate": 0.1071,
+          "pred_mean": 0.207,
+          "roc_auc": 0.8,
+          "brier": 0.0929,
+          "bss_vs_global_base": 0.1449
+        },
+        {
+          "therapeutic_area": "metabolic_cardio",
+          "n": 21,
+          "obs_rate": 0.0,
+          "pred_mean": 0.2121,
+          "roc_auc": null,
+          "brier": 0.0591,
+          "bss_vs_global_base": -0.2102
+        },
+        {
+          "therapeutic_area": "immunology",
+          "n": 19,
+          "obs_rate": 0.2105,
+          "pred_mean": 0.2836,
+          "roc_auc": 0.7333,
+          "brier": 0.1502,
+          "bss_vs_global_base": 0.0967
+        },
+        {
+          "therapeutic_area": "ophthalmology",
+          "n": 16,
+          "obs_rate": 0.125,
+          "pred_mean": 0.1954,
+          "roc_auc": 0.3929,
+          "brier": 0.1303,
+          "bss_vs_global_base": -0.0985
+        }
+      ]
+    },
+    "target_b3_completed_p3_pending_fda_3y": {
+      "task_name": "target_b3_completed_p3_pending_fda_3y",
+      "champion_name": "calibrated_blend_sigmoid",
+      "hgb_config": {
+        "max_depth": 3,
+        "max_leaf_nodes": 12,
+        "min_samples_leaf": 30,
+        "l2_regularization": 5.0,
+        "learning_rate": 0.03,
+        "max_iter": 220
+      },
+      "blend_hgb_weight": 0.5,
+      "feature_names": [
+        "is_phase3",
+        "is_phase2_phase3",
+        "is_randomized",
+        "is_non_randomized",
+        "model_parallel",
+        "model_single_group",
+        "model_crossover",
+        "masking_level",
+        "is_open_label",
+        "is_double_plus_blind",
+        "purpose_treatment",
+        "purpose_prevention",
+        "num_arms",
+        "num_exp_arms",
+        "has_placebo_arm",
+        "has_active_comparator_arm",
+        "is_single_arm",
+        "has_dmc_true",
+        "has_dmc_missing",
+        "is_fda_reg_true",
+        "is_fda_reg_missing",
+        "has_us_site",
+        "has_biological",
+        "has_small_mol_drug",
+        "is_combination_therapy",
+        "num_exp_drugs",
+        "num_drug_bio_interventions",
+        "title_is_biosimilar",
+        "title_is_extension",
+        "title_is_adaptive",
+        "title_is_dose_finding",
+        "num_conditions",
+        "ta_oncology",
+        "ta_rare_orphan",
+        "ta_cns_neuro",
+        "ta_immunology",
+        "ta_metabolic_cardio",
+        "ta_infectious",
+        "ta_ophthalmology",
+        "ta_respiratory",
+        "ta_hematology",
+        "ta_dermatology",
+        "is_solid_tumor",
+        "is_heme_malignancy",
+        "num_primary_outcomes",
+        "log_num_secondary_outcomes",
+        "ep_overall_survival",
+        "ep_pfs_dfs_efs",
+        "ep_response_rate",
+        "ep_biomarker_surrogate",
+        "ep_safety_pk_pd",
+        "ep_symptom_pro_scale",
+        "ep_change_from_baseline",
+        "ep_time_to_event",
+        "log_primary_timeframe_months",
+        "has_primary_timeframe",
+        "log_elig_char_len",
+        "log_elig_num_lines",
+        "elig_biomarker_selected",
+        "elig_refractory_relapsed",
+        "elig_first_line",
+        "min_age_years",
+        "max_age_years",
+        "has_max_age_cap",
+        "is_pediatric_eligible",
+        "is_elderly_focused",
+        "sex_all",
+        "sex_female_only",
+        "sex_male_only",
+        "healthy_volunteers",
+        "log_sponsor_prior_p23_started",
+        "log_sponsor_prior_p23_resolved",
+        "sponsor_prior_completion_rate",
+        "log_sponsor_prior_p3_resolved",
+        "log_sponsor_prior_fda_approvals",
+        "sponsor_has_prior_fda_approval",
+        "is_big_pharma",
+        "num_collaborators",
+        "has_academic_collab",
+        "has_industry_collab",
+        "log_drug_prior_p23_started",
+        "log_drug_prior_p23_completed",
+        "drug_has_prior_completed_p23",
+        "log_completed_enrollment",
+        "log_completed_locations",
+        "log_completed_countries"
+      ],
+      "global_base_rate_train": 0.3026,
+      "ta_base_rates_train": {
+        "cns_neuro": 0.3183,
+        "dermatology": 0.2418,
+        "hematology": 0.2693,
+        "immunology": 0.2973,
+        "infectious": 0.3657,
+        "metabolic_cardio": 0.3667,
+        "oncology": 0.2957,
+        "ophthalmology": 0.2056,
+        "other": 0.1997,
+        "rare_orphan": 0.3596,
+        "respiratory": 0.2776
+      },
+      "cell_base_rates_train": {
+        "PHASE2_PHASE3__cns_neuro": 0.2437,
+        "PHASE2_PHASE3__dermatology": 0.2133,
+        "PHASE2_PHASE3__immunology": 0.223,
+        "PHASE2_PHASE3__infectious": 0.2887,
+        "PHASE2_PHASE3__metabolic_cardio": 0.325,
+        "PHASE2_PHASE3__oncology": 0.2464,
+        "PHASE2_PHASE3__ophthalmology": 0.1468,
+        "PHASE2_PHASE3__other": 0.0908,
+        "PHASE2_PHASE3__rare_orphan": 0.2544,
+        "PHASE2_PHASE3__respiratory": 0.2192,
+        "PHASE3__cns_neuro": 0.3281,
+        "PHASE3__dermatology": 0.2338,
+        "PHASE3__hematology": 0.2514,
+        "PHASE3__immunology": 0.3058,
+        "PHASE3__infectious": 0.3848,
+        "PHASE3__metabolic_cardio": 0.3745,
+        "PHASE3__oncology": 0.3009,
+        "PHASE3__ophthalmology": 0.2015,
+        "PHASE3__other": 0.21,
+        "PHASE3__rare_orphan": 0.3901,
+        "PHASE3__respiratory": 0.2846
+      },
+      "splits": {
+        "train_n": 1477,
+        "train_pos_rate": 0.3026,
+        "val_n": 291,
+        "val_pos_rate": 0.299,
+        "test_n": 213,
+        "test_pos_rate": 0.1596
+      },
+      "metrics_oos": {
+        "base_rate_dummy": {
+          "n": 213,
+          "pos_rate": 0.1596,
+          "pred_mean": 0.3026,
+          "roc_auc": 0.5,
+          "pr_auc": 0.1596,
+          "brier": 0.1546,
+          "brier_skill_vs_base": 0.0,
+          "log_loss": 0.4937,
+          "log_loss_skill_vs_base": 0.0,
+          "ece": 0.143
+        },
+        "phase_ta_base_rate": {
+          "n": 213,
+          "pos_rate": 0.1596,
+          "pred_mean": 0.3041,
+          "roc_auc": 0.5494,
+          "pr_auc": 0.1891,
+          "brier": 0.1563,
+          "brier_skill_vs_base": -0.011,
+          "log_loss": 0.4942,
+          "log_loss_skill_vs_base": -0.0009,
+          "ece": 0.1445,
+          "roc_auc_ci95": [
+            0.4461,
+            0.6628
+          ]
+        },
+        "logreg_raw": {
+          "n": 213,
+          "pos_rate": 0.1596,
+          "pred_mean": 0.2547,
+          "roc_auc": 0.8025,
+          "pr_auc": 0.3289,
+          "brier": 0.1273,
+          "brier_skill_vs_base": 0.1767,
+          "log_loss": 0.4058,
+          "log_loss_skill_vs_base": 0.178,
+          "ece": 0.0951,
+          "roc_auc_ci95": [
+            0.7436,
+            0.8587
+          ]
+        },
+        "logreg_calibrated": {
+          "n": 213,
+          "pos_rate": 0.1596,
+          "pred_mean": 0.2908,
+          "roc_auc": 0.8025,
+          "pr_auc": 0.3289,
+          "brier": 0.1366,
+          "brier_skill_vs_base": 0.1166,
+          "log_loss": 0.4266,
+          "log_loss_skill_vs_base": 0.1359,
+          "ece": 0.1311,
+          "roc_auc_ci95": [
+            0.7436,
+            0.8587
+          ]
+        },
+        "hgb_raw": {
+          "n": 213,
+          "pos_rate": 0.1596,
+          "pred_mean": 0.2624,
+          "roc_auc": 0.8102,
+          "pr_auc": 0.3509,
+          "brier": 0.1245,
+          "brier_skill_vs_base": 0.1946,
+          "log_loss": 0.3975,
+          "log_loss_skill_vs_base": 0.1949,
+          "ece": 0.1028,
+          "roc_auc_ci95": [
+            0.7553,
+            0.8675
+          ]
+        },
+        "hgb_calibrated_sigmoid": {
+          "n": 213,
+          "pos_rate": 0.1596,
+          "pred_mean": 0.2889,
+          "roc_auc": 0.8102,
+          "pr_auc": 0.3509,
+          "brier": 0.1306,
+          "brier_skill_vs_base": 0.1549,
+          "log_loss": 0.4144,
+          "log_loss_skill_vs_base": 0.1606,
+          "ece": 0.1293,
+          "roc_auc_ci95": [
+            0.7553,
+            0.8675
+          ]
+        },
+        "hgb_calibrated_isotonic": {
+          "n": 213,
+          "pos_rate": 0.1596,
+          "pred_mean": 0.275,
+          "roc_auc": 0.7942,
+          "pr_auc": 0.3206,
+          "brier": 0.1247,
+          "brier_skill_vs_base": 0.1932,
+          "log_loss": 0.3875,
+          "log_loss_skill_vs_base": 0.2152,
+          "ece": 0.1204,
+          "roc_auc_ci95": [
+            0.7323,
+            0.8551
+          ]
+        },
+        "blend_calibrated_sigmoid": {
+          "n": 213,
+          "pos_rate": 0.1596,
+          "pred_mean": 0.289,
+          "roc_auc": 0.8137,
+          "pr_auc": 0.3564,
+          "brier": 0.1309,
+          "brier_skill_vs_base": 0.1531,
+          "log_loss": 0.4111,
+          "log_loss_skill_vs_base": 0.1674,
+          "ece": 0.1324,
+          "roc_auc_ci95": [
+            0.7507,
+            0.8698
+          ]
+        }
+      },
+      "calibration_quintiles": [
+        {
+          "bin": 1,
+          "range": "0.034-0.113",
+          "n": 43,
+          "pred_mean": 0.0773,
+          "obs_rate": 0.0,
+          "diff": -0.0773
+        },
+        {
+          "bin": 2,
+          "range": "0.114-0.193",
+          "n": 42,
+          "pred_mean": 0.1499,
+          "obs_rate": 0.0,
+          "diff": -0.1499
+        },
+        {
+          "bin": 3,
+          "range": "0.195-0.334",
+          "n": 43,
+          "pred_mean": 0.2674,
+          "obs_rate": 0.093,
+          "diff": -0.1744
+        },
+        {
+          "bin": 4,
+          "range": "0.337-0.453",
+          "n": 42,
+          "pred_mean": 0.397,
+          "obs_rate": 0.4048,
+          "diff": 0.0078
+        },
+        {
+          "bin": 5,
+          "range": "0.455-0.823",
+          "n": 43,
+          "pred_mean": 0.5527,
+          "obs_rate": 0.3023,
+          "diff": -0.2503
+        }
+      ],
+      "calibration_deciles": [],
+      "top_permutation_importances": [
+        {
+          "feature": "log_drug_prior_p23_started",
+          "auc_drop_mean": 0.06132,
+          "auc_drop_std": 0.02959
+        },
+        {
+          "feature": "log_sponsor_prior_fda_approvals",
+          "auc_drop_mean": 0.01942,
+          "auc_drop_std": 0.0062
+        },
+        {
+          "feature": "log_completed_locations",
+          "auc_drop_mean": 0.01775,
+          "auc_drop_std": 0.00957
+        },
+        {
+          "feature": "healthy_volunteers",
+          "auc_drop_mean": 0.01255,
+          "auc_drop_std": 0.00455
+        },
+        {
+          "feature": "ta_rare_orphan",
+          "auc_drop_mean": 0.01222,
+          "auc_drop_std": 0.00721
+        },
+        {
+          "feature": "is_phase3",
+          "auc_drop_mean": 0.01137,
+          "auc_drop_std": 0.00617
+        },
+        {
+          "feature": "sex_male_only",
+          "auc_drop_mean": 0.01081,
+          "auc_drop_std": 0.00688
+        },
+        {
+          "feature": "log_primary_timeframe_months",
+          "auc_drop_mean": 0.00956,
+          "auc_drop_std": 0.00597
+        },
+        {
+          "feature": "has_small_mol_drug",
+          "auc_drop_mean": 0.00677,
+          "auc_drop_std": 0.0122
+        },
+        {
+          "feature": "sponsor_has_prior_fda_approval",
+          "auc_drop_mean": 0.00493,
+          "auc_drop_std": 0.00364
+        },
+        {
+          "feature": "ep_pfs_dfs_efs",
+          "auc_drop_mean": 0.00453,
+          "auc_drop_std": 0.00607
+        },
+        {
+          "feature": "has_primary_timeframe",
+          "auc_drop_mean": 0.00391,
+          "auc_drop_std": 0.0016
+        },
+        {
+          "feature": "title_is_extension",
+          "auc_drop_mean": 0.00381,
+          "auc_drop_std": 0.00206
+        },
+        {
+          "feature": "elig_first_line",
+          "auc_drop_mean": 0.00329,
+          "auc_drop_std": 0.00318
+        },
+        {
+          "feature": "max_age_years",
+          "auc_drop_mean": 0.00306,
+          "auc_drop_std": 0.00319
+        },
+        {
+          "feature": "has_academic_collab",
+          "auc_drop_mean": 0.00266,
+          "auc_drop_std": 0.00232
+        },
+        {
+          "feature": "ta_immunology",
+          "auc_drop_mean": 0.0022,
+          "auc_drop_std": 0.00248
+        },
+        {
+          "feature": "num_exp_drugs",
+          "auc_drop_mean": 0.002,
+          "auc_drop_std": 0.00279
+        }
+      ],
+      "therapeutic_area_breakdown": [
+        {
+          "therapeutic_area": "cns_neuro",
+          "n": 31,
+          "obs_rate": 0.1613,
+          "pred_mean": 0.3187,
+          "roc_auc": 0.7231,
+          "brier": 0.1624,
+          "bss_vs_global_base": -0.0462
+        },
+        {
+          "therapeutic_area": "other",
+          "n": 29,
+          "obs_rate": 0.2069,
+          "pred_mean": 0.2565,
+          "roc_auc": 0.913,
+          "brier": 0.1198,
+          "bss_vs_global_base": 0.3087
+        },
+        {
+          "therapeutic_area": "metabolic_cardio",
+          "n": 27,
+          "obs_rate": 0.1481,
+          "pred_mean": 0.266,
+          "roc_auc": 0.8261,
+          "brier": 0.1194,
+          "bss_vs_global_base": 0.2043
+        },
+        {
+          "therapeutic_area": "rare_orphan",
+          "n": 27,
+          "obs_rate": 0.2222,
+          "pred_mean": 0.3479,
+          "roc_auc": 0.8254,
+          "brier": 0.1479,
+          "bss_vs_global_base": 0.1753
+        },
+        {
+          "therapeutic_area": "oncology",
+          "n": 26,
+          "obs_rate": 0.2308,
+          "pred_mean": 0.3725,
+          "roc_auc": 0.775,
+          "brier": 0.171,
+          "bss_vs_global_base": 0.0638
+        },
+        {
+          "therapeutic_area": "infectious",
+          "n": 24,
+          "obs_rate": 0.0417,
+          "pred_mean": 0.2636,
+          "roc_auc": 0.8261,
+          "brier": 0.0963,
+          "bss_vs_global_base": 0.1088
+        },
+        {
+          "therapeutic_area": "immunology",
+          "n": 21,
+          "obs_rate": 0.1429,
+          "pred_mean": 0.3035,
+          "roc_auc": 0.7778,
+          "brier": 0.1321,
+          "bss_vs_global_base": 0.1072
+        },
+        {
+          "therapeutic_area": "ophthalmology",
+          "n": 16,
+          "obs_rate": 0.0,
+          "pred_mean": 0.1571,
+          "roc_auc": null,
+          "brier": 0.0402,
+          "bss_vs_global_base": 0.5614
+        }
+      ]
+    },
+    "target_c_phase2_advancement_4y": {
+      "task_name": "target_c_phase2_advancement_4y",
+      "champion_name": "calibrated_blend_sigmoid",
+      "hgb_config": {
+        "max_depth": 3,
+        "max_leaf_nodes": 12,
+        "min_samples_leaf": 30,
+        "l2_regularization": 5.0,
+        "learning_rate": 0.03,
+        "max_iter": 220
+      },
+      "blend_hgb_weight": 0.4,
+      "feature_names": [
+        "is_randomized",
+        "is_non_randomized",
+        "model_parallel",
+        "model_single_group",
+        "model_crossover",
+        "masking_level",
+        "is_open_label",
+        "is_double_plus_blind",
+        "purpose_treatment",
+        "purpose_prevention",
+        "num_arms",
+        "num_exp_arms",
+        "has_placebo_arm",
+        "has_active_comparator_arm",
+        "is_single_arm",
+        "has_dmc_true",
+        "has_dmc_missing",
+        "is_fda_reg_true",
+        "is_fda_reg_missing",
+        "has_us_site",
+        "has_biological",
+        "has_small_mol_drug",
+        "is_combination_therapy",
+        "num_exp_drugs",
+        "num_drug_bio_interventions",
+        "title_is_biosimilar",
+        "title_is_extension",
+        "title_is_adaptive",
+        "title_is_dose_finding",
+        "num_conditions",
+        "ta_oncology",
+        "ta_rare_orphan",
+        "ta_cns_neuro",
+        "ta_immunology",
+        "ta_metabolic_cardio",
+        "ta_infectious",
+        "ta_ophthalmology",
+        "ta_respiratory",
+        "ta_hematology",
+        "ta_dermatology",
+        "is_solid_tumor",
+        "is_heme_malignancy",
+        "num_primary_outcomes",
+        "log_num_secondary_outcomes",
+        "ep_overall_survival",
+        "ep_pfs_dfs_efs",
+        "ep_response_rate",
+        "ep_biomarker_surrogate",
+        "ep_safety_pk_pd",
+        "ep_symptom_pro_scale",
+        "ep_change_from_baseline",
+        "ep_time_to_event",
+        "log_primary_timeframe_months",
+        "has_primary_timeframe",
+        "log_elig_char_len",
+        "log_elig_num_lines",
+        "elig_biomarker_selected",
+        "elig_refractory_relapsed",
+        "elig_first_line",
+        "min_age_years",
+        "max_age_years",
+        "has_max_age_cap",
+        "is_pediatric_eligible",
+        "is_elderly_focused",
+        "sex_all",
+        "sex_female_only",
+        "sex_male_only",
+        "healthy_volunteers",
+        "log_sponsor_prior_p23_started",
+        "log_sponsor_prior_p23_resolved",
+        "sponsor_prior_completion_rate",
+        "log_sponsor_prior_p3_resolved",
+        "log_sponsor_prior_fda_approvals",
+        "sponsor_has_prior_fda_approval",
+        "is_big_pharma",
+        "num_collaborators",
+        "has_academic_collab",
+        "has_industry_collab",
+        "log_drug_prior_p23_started",
+        "log_drug_prior_p23_completed",
+        "drug_has_prior_completed_p23"
+      ],
+      "global_base_rate_train": 0.2832,
+      "ta_base_rates_train": {
+        "cns_neuro": 0.25,
+        "dermatology": 0.3702,
+        "hematology": 0.3124,
+        "immunology": 0.375,
+        "infectious": 0.2167,
+        "metabolic_cardio": 0.2362,
+        "oncology": 0.3162,
+        "ophthalmology": 0.1958,
+        "other": 0.2197,
+        "rare_orphan": 0.3644,
+        "respiratory": 0.2294
+      },
+      "cell_base_rates_train": {
+        "PHASE2__cns_neuro": 0.2486,
+        "PHASE2__dermatology": 0.3952,
+        "PHASE2__hematology": 0.3343,
+        "PHASE2__immunology": 0.381,
+        "PHASE2__infectious": 0.2093,
+        "PHASE2__metabolic_cardio": 0.2341,
+        "PHASE2__oncology": 0.3171,
+        "PHASE2__ophthalmology": 0.18,
+        "PHASE2__other": 0.2168,
+        "PHASE2__rare_orphan": 0.3679,
+        "PHASE2__respiratory": 0.221
+      },
+      "splits": {
+        "train_n": 2334,
+        "train_pos_rate": 0.2832,
+        "val_n": 258,
+        "val_pos_rate": 0.2403,
+        "test_n": 985,
+        "test_pos_rate": 0.1817
+      },
+      "metrics_oos": {
+        "base_rate_dummy": {
+          "n": 985,
+          "pos_rate": 0.1817,
+          "pred_mean": 0.2832,
+          "roc_auc": 0.5,
+          "pr_auc": 0.1817,
+          "brier": 0.159,
+          "brier_skill_vs_base": 0.0,
+          "log_loss": 0.5017,
+          "log_loss_skill_vs_base": 0.0,
+          "ece": 0.1015
+        },
+        "phase_ta_base_rate": {
+          "n": 985,
+          "pos_rate": 0.1817,
+          "pred_mean": 0.2824,
+          "roc_auc": 0.5474,
+          "pr_auc": 0.2076,
+          "brier": 0.1599,
+          "brier_skill_vs_base": -0.0057,
+          "log_loss": 0.5018,
+          "log_loss_skill_vs_base": -0.0002,
+          "ece": 0.1044,
+          "roc_auc_ci95": [
+            0.5003,
+            0.593
+          ]
+        },
+        "logreg_raw": {
+          "n": 985,
+          "pos_rate": 0.1817,
+          "pred_mean": 0.2456,
+          "roc_auc": 0.6288,
+          "pr_auc": 0.2762,
+          "brier": 0.1507,
+          "brier_skill_vs_base": 0.0525,
+          "log_loss": 0.4739,
+          "log_loss_skill_vs_base": 0.0554,
+          "ece": 0.0664,
+          "roc_auc_ci95": [
+            0.5811,
+            0.6764
+          ]
+        },
+        "logreg_calibrated": {
+          "n": 985,
+          "pos_rate": 0.1817,
+          "pred_mean": 0.2368,
+          "roc_auc": 0.6288,
+          "pr_auc": 0.2762,
+          "brier": 0.1474,
+          "brier_skill_vs_base": 0.0728,
+          "log_loss": 0.4703,
+          "log_loss_skill_vs_base": 0.0627,
+          "ece": 0.0629,
+          "roc_auc_ci95": [
+            0.5811,
+            0.6764
+          ]
+        },
+        "hgb_raw": {
+          "n": 985,
+          "pos_rate": 0.1817,
+          "pred_mean": 0.2346,
+          "roc_auc": 0.6484,
+          "pr_auc": 0.2815,
+          "brier": 0.1474,
+          "brier_skill_vs_base": 0.0728,
+          "log_loss": 0.4653,
+          "log_loss_skill_vs_base": 0.0726,
+          "ece": 0.0528,
+          "roc_auc_ci95": [
+            0.6013,
+            0.6908
+          ]
+        },
+        "hgb_calibrated_sigmoid": {
+          "n": 985,
+          "pos_rate": 0.1817,
+          "pred_mean": 0.2369,
+          "roc_auc": 0.6484,
+          "pr_auc": 0.2815,
+          "brier": 0.146,
+          "brier_skill_vs_base": 0.0816,
+          "log_loss": 0.464,
+          "log_loss_skill_vs_base": 0.0751,
+          "ece": 0.0552,
+          "roc_auc_ci95": [
+            0.6013,
+            0.6908
+          ]
+        },
+        "hgb_calibrated_isotonic": {
+          "n": 985,
+          "pos_rate": 0.1817,
+          "pred_mean": 0.2329,
+          "roc_auc": 0.6206,
+          "pr_auc": 0.2522,
+          "brier": 0.15,
+          "brier_skill_vs_base": 0.0566,
+          "log_loss": 0.4758,
+          "log_loss_skill_vs_base": 0.0516,
+          "ece": 0.0582,
+          "roc_auc_ci95": [
+            0.5762,
+            0.6621
+          ]
+        },
+        "blend_calibrated_sigmoid": {
+          "n": 985,
+          "pos_rate": 0.1817,
+          "pred_mean": 0.2361,
+          "roc_auc": 0.6416,
+          "pr_auc": 0.2894,
+          "brier": 0.146,
+          "brier_skill_vs_base": 0.082,
+          "log_loss": 0.4655,
+          "log_loss_skill_vs_base": 0.0722,
+          "ece": 0.0592,
+          "roc_auc_ci95": [
+            0.5953,
+            0.6871
+          ]
+        }
+      },
+      "calibration_quintiles": [
+        {
+          "bin": 1,
+          "range": "0.109-0.177",
+          "n": 197,
+          "pred_mean": 0.1595,
+          "obs_rate": 0.0964,
+          "diff": -0.063
+        },
+        {
+          "bin": 2,
+          "range": "0.178-0.206",
+          "n": 197,
+          "pred_mean": 0.1923,
+          "obs_rate": 0.132,
+          "diff": -0.0603
+        },
+        {
+          "bin": 3,
+          "range": "0.206-0.241",
+          "n": 197,
+          "pred_mean": 0.2219,
+          "obs_rate": 0.1726,
+          "diff": -0.0493
+        },
+        {
+          "bin": 4,
+          "range": "0.242-0.292",
+          "n": 197,
+          "pred_mean": 0.2639,
+          "obs_rate": 0.2234,
+          "diff": -0.0405
+        },
+        {
+          "bin": 5,
+          "range": "0.292-0.511",
+          "n": 197,
+          "pred_mean": 0.3432,
+          "obs_rate": 0.2843,
+          "diff": -0.0589
+        }
+      ],
+      "calibration_deciles": [],
+      "top_permutation_importances": [
+        {
+          "feature": "log_drug_prior_p23_started",
+          "auc_drop_mean": 0.04472,
+          "auc_drop_std": 0.00674
+        },
+        {
+          "feature": "sponsor_prior_completion_rate",
+          "auc_drop_mean": 0.0145,
+          "auc_drop_std": 0.00619
+        },
+        {
+          "feature": "log_num_secondary_outcomes",
+          "auc_drop_mean": 0.01405,
+          "auc_drop_std": 0.00247
+        },
+        {
+          "feature": "num_arms",
+          "auc_drop_mean": 0.00483,
+          "auc_drop_std": 0.00141
+        },
+        {
+          "feature": "title_is_dose_finding",
+          "auc_drop_mean": 0.00434,
+          "auc_drop_std": 0.00151
+        },
+        {
+          "feature": "is_combination_therapy",
+          "auc_drop_mean": 0.00431,
+          "auc_drop_std": 0.00134
+        },
+        {
+          "feature": "ta_dermatology",
+          "auc_drop_mean": 0.00427,
+          "auc_drop_std": 0.00249
+        },
+        {
+          "feature": "ta_rare_orphan",
+          "auc_drop_mean": 0.00396,
+          "auc_drop_std": 0.00596
+        },
+        {
+          "feature": "ep_change_from_baseline",
+          "auc_drop_mean": 0.00285,
+          "auc_drop_std": 0.00154
+        },
+        {
+          "feature": "num_exp_arms",
+          "auc_drop_mean": 0.00247,
+          "auc_drop_std": 0.00076
+        },
+        {
+          "feature": "max_age_years",
+          "auc_drop_mean": 0.00227,
+          "auc_drop_std": 0.00091
+        },
+        {
+          "feature": "sponsor_has_prior_fda_approval",
+          "auc_drop_mean": 0.00204,
+          "auc_drop_std": 0.00161
+        },
+        {
+          "feature": "log_sponsor_prior_p3_resolved",
+          "auc_drop_mean": 0.00175,
+          "auc_drop_std": 0.00078
+        },
+        {
+          "feature": "has_biological",
+          "auc_drop_mean": 0.00139,
+          "auc_drop_std": 0.00074
+        },
+        {
+          "feature": "log_sponsor_prior_fda_approvals",
+          "auc_drop_mean": 0.00134,
+          "auc_drop_std": 0.00171
+        },
+        {
+          "feature": "log_sponsor_prior_p23_resolved",
+          "auc_drop_mean": 0.00108,
+          "auc_drop_std": 0.00024
+        },
+        {
+          "feature": "has_small_mol_drug",
+          "auc_drop_mean": 0.00101,
+          "auc_drop_std": 0.00057
+        },
+        {
+          "feature": "log_sponsor_prior_p23_started",
+          "auc_drop_mean": 0.00098,
+          "auc_drop_std": 0.00061
+        }
+      ],
+      "therapeutic_area_breakdown": [
+        {
+          "therapeutic_area": "oncology",
+          "n": 167,
+          "obs_rate": 0.1557,
+          "pred_mean": 0.2542,
+          "roc_auc": 0.6345,
+          "brier": 0.1353,
+          "bss_vs_global_base": 0.0838
+        },
+        {
+          "therapeutic_area": "rare_orphan",
+          "n": 157,
+          "obs_rate": 0.2293,
+          "pred_mean": 0.2641,
+          "roc_auc": 0.6977,
+          "brier": 0.1648,
+          "bss_vs_global_base": 0.0827
+        },
+        {
+          "therapeutic_area": "cns_neuro",
+          "n": 151,
+          "obs_rate": 0.1325,
+          "pred_mean": 0.2359,
+          "roc_auc": 0.5256,
+          "brier": 0.1326,
+          "bss_vs_global_base": 0.0368
+        },
+        {
+          "therapeutic_area": "metabolic_cardio",
+          "n": 133,
+          "obs_rate": 0.2481,
+          "pred_mean": 0.215,
+          "roc_auc": 0.6897,
+          "brier": 0.1756,
+          "bss_vs_global_base": 0.0648
+        },
+        {
+          "therapeutic_area": "infectious",
+          "n": 122,
+          "obs_rate": 0.1311,
+          "pred_mean": 0.1986,
+          "roc_auc": 0.6716,
+          "brier": 0.115,
+          "bss_vs_global_base": 0.1614
+        },
+        {
+          "therapeutic_area": "immunology",
+          "n": 107,
+          "obs_rate": 0.2523,
+          "pred_mean": 0.2697,
+          "roc_auc": 0.6264,
+          "brier": 0.1827,
+          "bss_vs_global_base": 0.0364
+        },
+        {
+          "therapeutic_area": "other",
+          "n": 88,
+          "obs_rate": 0.1364,
+          "pred_mean": 0.2209,
+          "roc_auc": 0.6404,
+          "brier": 0.1204,
+          "bss_vs_global_base": 0.1357
+        },
+        {
+          "therapeutic_area": "ophthalmology",
+          "n": 28,
+          "obs_rate": 0.1786,
+          "pred_mean": 0.1858,
+          "roc_auc": 0.4087,
+          "brier": 0.1502,
+          "bss_vs_global_base": 0.0468
+        },
+        {
+          "therapeutic_area": "respiratory",
+          "n": 24,
+          "obs_rate": 0.1667,
+          "pred_mean": 0.2128,
+          "roc_auc": 0.725,
+          "brier": 0.1337,
+          "bss_vs_global_base": 0.1232
+        }
+      ]
+    }
+  },
+  "expanding_window_cv": {
+    "target_a_trial_completion": [
+      {
+        "test_year": 2018,
+        "train_n": 9223,
+        "test_n": 1764,
+        "pos_rate": 0.7608,
+        "roc_auc": 0.6707,
+        "brier": 0.172,
+        "bss": 0.0782,
+        "ece": 0.0316
+      },
+      {
+        "test_year": 2019,
+        "train_n": 10938,
+        "test_n": 1614,
+        "pos_rate": 0.7757,
+        "roc_auc": 0.7111,
+        "brier": 0.1579,
+        "bss": 0.1034,
+        "ece": 0.0223
+      },
+      {
+        "test_year": 2020,
+        "train_n": 12702,
+        "test_n": 1646,
+        "pos_rate": 0.7491,
+        "roc_auc": 0.6817,
+        "brier": 0.1756,
+        "bss": 0.0857,
+        "ece": 0.0405
+      },
+      {
+        "test_year": 2021,
+        "train_n": 14316,
+        "test_n": 1846,
+        "pos_rate": 0.6907,
+        "roc_auc": 0.7105,
+        "brier": 0.1931,
+        "bss": 0.1514,
+        "ece": 0.0557
+      },
+      {
+        "test_year": 2022,
+        "train_n": 15962,
+        "test_n": 1501,
+        "pos_rate": 0.6942,
+        "roc_auc": 0.7373,
+        "brier": 0.1814,
+        "bss": 0.1903,
+        "ece": 0.0386
+      },
+      {
+        "test_year": 2023,
+        "train_n": 17808,
+        "test_n": 1147,
+        "pos_rate": 0.7358,
+        "roc_auc": 0.7921,
+        "brier": 0.1532,
+        "bss": 0.2241,
+        "ece": 0.036
+      }
+    ],
+    "target_b1_phase3_fda_approval_5y": [
+      {
+        "test_year": 2017,
+        "train_n": 1106,
+        "test_n": 180,
+        "pos_rate": 0.2278,
+        "roc_auc": 0.7303,
+        "brier": 0.1591,
+        "bss": 0.1963,
+        "ece": 0.0655
+      },
+      {
+        "test_year": 2018,
+        "train_n": 1399,
+        "test_n": 213,
+        "pos_rate": 0.2441,
+        "roc_auc": 0.6161,
+        "brier": 0.1917,
+        "bss": 0.0446,
+        "ece": 0.1307
+      },
+      {
+        "test_year": 2019,
+        "train_n": 1694,
+        "test_n": 152,
+        "pos_rate": 0.2697,
+        "roc_auc": 0.6592,
+        "brier": 0.1858,
+        "bss": 0.0959,
+        "ece": 0.0705
+      },
+      {
+        "test_year": 2020,
+        "train_n": 2029,
+        "test_n": 181,
+        "pos_rate": 0.1547,
+        "roc_auc": 0.6566,
+        "brier": 0.1618,
+        "bss": 0.0475,
+        "ece": 0.1566
+      },
+      {
+        "test_year": 2021,
+        "train_n": 2296,
+        "test_n": 163,
+        "pos_rate": 0.1902,
+        "roc_auc": 0.6906,
+        "brier": 0.148,
+        "bss": 0.1856,
+        "ece": 0.0499
+      }
+    ],
+    "target_c_phase2_advancement_4y": [
+      {
+        "test_year": 2018,
+        "train_n": 1615,
+        "test_n": 281,
+        "pos_rate": 0.2135,
+        "roc_auc": 0.6204,
+        "brier": 0.1594,
+        "bss": 0.0867,
+        "ece": 0.0287
+      },
+      {
+        "test_year": 2019,
+        "train_n": 1950,
+        "test_n": 258,
+        "pos_rate": 0.2403,
+        "roc_auc": 0.5914,
+        "brier": 0.1754,
+        "bss": 0.052,
+        "ece": 0.0622
+      },
+      {
+        "test_year": 2020,
+        "train_n": 2334,
+        "test_n": 302,
+        "pos_rate": 0.1755,
+        "roc_auc": 0.5773,
+        "brier": 0.146,
+        "bss": 0.0661,
+        "ece": 0.0579
+      },
+      {
+        "test_year": 2021,
+        "train_n": 2688,
+        "test_n": 305,
+        "pos_rate": 0.1574,
+        "roc_auc": 0.6941,
+        "brier": 0.125,
+        "bss": 0.1548,
+        "ece": 0.0409
+      },
+      {
+        "test_year": 2022,
+        "train_n": 3086,
+        "test_n": 267,
+        "pos_rate": 0.1798,
+        "roc_auc": 0.7046,
+        "brier": 0.1356,
+        "bss": 0.1301,
+        "ece": 0.0439
+      }
+    ]
+  }
+}

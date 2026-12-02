@@ -1,0 +1,769 @@
+[
+  {
+    "nct_id": "NCT07104383",
+    "brief_title": "VK2735 for Weight Management Type 2 Diabetes Phase 3 (VANQUISH 2)",
+    "sponsor": "Viking Therapeutics, Inc.",
+    "sponsor_norm": "viking",
+    "phase": "PHASE3",
+    "status": "ACTIVE_NOT_RECRUITING",
+    "start_date": "2025-06-23",
+    "primary_completion_date": "2027-07-01",
+    "therapeutic_area": "metabolic_cardio",
+    "conditions": [
+      "Weight Loss"
+    ],
+    "experimental_drugs": [
+      "VK2735"
+    ],
+    "sponsor_track_record": {
+      "prior_p23_started": 5,
+      "prior_completion_rate": 0.844,
+      "prior_fda_approvals": 0,
+      "drug_prior_p23_started": 2
+    },
+    "primary_target": "phase3_fda_approval_5y",
+    "primary_probability": 0.2616,
+    "predictions": {
+      "trial_completion": {
+        "probability": 0.6227,
+        "ta_phase_base_rate": 0.8642,
+        "overall_base_rate": 0.8086,
+        "lift_vs_ta_base": -0.2415,
+        "champion_model": "calibrated_hgb_sigmoid",
+        "top_drivers": [
+          {
+            "feature": "log_primary_timeframe_months",
+            "value": 2.942,
+            "prob_impact": -0.0998,
+            "direction": "negative"
+          },
+          {
+            "feature": "has_dmc_true",
+            "value": 1.0,
+            "prob_impact": -0.078,
+            "direction": "negative"
+          },
+          {
+            "feature": "sponsor_prior_completion_rate",
+            "value": 0.844,
+            "prob_impact": 0.0769,
+            "direction": "positive"
+          },
+          {
+            "feature": "log_sponsor_prior_p23_started",
+            "value": 1.792,
+            "prob_impact": -0.0532,
+            "direction": "negative"
+          },
+          {
+            "feature": "has_us_site",
+            "value": 1.0,
+            "prob_impact": 0.039,
+            "direction": "positive"
+          },
+          {
+            "feature": "is_fda_reg_true",
+            "value": 1.0,
+            "prob_impact": -0.0278,
+            "direction": "negative"
+          }
+        ]
+      },
+      "phase3_fda_approval_5y": {
+        "probability": 0.2616,
+        "ta_phase_base_rate": 0.3857,
+        "overall_base_rate": 0.3524,
+        "lift_vs_ta_base": -0.1241,
+        "champion_model": "calibrated_blend_sigmoid",
+        "top_drivers": [
+          {
+            "feature": "is_phase3",
+            "value": 1.0,
+            "prob_impact": 0.0955,
+            "direction": "positive"
+          },
+          {
+            "feature": "log_drug_prior_p23_started",
+            "value": 1.099,
+            "prob_impact": 0.0863,
+            "direction": "positive"
+          },
+          {
+            "feature": "has_small_mol_drug",
+            "value": 1.0,
+            "prob_impact": 0.0444,
+            "direction": "positive"
+          },
+          {
+            "feature": "is_randomized",
+            "value": 1.0,
+            "prob_impact": -0.017,
+            "direction": "negative"
+          },
+          {
+            "feature": "log_drug_prior_p23_completed",
+            "value": 0.693,
+            "prob_impact": 0.015,
+            "direction": "positive"
+          },
+          {
+            "feature": "drug_has_prior_completed_p23",
+            "value": 1.0,
+            "prob_impact": 0.0141,
+            "direction": "positive"
+          }
+        ]
+      }
+    },
+    "caveats": [],
+    "ticker_info": {
+      "ticker": "VKTX",
+      "company_name": "Viking Therapeutics, Inc.",
+      "price": 32.83,
+      "market_cap_b": 4.19,
+      "sector": "Healthcare",
+      "industry": "Biotechnology"
+    },
+    "market_edge": {
+      "model_prob": 0.2616,
+      "kalshi_comparison": {
+        "market_implied_prob": 0.35,
+        "prob_edge": -0.0884,
+        "preferred_side": "NO",
+        "ev_yes_per_dollar": -0.0884,
+        "roi_yes_pct": -25.26,
+        "ev_no_per_dollar": 0.0884,
+        "roi_no_pct": 13.6,
+        "quarter_kelly_fraction": 0.0631
+      },
+      "options_comparison": {
+        "ticker": "VKTX",
+        "underlying_price": 32.62,
+        "expiration_date": "2027-01-15",
+        "dte": 46,
+        "atm_iv": 0.651,
+        "atm_straddle_pct": 0.1829,
+        "options_implied_move_pct": 0.1554,
+        "assumed_upside_pct": 0.1943,
+        "assumed_downside_pct": 0.1399,
+        "risk_neutral_implied_prob": 0.4186,
+        "prob_gap_vs_market": -0.157,
+        "expected_stock_return_pct": -5.25
+      }
+    }
+  },
+  {
+    "nct_id": "NCT05774756",
+    "brief_title": "A Trial of Setmelanotide in Acquired Hypothalamic Obesity",
+    "sponsor": "Rhythm Pharmaceuticals, Inc.",
+    "sponsor_norm": "rhythm",
+    "phase": "PHASE3",
+    "status": "ACTIVE_NOT_RECRUITING",
+    "start_date": "2023-04-26",
+    "primary_completion_date": "2025-03-18",
+    "therapeutic_area": "rare_orphan",
+    "conditions": [
+      "Hypothalamic Obesity"
+    ],
+    "experimental_drugs": [
+      "Setmelanotide"
+    ],
+    "sponsor_track_record": {
+      "prior_p23_started": 14,
+      "prior_completion_rate": 0.9,
+      "prior_fda_approvals": 1,
+      "drug_prior_p23_started": 14
+    },
+    "primary_target": "phase3_fda_approval_5y",
+    "primary_probability": 0.6764,
+    "predictions": {
+      "trial_completion": {
+        "probability": 0.7696,
+        "ta_phase_base_rate": 0.8242,
+        "overall_base_rate": 0.8086,
+        "lift_vs_ta_base": -0.0546,
+        "champion_model": "calibrated_hgb_sigmoid",
+        "top_drivers": [
+          {
+            "feature": "log_num_secondary_outcomes",
+            "value": 2.833,
+            "prob_impact": 0.1325,
+            "direction": "positive"
+          },
+          {
+            "feature": "log_primary_timeframe_months",
+            "value": 2.695,
+            "prob_impact": -0.1138,
+            "direction": "negative"
+          },
+          {
+            "feature": "sponsor_prior_completion_rate",
+            "value": 0.9,
+            "prob_impact": 0.0802,
+            "direction": "positive"
+          },
+          {
+            "feature": "has_dmc_true",
+            "value": 1.0,
+            "prob_impact": -0.0675,
+            "direction": "negative"
+          },
+          {
+            "feature": "is_phase3",
+            "value": 1.0,
+            "prob_impact": 0.047,
+            "direction": "positive"
+          },
+          {
+            "feature": "log_sponsor_prior_p23_started",
+            "value": 2.708,
+            "prob_impact": -0.0422,
+            "direction": "negative"
+          }
+        ]
+      },
+      "phase3_fda_approval_5y": {
+        "probability": 0.6764,
+        "ta_phase_base_rate": 0.4411,
+        "overall_base_rate": 0.3524,
+        "lift_vs_ta_base": 0.2353,
+        "champion_model": "calibrated_blend_sigmoid",
+        "top_drivers": [
+          {
+            "feature": "log_drug_prior_p23_started",
+            "value": 2.708,
+            "prob_impact": 0.2833,
+            "direction": "positive"
+          },
+          {
+            "feature": "is_phase3",
+            "value": 1.0,
+            "prob_impact": 0.1493,
+            "direction": "positive"
+          },
+          {
+            "feature": "log_drug_prior_p23_completed",
+            "value": 2.303,
+            "prob_impact": 0.1051,
+            "direction": "positive"
+          },
+          {
+            "feature": "ta_rare_orphan",
+            "value": 1.0,
+            "prob_impact": 0.0832,
+            "direction": "positive"
+          },
+          {
+            "feature": "has_small_mol_drug",
+            "value": 1.0,
+            "prob_impact": 0.0312,
+            "direction": "positive"
+          },
+          {
+            "feature": "drug_has_prior_completed_p23",
+            "value": 1.0,
+            "prob_impact": 0.0225,
+            "direction": "positive"
+          }
+        ]
+      }
+    },
+    "caveats": [
+      "Label expansion / already-approved drug (prior FDA NDA213793 on 2020-11-25): Target B models novel first-time NDA/BLA approvals; supplemental indications generally carry higher approval odds than novel NMEs."
+    ],
+    "ticker_info": {
+      "ticker": "RYTM",
+      "company_name": "Rhythm Pharmaceuticals, Inc.",
+      "price": 119.06,
+      "market_cap_b": 8.25,
+      "sector": "Healthcare",
+      "industry": "Biotechnology"
+    },
+    "market_edge": {
+      "model_prob": 0.6764,
+      "kalshi_comparison": {
+        "market_implied_prob": 0.35,
+        "prob_edge": 0.3264,
+        "preferred_side": "YES",
+        "ev_yes_per_dollar": 0.3264,
+        "roi_yes_pct": 93.26,
+        "ev_no_per_dollar": -0.3264,
+        "roi_no_pct": -50.22,
+        "quarter_kelly_fraction": 0.1255
+      },
+      "options_comparison": {
+        "ticker": "RYTM",
+        "underlying_price": 117.8,
+        "expiration_date": "2027-01-15",
+        "dte": 46,
+        "atm_iv": 0.6495,
+        "atm_straddle_pct": 0.1851,
+        "options_implied_move_pct": 0.1573,
+        "assumed_upside_pct": 0.1966,
+        "assumed_downside_pct": 0.1416,
+        "risk_neutral_implied_prob": 0.4187,
+        "prob_gap_vs_market": 0.2577,
+        "expected_stock_return_pct": 8.72
+      }
+    }
+  },
+  {
+    "nct_id": "NCT07052903",
+    "brief_title": "TRITON-CM: A Study to Evaluate Nucresiran in Patients With Transthyretin Amyloidosis With Cardiomyopathy",
+    "sponsor": "Alnylam Pharmaceuticals",
+    "sponsor_norm": "alnylam",
+    "phase": "PHASE3",
+    "status": "RECRUITING",
+    "start_date": "2025-07-02",
+    "primary_completion_date": "2030-05-28",
+    "therapeutic_area": "rare_orphan",
+    "conditions": [
+      "Transthyretin Amyloidosis With Cardiomyopathy"
+    ],
+    "experimental_drugs": [
+      "Nucresiran"
+    ],
+    "sponsor_track_record": {
+      "prior_p23_started": 31,
+      "prior_completion_rate": 0.789,
+      "prior_fda_approvals": 4,
+      "drug_prior_p23_started": 0
+    },
+    "primary_target": "phase3_fda_approval_5y",
+    "primary_probability": 0.1831,
+    "predictions": {
+      "trial_completion": {
+        "probability": 0.6817,
+        "ta_phase_base_rate": 0.8242,
+        "overall_base_rate": 0.8086,
+        "lift_vs_ta_base": -0.1425,
+        "champion_model": "calibrated_hgb_sigmoid",
+        "top_drivers": [
+          {
+            "feature": "log_num_secondary_outcomes",
+            "value": 1.609,
+            "prob_impact": 0.1448,
+            "direction": "positive"
+          },
+          {
+            "feature": "log_primary_timeframe_months",
+            "value": 4.111,
+            "prob_impact": -0.0838,
+            "direction": "negative"
+          },
+          {
+            "feature": "is_phase3",
+            "value": 1.0,
+            "prob_impact": 0.0626,
+            "direction": "positive"
+          },
+          {
+            "feature": "sponsor_prior_completion_rate",
+            "value": 0.789,
+            "prob_impact": 0.0583,
+            "direction": "positive"
+          },
+          {
+            "feature": "has_us_site",
+            "value": 1.0,
+            "prob_impact": 0.0476,
+            "direction": "positive"
+          },
+          {
+            "feature": "has_dmc_true",
+            "value": 1.0,
+            "prob_impact": -0.0341,
+            "direction": "negative"
+          }
+        ]
+      },
+      "phase3_fda_approval_5y": {
+        "probability": 0.1831,
+        "ta_phase_base_rate": 0.4411,
+        "overall_base_rate": 0.3524,
+        "lift_vs_ta_base": -0.258,
+        "champion_model": "calibrated_blend_sigmoid",
+        "top_drivers": [
+          {
+            "feature": "is_phase3",
+            "value": 1.0,
+            "prob_impact": 0.036,
+            "direction": "positive"
+          },
+          {
+            "feature": "ta_rare_orphan",
+            "value": 1.0,
+            "prob_impact": 0.0351,
+            "direction": "positive"
+          },
+          {
+            "feature": "has_small_mol_drug",
+            "value": 1.0,
+            "prob_impact": 0.0226,
+            "direction": "positive"
+          },
+          {
+            "feature": "num_exp_drugs",
+            "value": 1.0,
+            "prob_impact": -0.0092,
+            "direction": "negative"
+          },
+          {
+            "feature": "is_randomized",
+            "value": 1.0,
+            "prob_impact": -0.0081,
+            "direction": "negative"
+          },
+          {
+            "feature": "log_primary_timeframe_months",
+            "value": 4.111,
+            "prob_impact": 0.0044,
+            "direction": "positive"
+          }
+        ]
+      }
+    },
+    "caveats": [],
+    "ticker_info": {
+      "ticker": "ALNY",
+      "company_name": "Alnylam Pharmaceuticals, Inc.",
+      "price": 164.53,
+      "market_cap_b": 22.04,
+      "sector": "Healthcare",
+      "industry": "Biotechnology"
+    },
+    "market_edge": {
+      "model_prob": 0.1831,
+      "kalshi_comparison": {
+        "market_implied_prob": 0.35,
+        "prob_edge": -0.1669,
+        "preferred_side": "NO",
+        "ev_yes_per_dollar": -0.1669,
+        "roi_yes_pct": -47.69,
+        "ev_no_per_dollar": 0.1669,
+        "roi_no_pct": 25.68,
+        "quarter_kelly_fraction": 0.1192
+      },
+      "options_comparison": {
+        "ticker": "ALNY",
+        "underlying_price": 162.63,
+        "expiration_date": "2027-01-15",
+        "dte": 46,
+        "atm_iv": 0.5317,
+        "atm_straddle_pct": 0.1513,
+        "options_implied_move_pct": 0.1286,
+        "assumed_upside_pct": 0.1608,
+        "assumed_downside_pct": 0.1157,
+        "risk_neutral_implied_prob": 0.4184,
+        "prob_gap_vs_market": -0.2353,
+        "expected_stock_return_pct": -6.51
+      }
+    }
+  },
+  {
+    "nct_id": "NCT07196501",
+    "brief_title": "A Study to Evaluate the Maintenance Effect of Osavampator as an Adjunctive Treatment in Participants With Major Depressive Disorder (MDD)",
+    "sponsor": "Neurocrine Biosciences",
+    "sponsor_norm": "neurocrine",
+    "phase": "PHASE3",
+    "status": "RECRUITING",
+    "start_date": "2025-08-18",
+    "primary_completion_date": "2028-07-15",
+    "therapeutic_area": "cns_neuro",
+    "conditions": [
+      "Major Depressive Disorder"
+    ],
+    "experimental_drugs": [
+      "Osavampator"
+    ],
+    "sponsor_track_record": {
+      "prior_p23_started": 45,
+      "prior_completion_rate": 0.8,
+      "prior_fda_approvals": 4,
+      "drug_prior_p23_started": 1
+    },
+    "primary_target": "phase3_fda_approval_5y",
+    "primary_probability": 0.3083,
+    "predictions": {
+      "trial_completion": {
+        "probability": 0.5161,
+        "ta_phase_base_rate": 0.8105,
+        "overall_base_rate": 0.8086,
+        "lift_vs_ta_base": -0.2944,
+        "champion_model": "calibrated_hgb_sigmoid",
+        "top_drivers": [
+          {
+            "feature": "has_dmc_true",
+            "value": 1.0,
+            "prob_impact": -0.1183,
+            "direction": "negative"
+          },
+          {
+            "feature": "log_sponsor_prior_p23_started",
+            "value": 3.829,
+            "prob_impact": -0.0831,
+            "direction": "negative"
+          },
+          {
+            "feature": "min_age_years",
+            "value": 18.0,
+            "prob_impact": 0.0758,
+            "direction": "positive"
+          },
+          {
+            "feature": "log_primary_timeframe_months",
+            "value": 3.497,
+            "prob_impact": -0.051,
+            "direction": "negative"
+          },
+          {
+            "feature": "is_phase3",
+            "value": 1.0,
+            "prob_impact": 0.0408,
+            "direction": "positive"
+          },
+          {
+            "feature": "sponsor_prior_completion_rate",
+            "value": 0.8,
+            "prob_impact": 0.0378,
+            "direction": "positive"
+          }
+        ]
+      },
+      "phase3_fda_approval_5y": {
+        "probability": 0.3083,
+        "ta_phase_base_rate": 0.3587,
+        "overall_base_rate": 0.3524,
+        "lift_vs_ta_base": -0.0504,
+        "champion_model": "calibrated_blend_sigmoid",
+        "top_drivers": [
+          {
+            "feature": "log_drug_prior_p23_started",
+            "value": 0.693,
+            "prob_impact": 0.0989,
+            "direction": "positive"
+          },
+          {
+            "feature": "is_phase3",
+            "value": 1.0,
+            "prob_impact": 0.046,
+            "direction": "positive"
+          },
+          {
+            "feature": "ep_time_to_event",
+            "value": 1.0,
+            "prob_impact": -0.0334,
+            "direction": "negative"
+          },
+          {
+            "feature": "has_small_mol_drug",
+            "value": 1.0,
+            "prob_impact": 0.0294,
+            "direction": "positive"
+          },
+          {
+            "feature": "is_randomized",
+            "value": 1.0,
+            "prob_impact": -0.0185,
+            "direction": "negative"
+          },
+          {
+            "feature": "drug_has_prior_completed_p23",
+            "value": 1.0,
+            "prob_impact": 0.0179,
+            "direction": "positive"
+          }
+        ]
+      }
+    },
+    "caveats": [],
+    "ticker_info": {
+      "ticker": "NBIX",
+      "company_name": "Neurocrine Biosciences, Inc.",
+      "price": 166.96,
+      "market_cap_b": 16.9,
+      "sector": "Healthcare",
+      "industry": "Biotechnology"
+    },
+    "market_edge": {
+      "model_prob": 0.3083,
+      "kalshi_comparison": {
+        "market_implied_prob": 0.35,
+        "prob_edge": -0.0417,
+        "preferred_side": "NO",
+        "ev_yes_per_dollar": -0.0417,
+        "roi_yes_pct": -11.91,
+        "ev_no_per_dollar": 0.0417,
+        "roi_no_pct": 6.42,
+        "quarter_kelly_fraction": 0.0298
+      },
+      "options_comparison": {
+        "ticker": "NBIX",
+        "underlying_price": 166.91,
+        "expiration_date": "2027-01-15",
+        "dte": 46,
+        "atm_iv": 0.3239,
+        "atm_straddle_pct": 0.0917,
+        "options_implied_move_pct": 0.0779,
+        "assumed_upside_pct": 0.0974,
+        "assumed_downside_pct": 0.0701,
+        "risk_neutral_implied_prob": 0.4185,
+        "prob_gap_vs_market": -0.1102,
+        "expected_stock_return_pct": -1.85
+      }
+    }
+  },
+  {
+    "nct_id": "NCT06113471",
+    "brief_title": "A Study to Evaluate Efficacy and Safety of Povorcitinib in Participants With Nonsegmental Vitiligo (STOP-V2)",
+    "sponsor": "Incyte Corporation",
+    "sponsor_norm": "incyte",
+    "phase": "PHASE3",
+    "status": "ACTIVE_NOT_RECRUITING",
+    "start_date": "2023-11-27",
+    "primary_completion_date": "2026-03-17",
+    "therapeutic_area": "immunology",
+    "conditions": [
+      "NonSegmental Vitiligo"
+    ],
+    "experimental_drugs": [
+      "Povorcitinib"
+    ],
+    "sponsor_track_record": {
+      "prior_p23_started": 151,
+      "prior_completion_rate": 0.622,
+      "prior_fda_approvals": 5,
+      "drug_prior_p23_started": 8
+    },
+    "primary_target": "phase3_fda_approval_5y",
+    "primary_probability": 0.4563,
+    "predictions": {
+      "trial_completion": {
+        "probability": 0.8275,
+        "ta_phase_base_rate": 0.8558,
+        "overall_base_rate": 0.8086,
+        "lift_vs_ta_base": -0.0283,
+        "champion_model": "calibrated_hgb_sigmoid",
+        "top_drivers": [
+          {
+            "feature": "ta_dermatology",
+            "value": 1.0,
+            "prob_impact": 0.2,
+            "direction": "positive"
+          },
+          {
+            "feature": "log_num_secondary_outcomes",
+            "value": 3.135,
+            "prob_impact": 0.1212,
+            "direction": "positive"
+          },
+          {
+            "feature": "min_age_years",
+            "value": 18.0,
+            "prob_impact": 0.1057,
+            "direction": "positive"
+          },
+          {
+            "feature": "has_dmc_true",
+            "value": 1.0,
+            "prob_impact": -0.0842,
+            "direction": "negative"
+          },
+          {
+            "feature": "sponsor_prior_completion_rate",
+            "value": 0.622,
+            "prob_impact": -0.0545,
+            "direction": "negative"
+          },
+          {
+            "feature": "is_phase3",
+            "value": 1.0,
+            "prob_impact": 0.0213,
+            "direction": "positive"
+          }
+        ]
+      },
+      "phase3_fda_approval_5y": {
+        "probability": 0.4563,
+        "ta_phase_base_rate": 0.3773,
+        "overall_base_rate": 0.3524,
+        "lift_vs_ta_base": 0.079,
+        "champion_model": "calibrated_blend_sigmoid",
+        "top_drivers": [
+          {
+            "feature": "log_drug_prior_p23_started",
+            "value": 2.197,
+            "prob_impact": 0.1866,
+            "direction": "positive"
+          },
+          {
+            "feature": "is_phase3",
+            "value": 1.0,
+            "prob_impact": 0.0607,
+            "direction": "positive"
+          },
+          {
+            "feature": "has_small_mol_drug",
+            "value": 1.0,
+            "prob_impact": 0.0583,
+            "direction": "positive"
+          },
+          {
+            "feature": "ta_dermatology",
+            "value": 1.0,
+            "prob_impact": 0.0222,
+            "direction": "positive"
+          },
+          {
+            "feature": "drug_has_prior_completed_p23",
+            "value": 1.0,
+            "prob_impact": 0.0196,
+            "direction": "positive"
+          },
+          {
+            "feature": "num_exp_drugs",
+            "value": 1.0,
+            "prob_impact": -0.0109,
+            "direction": "negative"
+          }
+        ]
+      }
+    },
+    "caveats": [],
+    "ticker_info": {
+      "ticker": "INCY",
+      "company_name": "Incyte Corporation",
+      "price": 117.62,
+      "market_cap_b": 23.97,
+      "sector": "Healthcare",
+      "industry": "Biotechnology"
+    },
+    "market_edge": {
+      "model_prob": 0.4563,
+      "kalshi_comparison": {
+        "market_implied_prob": 0.35,
+        "prob_edge": 0.1063,
+        "preferred_side": "YES",
+        "ev_yes_per_dollar": 0.1063,
+        "roi_yes_pct": 30.37,
+        "ev_no_per_dollar": -0.1063,
+        "roi_no_pct": -16.35,
+        "quarter_kelly_fraction": 0.0409
+      },
+      "options_comparison": {
+        "ticker": "INCY",
+        "underlying_price": 120.64,
+        "expiration_date": "2027-01-15",
+        "dte": 46,
+        "atm_iv": 0.4166,
+        "atm_straddle_pct": 0.1173,
+        "options_implied_move_pct": 0.0997,
+        "assumed_upside_pct": 0.1246,
+        "assumed_downside_pct": 0.0897,
+        "risk_neutral_implied_prob": 0.4186,
+        "prob_gap_vs_market": 0.0377,
+        "expected_stock_return_pct": 0.81
+      }
+    }
+  }
+]

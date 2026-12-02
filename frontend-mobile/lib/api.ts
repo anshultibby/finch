@@ -1027,8 +1027,81 @@ export interface IdeaScorecard {
 export const ideasApi = {
   list: async (limit = 50): Promise<{ ideas: TradeIdea[]; scorecard: IdeaScorecard }> =>
     (await api.get('/ideas', { params: { limit } })).data,
+  propose: async (body: {
+    symbol: string;
+    catalyst_type: string;
+    catalyst_summary: string;
+    thesis: string;
+    bear_case?: string;
+    entry_ref: number;
+    stop: number;
+    target: number;
+    horizon_days?: number;
+    conviction?: number;
+    direction?: 'long' | 'short';
+    sources?: Array<{ title: string; url?: string }>;
+  }): Promise<TradeIdea> => (await api.post('/ideas', body)).data,
   decide: async (ideaId: string, approve: boolean, execution_mode?: 'auto' | 'manual'): Promise<TradeIdea> =>
     (await api.post(`/ideas/${ideaId}/decide`, { approve, execution_mode })).data,
+};
+
+export interface PeadAutoTraderConfig {
+  enabled: boolean;
+  auto_execute: boolean;
+  risk_pct: number;
+  max_trade_dollars: number;
+  max_open_positions: number;
+  liquidity_focus: 'small' | 'small_mid' | 'all';
+  require_spy_uptrend: boolean;
+  only_top10: boolean;
+}
+
+export const catalystModelApi = {
+  getScorecard: async () => (await api.get('/catalyst-model/scorecard')).data,
+  scan: async (params?: {
+    days_back?: number;
+    top_n?: number;
+    only_beats?: boolean;
+    liquidity_focus?: 'small' | 'small_mid' | 'all';
+    refresh?: boolean;
+  }) => (await api.get('/catalyst-model/scan', { params })).data,
+  getAutoTrader: async () => (await api.get('/catalyst-model/autotrader')).data,
+  updateAutoTrader: async (body: Partial<PeadAutoTraderConfig>) =>
+    (await api.post('/catalyst-model/autotrader', body)).data,
+  runAutoTraderNow: async (): Promise<{ success: boolean; job_id: string; message: string }> =>
+    (await api.post('/catalyst-model/autotrader/run-now')).data,
+};
+
+export const tradeAutopsyApi = {
+  get: async (params?: { limit?: number; source?: 'auto' | 'recent_trades' | 'db'; refresh?: boolean }) =>
+    (await api.get('/trade-autopsy', { params })).data,
+  evaluateGuard: async (body: {
+    symbol: string;
+    side: 'BUY' | 'SELL';
+    amount: number;
+    current_day_change_pct?: number;
+    rvol?: number;
+    recent_5d_return_pct?: number;
+    intended_hold_days?: number;
+  }) => (await api.post('/trade-autopsy/guard', body)).data,
+};
+
+export const biotechModelApi = {
+  getOverview: async () => (await api.get('/biotech-model/overview')).data,
+  search: async (params: {
+    ticker?: string;
+    sponsor?: string;
+    condition?: string;
+    phase?: 'PHASE2' | 'PHASE3';
+    limit?: number;
+  }) => (await api.get('/biotech-model/search', { params })).data,
+  score: async (params: {
+    nct_id: string;
+    ticker?: string;
+    kalshi_yes_price?: number;
+    completed?: boolean;
+    refresh?: boolean;
+  }) => (await api.get('/biotech-model/score', { params })).data,
 };
 
 // ── Theses — the user's own story on each stock (backend: services/theses.py,
