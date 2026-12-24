@@ -55,6 +55,7 @@ KALSHI_READ_HOSTS = [h for h in _DEFAULT_KALSHI_HOSTS if h]
 _model_lock = threading.Lock()
 _model_instance: Optional[KalshiMentionsModel] = None
 _scan_cache: Dict[str, Tuple[float, Dict[str, Any]]] = {}
+_raw_markets_cache: Optional[Tuple[float, List[Dict[str, Any]], Dict[str, Any]]] = None
 _SCAN_TTL_SECONDS = 300  # 5 min cache for live scans (protects Kalshi rate limits)
 _series_cache: Optional[Tuple[float, List[Dict[str, Any]]]] = None
 _SERIES_TTL_SECONDS = 21600  # 6 hours
@@ -254,16 +255,23 @@ async def _discover_mention_series(client: httpx.AsyncClient) -> Tuple[List[Dict
             "volume": vol,
         }
 
-    # Split into two pools so high-volume speech/media/politics Mentions series are ALWAYS
-    # queried first (never crowded out by 400+ inactive historical KXEARNINGSMENTION* tickers).
+    # Split into pools so BOTH high-volume evergreen speech series AND brand-new recently-updated
+    # speech & earnings Mentions series are queried first (never crowded out by historical tickers).
     speech_series = [s for s in by_ticker.values() if not s["ticker"].startswith(("KXEARNINGS", "KXEARN"))]
     earnings_series = [s for s in by_ticker.values() if s["ticker"].startswith(("KXEARNINGS", "KXEARN"))]
 
-    speech_series.sort(key=lambda x: (x["volume"], x["last_updated_ts"]), reverse=True)
-    earnings_series.sort(key=lambda x: (x["last_updated_ts"], x["volume"]), reverse=True)
+    speech_by_vol = sorted(speech_series, key=lambda x: (x["volume"], x["last_updated_ts"]), reverse=True)
+    speech_by_recency = sorted(speech_series, key=lambda x: (x["last_updated_ts"], x["volume"]), reverse=True)
+    earnings_by_recency = sorted(earnings_series, key=lambda x: (x["last_updated_ts"], x["volume"]), reverse=True)
 
-    # Interleave: top 25 active speech/media series first, then top 25 most recently updated earnings series, then rest
-    discovered = speech_series[:25] + earnings_series[:25] + speech_series[25:] + earnings_series[25:]
+    seen_t: set[str] = set()
+    discovered: List[Dict[str, Any]] = []
+    for pool in (speech_by_vol[:18], speech_by_recency[:18], earnings_by_recency[:24], speech_by_vol[18:], earnings_by_recency[24:]):
+        for item in pool:
+            if item["ticker"] not in seen_t:
+                seen_t.add(item["ticker"])
+                discovered.append(item)
+
     meta["series_discovered"] = len(discovered)
     meta["speech_series_count"] = len(speech_series)
     meta["earnings_series_count"] = len(earnings_series)
@@ -276,20 +284,30 @@ async def _fetch_open_mention_markets(
     client: httpx.AsyncClient,
     min_hours_to_close: float = -1.0,
     max_hours_to_close: float = 87600.0,
+    refresh: bool = False,
 ) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
     """
     Fast, zero-clutter discovery of live open non-sports Mentions markets:
-      1. Discover all non-sports Mentions series via GET /series?category=Mentions&include_volume=true
-         (cached 6h), prioritizing high-volume speech/media Mentions + recently-updated earnings calls.
-      2. Query GET /markets?series_ticker={S}&status=open&limit=200 paced strictly below Kalshi's
-         public 10 req/s rate limit (concurrency=2, 260ms spacing -> ~6 req/s, zero 429s).
+      1. Reuse 5-min raw open-markets cache unless refresh=True (makes strategy/sizing toggles instant!).
+      2. Discover all non-sports Mentions series via GET /series?category=Mentions&include_volume=true
+         (cached 6h), prioritizing high-volume + recently-updated speech/media & earnings Mentions.
+      3. Query GET /markets?series_ticker={S}&status=open&limit=200 paced strictly below Kalshi's
+         public 10 req/s rate limit (concurrency=2, 240ms spacing -> ~7 req/s, zero 429s).
     """
+    global _raw_markets_cache
+    now_ts = time.time()
+    if not refresh and _raw_markets_cache and _raw_markets_cache[0] > now_ts:
+        cached_mkts, cached_diag = _raw_markets_cache[1], dict(_raw_markets_cache[2])
+        cached_diag["raw_cache_hit"] = True
+        return cached_mkts, cached_diag
+
     now = _now()
     found_by_ticker: Dict[str, Dict[str, Any]] = {}
     series_list, s_meta = await _discover_mention_series(client)
 
     diag: Dict[str, Any] = {
         **s_meta,
+        "raw_cache_hit": False,
         "series_queried": 0,
         "series_sample": [s["ticker"] for s in series_list[:10]],
         "series_with_open_markets": [],
@@ -343,11 +361,15 @@ async def _fetch_open_mention_markets(
                 diag["errors"].append(f"{s_ticker}: {e}")
                 if "429" in str(e):
                     rate_limited = True
-            await asyncio.sleep(0.28)
+            await asyncio.sleep(0.24)
 
-    # Query top 40 prioritized non-sports Mentions series (25 speech/media + 15 earnings)
-    await asyncio.gather(*[_query_series(s) for s in series_list[:40]])
-    return list(found_by_ticker.values()), diag
+    # Query up to 55 prioritized non-sports Mentions series (volume + recency across speech & earnings)
+    await asyncio.gather(*[_query_series(s) for s in series_list[:55]])
+    mkts_out = list(found_by_ticker.values())
+    # Never poison the raw cache with an empty result when errors occurred
+    if mkts_out or not diag["errors"]:
+        _raw_markets_cache = (now_ts + _SCAN_TTL_SECONDS, mkts_out, diag)
+    return mkts_out, diag
 
 
 async def _fetch_orderbook_top(client: httpx.AsyncClient, ticker: str) -> Dict[str, Any]:
@@ -464,6 +486,7 @@ async def scan_live_mentions(
             client,
             min_hours_to_close=min_hours_to_close,
             max_hours_to_close=max_hours_to_close,
+            refresh=refresh,
         )
 
         # Score ALL discovered non-sports Mentions directly from Kalshi's live top-of-book
@@ -559,7 +582,8 @@ async def scan_live_mentions(
         "signals": actionable,
         "skipped": skipped[:40] if include_skips else [],
     }
-    _scan_cache[cache_key] = (now_ts + _SCAN_TTL_SECONDS, payload)
+    if markets or not diag.get("errors"):
+        _scan_cache[cache_key] = (now_ts + _SCAN_TTL_SECONDS, payload)
     return payload
 
 
