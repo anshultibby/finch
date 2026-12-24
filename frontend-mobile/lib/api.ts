@@ -1104,6 +1104,39 @@ export const biotechModelApi = {
   }) => (await api.get('/biotech-model/score', { params })).data,
 };
 
+export const kalshiMentionsApi = {
+  getOverview: async () => (await api.get('/kalshi-mentions/overview')).data,
+  scan: async (params?: {
+    bankroll_dollars?: number;
+    max_event_risk_pct?: number;
+    min_yes_cents?: number;
+    max_yes_cents?: number;
+    max_spread_cents?: number;
+    min_net_roi_pct?: number;
+    include_skips?: boolean;
+    refresh?: boolean;
+  }) => (await api.get('/kalshi-mentions/scan', { params })).data,
+  listPicks: async (limit = 100) => (await api.get('/kalshi-mentions/picks', { params: { limit } })).data,
+  logPick: async (body: {
+    ticker: string;
+    event_ticker?: string;
+    bucket?: string;
+    title?: string;
+    word_label?: string;
+    entry_no_ask_cents: number;
+    entry_yes_bid_cents?: number;
+    entry_spread_cents?: number;
+    model_no_prob?: number;
+    expected_net_roi_pct?: number;
+    contracts?: number;
+    event_close_time?: string | null;
+    notes?: string;
+  }) => (await api.post('/kalshi-mentions/picks', body)).data,
+  deletePick: async (pickId: string) =>
+    (await api.delete(`/kalshi-mentions/picks/${encodeURIComponent(pickId)}`)).data,
+  refreshPicks: async () => (await api.post('/kalshi-mentions/picks/refresh')).data,
+};
+
 // ── Theses — the user's own story on each stock (backend: services/theses.py,
 // stored in the memory store at store/theses/) ─────────────────────────────
 

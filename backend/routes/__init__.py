@@ -24,6 +24,7 @@ from .theses import router as theses_router
 from .catalyst_model import router as catalyst_model_router
 from .trade_autopsy import router as trade_autopsy_router
 from .biotech_model import router as biotech_model_router
+from .kalshi_mentions import router as kalshi_mentions_router
 
 __all__ = [
     "chat_router",
@@ -49,5 +50,6 @@ __all__ = [
     "catalyst_model_router",
     "trade_autopsy_router",
     "biotech_model_router",
+    "kalshi_mentions_router",
 ]
 

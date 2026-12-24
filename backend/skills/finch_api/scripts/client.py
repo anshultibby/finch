@@ -640,3 +640,78 @@ def score_biotech_trial(
     if kalshi_yes_price is not None:
         params["kalshi_yes_price"] = kalshi_yes_price
     return _request("GET", "/biotech-model/score", params=params, timeout=60)
+
+
+# ── Kalshi Non-Sports Mentions Tracker (Engine 3 · Model M1) ─────────────────
+
+def get_kalshi_mentions_overview() -> Dict[str, Any]:
+    """Fetch audited walk-forward OOS scorecard and Empirical Bayes priors for Kalshi Mentions (Model M1)."""
+    return _request("GET", "/kalshi-mentions/overview", timeout=30)
+
+
+def scan_kalshi_mentions(
+    bankroll_dollars: float = 10_000.0,
+    max_event_risk_pct: float = 2.0,
+    min_yes_cents: int = 15,
+    max_yes_cents: int = 85,
+    max_spread_cents: int = 4,
+    min_net_roi_pct: float = 4.0,
+    include_skips: bool = False,
+    refresh: bool = False,
+) -> Dict[str, Any]:
+    """Scan live open Kalshi non-sports Mentions L2 order books and return fee-adjusted BUY NO setups."""
+    params: Dict[str, Any] = {
+        "bankroll_dollars": bankroll_dollars,
+        "max_event_risk_pct": max_event_risk_pct,
+        "min_yes_cents": min_yes_cents,
+        "max_yes_cents": max_yes_cents,
+        "max_spread_cents": max_spread_cents,
+        "min_net_roi_pct": min_net_roi_pct,
+        "include_skips": str(include_skips).lower(),
+        "refresh": str(refresh).lower(),
+    }
+    return _request("GET", "/kalshi-mentions/scan", params=params, timeout=60)
+
+
+def list_kalshi_mention_picks(limit: int = 100) -> Dict[str, Any]:
+    """List the user's tracked Kalshi Mentions NO picks, realized P&L, and live CLV decay monitor."""
+    return _request("GET", "/kalshi-mentions/picks", params={"limit": limit}, timeout=30)
+
+
+def log_kalshi_mention_pick(
+    ticker: str,
+    entry_no_ask_cents: int,
+    event_ticker: Optional[str] = None,
+    title: Optional[str] = None,
+    word_label: Optional[str] = None,
+    entry_yes_bid_cents: Optional[int] = None,
+    entry_spread_cents: int = 2,
+    contracts: int = 100,
+    event_close_time: Optional[str] = None,
+    notes: Optional[str] = None,
+) -> Dict[str, Any]:
+    """Log a Kalshi Mentions NO pick to the paper/live CLV tracker."""
+    body: Dict[str, Any] = {
+        "ticker": ticker,
+        "entry_no_ask_cents": int(entry_no_ask_cents),
+        "entry_spread_cents": int(entry_spread_cents),
+        "contracts": int(contracts),
+    }
+    if event_ticker:
+        body["event_ticker"] = event_ticker
+    if title:
+        body["title"] = title
+    if word_label:
+        body["word_label"] = word_label
+    if entry_yes_bid_cents is not None:
+        body["entry_yes_bid_cents"] = int(entry_yes_bid_cents)
+    if event_close_time:
+        body["event_close_time"] = event_close_time
+    if notes:
+        body["notes"] = notes
+    return _request("POST", "/kalshi-mentions/picks", body=body, timeout=30)
+
+
+def refresh_kalshi_mention_picks() -> Dict[str, Any]:
+    """Refresh pre-close CLV snapshots and auto-settle resolved Kalshi Mentions picks."""
+    return _request("POST", "/kalshi-mentions/picks/refresh", timeout=60)

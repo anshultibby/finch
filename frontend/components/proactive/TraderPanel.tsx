@@ -15,6 +15,7 @@ import AgentTabView from '@/components/home/AgentTabView';
 import CatalystModelPanel from '@/components/proactive/CatalystModelPanel';
 import TradeAutopsyPanel from '@/components/proactive/TradeAutopsyPanel';
 import BiotechModelPanel from '@/components/proactive/BiotechModelPanel';
+import KalshiMentionsPanel from '@/components/proactive/KalshiMentionsPanel';
 import { fmtUsd, fmtPct, ui } from './shared';
 
 // The trust surface. Nothing executes without the user: approvals are
@@ -33,7 +34,7 @@ export default function TraderPanel({ embedded = false }: { embedded?: boolean }
   const [events, setEvents] = useState<AgentEvent[]>([]);
   const [requireApproval, setRequireApproval] = useState<boolean | null>(null);
   const [toggling, setToggling] = useState(false);
-  const [engineTab, setEngineTab] = useState<'all' | 'catalyst' | 'biotech' | 'autopsy'>('all');
+  const [engineTab, setEngineTab] = useState<'all' | 'catalyst' | 'biotech' | 'kalshi' | 'autopsy'>('all');
 
   const load = useCallback(async () => {
     if (!user) return;
@@ -119,6 +120,7 @@ export default function TraderPanel({ embedded = false }: { embedded?: boolean }
             { key: 'all' as const, label: 'All Engines' },
             { key: 'catalyst' as const, label: 'Catalyst Drift · Model B2' },
             { key: 'biotech' as const, label: 'Biotech / FDA Odds' },
+            { key: 'kalshi' as const, label: 'Kalshi Mentions · M1' },
             { key: 'autopsy' as const, label: 'Trade Autopsy & Guard' },
           ].map(t => (
             <button
@@ -137,6 +139,7 @@ export default function TraderPanel({ embedded = false }: { embedded?: boolean }
         <div className="space-y-4">
           {(engineTab === 'all' || engineTab === 'catalyst') && <CatalystModelPanel />}
           {(engineTab === 'all' || engineTab === 'biotech') && <BiotechModelPanel onIdeaLogged={load} />}
+          {(engineTab === 'all' || engineTab === 'kalshi') && <KalshiMentionsPanel />}
           {(engineTab === 'all' || engineTab === 'autopsy') && <TradeAutopsyPanel />}
         </div>
 

@@ -88,6 +88,7 @@ Both frontends call the same backend. The API function names in `lib/api.ts` sho
 | Tasks (agent's long-running work) | ✅ | ✅ | One markdown file per task at `tasks/{slug}.md` with YAML frontmatter (status/opened/symbols/review); syncs to `agent_tasks` via the same hook pattern as stock analysis. Read-only API — the file is the source of truth, so users steer tasks by asking the agent. See `skills/library/SKILL.md` |
 | Widgets (agent-built live dashboards) | ✅ | ✅ | Declarative JSON spec + fixed tile renderer; `/widgets` API + `skills/widgets`; public share page `/share/widget/[slug]` w/ OG + clone CTA; view-driven refresh cache; per-tile source citations. **Replaced the old Visualizations gallery** (deleted Aug 2026). Mobile parity shipped Aug 5 2026: `frontend-mobile/components/widgets/` (SVG charts, WebView Plotly for `chart_spec`), list/detail screens under `app/widgets/`, Sidebar entry; publish→share sheet (web share URL); edit-via-chat-drawer is web-only. See `docs/widgets/spec.md` |
 | Portfolio "Today" AI digest | ✅ | ✅ | `/insights/portfolio-digest`; watchlist fallback |
+| Kalshi Mentions Tracker · M1 (Engine 3) | ✅ | ✅ | `/kalshi-mentions/*`, `skills/kalshi_mentions`, `KalshiMentionsPanel` in `TraderPanel` (web) + `/kalshi-mentions` screen (mobile); Empirical Bayes base-rate filter + live L2 NO-ask scan + CLV decay kill-switch |
 | Smart move alerts (push + why) | — | ✅ | `services/market_monitor.py`; push is mobile-only |
 | App icon badge (unread) | — | ✅ | Mobile-only by nature |
 | Swaps (tax-loss harvesting) | ✅ | ❌ | Complex feature |

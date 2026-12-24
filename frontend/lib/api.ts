@@ -1773,6 +1773,238 @@ export const biotechModelApi = {
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
+// Kalshi Non-Sports Mentions Tracker API (Engine 3 · Model M1)
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface KalshiMentionsScorecardHighlights {
+  full_net_roi_pct: number;
+  full_trades: number;
+  full_events: number;
+  full_event_t_stat: number;
+  full_sharpe: number;
+  oos_net_roi_pct: number;
+  oos_plus_1c_roi_pct: number;
+  oos_plus_2c_roi_pct: number;
+  oos_liquid_5k_roi_pct: number;
+  oos_trades: number;
+  oos_events: number;
+  oos_win_rate_pct: number;
+  oos_avg_no_ask_cents: number;
+  oos_event_t_stat: number;
+  oos_day_t_stat: number;
+  oos_sharpe: number;
+  oos_avg_clv_drift_cents: number;
+  sports_control_roi_pct: number;
+  vetoed_words_roi_pct: number | null;
+  vetoed_words_n: number;
+  positive_months: string;
+}
+
+export interface KalshiMentionsOverviewResponse {
+  model_name: string;
+  strategy_thesis: string;
+  scorecard: {
+    dataset?: {
+      source: string;
+      timespan: string;
+      execution_rule: string;
+      walk_forward: string;
+    };
+    highlights?: KalshiMentionsScorecardHighlights;
+    buckets?: Array<{
+      label: string;
+      trades: number;
+      events: number;
+      avg_no_ask_cents: number;
+      win_rate_pct: number;
+      net_roi_pct: number;
+      avg_clv_drift_cents: number;
+    }>;
+    monthly?: Array<{
+      ym: string;
+      trades: number;
+      events: number;
+      win_rate_pct: number;
+      net_roi_pct: number;
+      avg_clv_drift_cents: number;
+    }>;
+    calibration?: Array<{
+      yes_band: string;
+      n_markets: number;
+      avg_yes_cents: number;
+      actual_yes_pct: number;
+      no_edge_pp: number;
+      avg_clv_drift_cents: number;
+    }>;
+  };
+  model_summary: {
+    global_non_sports_yes_rate_pct: number;
+    prior_weight: number;
+    structural_word_veto_cutoff_pct: number;
+    series_tracked: number;
+    words_tracked: number;
+  };
+  top_series_priors: Array<{
+    series: string;
+    bucket: string;
+    n_markets: number;
+    yes_rate_pct: number;
+    no_rate_pct: number;
+  }>;
+  example_vetoed_high_hit_words: Array<{
+    word: string;
+    n_markets: number;
+    yes_rate_pct: number;
+  }>;
+}
+
+export interface KalshiMentionSignal {
+  ticker: string;
+  event_ticker: string;
+  series: string;
+  bucket: string;
+  title: string;
+  word_label: string;
+  word_token: string;
+  yes_bid_cents: number;
+  no_ask_cents: number;
+  spread_cents: number;
+  market_no_prob: number;
+  prior_no_prob: number;
+  blended_no_prob: number;
+  fee_cents: number;
+  expected_net_roi_pct: number;
+  edge_pp: number;
+  series_n: number;
+  series_yes_rate: number;
+  word_n: number;
+  word_yes_rate: number | null;
+  signal: string;
+  skip_reason: string | null;
+  quarter_kelly_frac: number;
+  suggested_risk_dollars: number;
+  suggested_contracts: number;
+  event_word_count: number;
+  event_cap_applied: boolean;
+  volume: number;
+  open_interest: number;
+  no_ask_depth: number;
+  close_time: string | null;
+  hours_to_close: number | null;
+}
+
+export interface KalshiMentionsScanResponse {
+  scanned_at: string;
+  total_open_non_sports_mentions: number;
+  orderbooks_checked: number;
+  actionable_count: number;
+  unique_events_actionable: number;
+  signals: KalshiMentionSignal[];
+  skipped: KalshiMentionSignal[];
+}
+
+export interface KalshiMentionPick {
+  id: string;
+  ticker: string;
+  event_ticker: string;
+  series: string;
+  bucket: string;
+  title: string;
+  word_label: string;
+  side: string;
+  entry_no_ask_cents: number;
+  entry_yes_bid_cents: number;
+  entry_spread_cents: number;
+  model_no_prob: number;
+  expected_net_roi_pct: number;
+  fee_cents: number;
+  contracts: number;
+  risk_dollars: number;
+  event_close_time: string | null;
+  clv_snapshot_no_cents: number | null;
+  clv_snapshot_at: string | null;
+  clv_cents: number | null;
+  status: 'open' | 'settled' | 'cancelled';
+  result: string | null;
+  realized_pnl_dollars: number | null;
+  realized_roi_pct: number | null;
+  settled_at: string | null;
+  created_at: string | null;
+  notes: string | null;
+}
+
+export interface KalshiMentionPicksSummary {
+  open_count: number;
+  settled_count: number;
+  unique_events_tracked: number;
+  open_risk_dollars: number;
+  settled_risk_dollars: number;
+  realized_pnl_dollars: number;
+  realized_roi_pct: number | null;
+  win_rate_pct: number | null;
+  rolling_clv_count: number;
+  avg_clv_cents: number | null;
+  positive_clv_pct: number | null;
+  kill_switch: {
+    status: 'calibrating' | 'healthy' | 'watch' | 'decay_alert';
+    label: string;
+    message: string;
+  };
+  open_event_exposure: Array<{
+    event_ticker: string;
+    series: string;
+    bucket: string;
+    word_count: number;
+    risk_dollars: number;
+  }>;
+}
+
+export interface KalshiMentionPicksResponse {
+  summary: KalshiMentionPicksSummary;
+  picks: KalshiMentionPick[];
+  updated?: number;
+  settled?: number;
+}
+
+export const kalshiMentionsApi = {
+  getOverview: async (): Promise<KalshiMentionsOverviewResponse> =>
+    (await api.get('/kalshi-mentions/overview')).data,
+  scan: async (params?: {
+    bankroll_dollars?: number;
+    max_event_risk_pct?: number;
+    min_yes_cents?: number;
+    max_yes_cents?: number;
+    max_spread_cents?: number;
+    min_net_roi_pct?: number;
+    include_skips?: boolean;
+    refresh?: boolean;
+  }): Promise<KalshiMentionsScanResponse> =>
+    (await api.get('/kalshi-mentions/scan', { params })).data,
+  listPicks: async (limit = 100): Promise<KalshiMentionPicksResponse> =>
+    (await api.get('/kalshi-mentions/picks', { params: { limit } })).data,
+  logPick: async (body: {
+    ticker: string;
+    event_ticker?: string;
+    bucket?: string;
+    title?: string;
+    word_label?: string;
+    entry_no_ask_cents: number;
+    entry_yes_bid_cents?: number;
+    entry_spread_cents?: number;
+    model_no_prob?: number;
+    expected_net_roi_pct?: number;
+    contracts?: number;
+    event_close_time?: string | null;
+    notes?: string;
+  }): Promise<KalshiMentionPick> =>
+    (await api.post('/kalshi-mentions/picks', body)).data,
+  deletePick: async (pickId: string): Promise<{ deleted: boolean; id: string }> =>
+    (await api.delete(`/kalshi-mentions/picks/${encodeURIComponent(pickId)}`)).data,
+  refreshPicks: async (): Promise<KalshiMentionPicksResponse> =>
+    (await api.post('/kalshi-mentions/picks/refresh')).data,
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
 // Watchlist API
 // ─────────────────────────────────────────────────────────────────────────────
 

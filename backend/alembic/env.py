@@ -16,6 +16,7 @@ from core.config import Config
 from core.database import Base
 from models.user import SnapTradeUser, UserAuthToken  # Import all models here
 from models.jobs import ScheduledJob
+from models.kalshi_mentions import KalshiMentionPick
 
 # this is the Alembic Config object
 config = context.config

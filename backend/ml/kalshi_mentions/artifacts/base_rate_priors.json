@@ -1,0 +1,12518 @@
+{
+  "global_yes_rate": 0.44032,
+  "prior_weight": 0.35,
+  "structural_word_yes_cutoff": 0.72,
+  "min_word_obs_for_veto": 3,
+  "bucket_stats": {
+    "Press Briefings & Congress": [
+      1269,
+      531
+    ],
+    "Corporate Earnings": [
+      1728,
+      996
+    ],
+    "Other Speeches & Events": [
+      2855,
+      1125
+    ],
+    "Political Speeches": [
+      4879,
+      2146
+    ],
+    "Late Night & Media": [
+      906,
+      326
+    ]
+  },
+  "series_stats": {
+    "KXSECPRESSMENTION": [
+      1044,
+      440
+    ],
+    "KXEARNINGSMENTIONNVDA": [
+      75,
+      45
+    ],
+    "KXSTARMERMENTION": [
+      117,
+      35
+    ],
+    "KXOSCARMENTION": [
+      28,
+      15
+    ],
+    "KXEARNINGSMENTIONADOBE": [
+      10,
+      7
+    ],
+    "KXEARNINGSMENTIONDOLLARGENERAL": [
+      8,
+      6
+    ],
+    "KXDJTNATOMENTION": [
+      28,
+      7
+    ],
+    "KXDJTJUSTICEMENTION": [
+      25,
+      13
+    ],
+    "KXLUTNICKFTNMENTION": [
+      17,
+      0
+    ],
+    "KXLEAVITTSMFMENTION": [
+      35,
+      8
+    ],
+    "KXBESSENTMTPMENTION": [
+      71,
+      36
+    ],
+    "KXEARNINGSMENTIONFDX": [
+      31,
+      21
+    ],
+    "KXEARNINGSMENTIONNIO": [
+      15,
+      9
+    ],
+    "KXEARNINGSMENTIONNKE": [
+      48,
+      24
+    ],
+    "KXEARNINGSMENTIONMU": [
+      35,
+      16
+    ],
+    "KXEARNINGSMENTIONMSFT": [
+      67,
+      47
+    ],
+    "KXEARNINGSMENTIONTSLA": [
+      78,
+      49
+    ],
+    "KXEARNINGSMENTIONAAPL": [
+      57,
+      39
+    ],
+    "KXEARNINGSMENTIONMETA": [
+      69,
+      38
+    ],
+    "KXEARNINGSMENTIONGOOGL": [
+      53,
+      26
+    ],
+    "KXEARNINGSMENTIONAMZN": [
+      60,
+      36
+    ],
+    "KXEARNINGSMENTIONPLTR": [
+      52,
+      16
+    ],
+    "KXEARNINGSMENTIONF": [
+      15,
+      6
+    ],
+    "KXEARNINGSMENTIONGME": [
+      4,
+      0
+    ],
+    "KXEARNINGSMENTIONAMC": [
+      32,
+      15
+    ],
+    "KXEARNINGSMENTIONAMD": [
+      35,
+      21
+    ],
+    "KXEARNINGSMENTIONUBER": [
+      58,
+      20
+    ],
+    "KXEARNINGSMENTIONDIS": [
+      45,
+      27
+    ],
+    "KXEARNINGSMENTIONNFLX": [
+      56,
+      35
+    ],
+    "KXEARNINGSMENTIONALIBABA": [
+      8,
+      3
+    ],
+    "KXEARNINGSMENTIONCOINBASE": [
+      33,
+      29
+    ],
+    "KXEARNINGSMENTIONLUCID": [
+      15,
+      3
+    ],
+    "KXMMMENTION": [
+      59,
+      25
+    ],
+    "KXTRUMPMENTION": [
+      2266,
+      1026
+    ],
+    "KXCANDEBMENTION": [
+      30,
+      23
+    ],
+    "KXBIDENMENTION": [
+      67,
+      19
+    ],
+    "KXWWDCMENTION": [
+      20,
+      1
+    ],
+    "KXBTCMENTIONVANCE": [
+      17,
+      7
+    ],
+    "KXBTCMENTIONULBRICHT": [
+      12,
+      7
+    ],
+    "KXBILATERALMENTION": [
+      82,
+      38
+    ],
+    "KXNYCMDEBMENTION": [
+      54,
+      31
+    ],
+    "KXHEGSETHMENTION": [
+      52,
+      27
+    ],
+    "KXVANCEMENTION": [
+      355,
+      159
+    ],
+    "KXALTMANMENTION": [
+      53,
+      10
+    ],
+    "KXEARNINGSMENTIONMSTR": [
+      8,
+      4
+    ],
+    "KXEARNINGSMENTIONBLK": [
+      23,
+      11
+    ],
+    "KXEARNINGSMENTIONORCL": [
+      27,
+      10
+    ],
+    "KXKAMALAMENTION": [
+      81,
+      23
+    ],
+    "KXBERNIEMENTION": [
+      173,
+      88
+    ],
+    "KXSOUTHPARKMENTION": [
+      119,
+      16
+    ],
+    "KXMRBEASTMENTION": [
+      214,
+      106
+    ],
+    "KXTRUMPMENTIONDURATION": [
+      53,
+      26
+    ],
+    "KXSWIFTMENTION": [
+      120,
+      33
+    ],
+    "KXEARNINGSMENTIONWMT": [
+      32,
+      20
+    ],
+    "KXAPPLEMENTION": [
+      15,
+      2
+    ],
+    "KXMAMDANIMENTION": [
+      582,
+      210
+    ],
+    "KXVLADTENEVMENTION": [
+      30,
+      7
+    ],
+    "KXEARNINGSMENTIONCBRL": [
+      13,
+      7
+    ],
+    "KXZUCKMENTION": [
+      26,
+      3
+    ],
+    "KXEARNINGSMENTIONCOST": [
+      18,
+      14
+    ],
+    "KXEARNINGSMENTIONBAC": [
+      24,
+      19
+    ],
+    "KXEARNINGSMENTIONTSMC": [
+      12,
+      12
+    ],
+    "KXNYCMAYORDEBATEMENTION": [
+      96,
+      60
+    ],
+    "KXEARNINGSMENTIONSBUX": [
+      28,
+      12
+    ],
+    "KXEARNINGSMENTIONHOOD": [
+      12,
+      10
+    ],
+    "KXEARNINGSMENTIONCMG": [
+      11,
+      7
+    ],
+    "KXEARNINGSMENTIONINTC": [
+      26,
+      16
+    ],
+    "KXCONGRESSMENTION": [
+      95,
+      51
+    ],
+    "KXEARNINGSMENTIONPEP": [
+      10,
+      5
+    ],
+    "KXLEAVITTMENTIONDURATION": [
+      80,
+      25
+    ],
+    "KXKIMMELMENTION": [
+      164,
+      61
+    ],
+    "KXROGANMENTION": [
+      23,
+      6
+    ],
+    "KXZELENSKYYMENTION": [
+      32,
+      16
+    ],
+    "KXNETANYAHUMENTION": [
+      20,
+      13
+    ],
+    "KXCOSTAMENTION": [
+      16,
+      5
+    ],
+    "KXSCHUMERMENTION": [
+      20,
+      4
+    ],
+    "KXSURVIVORMENTION": [
+      174,
+      50
+    ],
+    "KXCOOPERMENTION": [
+      46,
+      27
+    ],
+    "KXEARNINGSMENTIONDAL": [
+      23,
+      18
+    ],
+    "KXEARNINGSMENTIONJPM": [
+      27,
+      17
+    ],
+    "KXSNLMENTION": [
+      116,
+      29
+    ],
+    "KXEARNINGSMENTIONGS": [
+      23,
+      11
+    ],
+    "KXEARNINGSMENTIONAXP": [
+      11,
+      5
+    ],
+    "KXEARNINGSMENTIONPG": [
+      24,
+      12
+    ],
+    "KXEARNINGSMENTIONHIMS": [
+      13,
+      9
+    ],
+    "KXCENAMENTION": [
+      2,
+      0
+    ],
+    "KXJOHNSONMENTION": [
+      39,
+      25
+    ],
+    "KXEARNINGSMENTIONCAVA": [
+      12,
+      8
+    ],
+    "KXEARNINGSMENTIONDKNG": [
+      13,
+      9
+    ],
+    "KXEARNINGSMENTIONLYFT": [
+      12,
+      6
+    ],
+    "KXEARNINGSMENTIONCELH": [
+      12,
+      5
+    ],
+    "KXLEBRONMENTION": [
+      21,
+      1
+    ],
+    "KXVIEWMENTION": [
+      8,
+      2
+    ],
+    "KXEARNINGSMENTIONUAL": [
+      25,
+      16
+    ],
+    "KXEARNINGSMENTIONKO": [
+      10,
+      4
+    ],
+    "KXMELANIAMENTION": [
+      54,
+      9
+    ],
+    "KXAOCMENTION": [
+      46,
+      20
+    ],
+    "KXREEVESMENTION": [
+      12,
+      3
+    ],
+    "KXCOLBERTMENTION": [
+      130,
+      41
+    ],
+    "KXMIRANMENTION": [
+      24,
+      11
+    ],
+    "KXBARRMENTION": [
+      28,
+      17
+    ],
+    "KXWALLERMENTION": [
+      24,
+      10
+    ],
+    "KXDILLONMENTION": [
+      13,
+      6
+    ],
+    "KXTRUMPMENTIONB": [
+      1103,
+      522
+    ],
+    "KXBENIOFFMENTION": [
+      12,
+      3
+    ],
+    "KXLATENIGHTMENTION": [
+      141,
+      38
+    ],
+    "KXFRANKLINMENTION": [
+      10,
+      3
+    ],
+    "KXMAHERMENTION": [
+      21,
+      10
+    ],
+    "KXEARNINGSMENTIONAAL": [
+      24,
+      14
+    ],
+    "KXKARDASHIANMENTION": [
+      14,
+      3
+    ],
+    "KXEARNINGSMENTIONROKU": [
+      12,
+      4
+    ],
+    "KXEARNINGSMENTIONRDDT": [
+      10,
+      5
+    ],
+    "KXTHREADGUYMENTION": [
+      15,
+      7
+    ],
+    "KXTBPNMENTION": [
+      34,
+      11
+    ],
+    "KXJENSENMENTION": [
+      56,
+      24
+    ],
+    "KXGRIFFINMENTION": [
+      15,
+      1
+    ],
+    "KXDIMONMENTION": [
+      40,
+      23
+    ],
+    "KXNADALMENTION": [
+      13,
+      0
+    ],
+    "KXEARNINGSMENTIONPYPL": [
+      15,
+      8
+    ],
+    "KXSHAQMENTION": [
+      12,
+      1
+    ],
+    "KXBARKLEYMENTION": [
+      13,
+      3
+    ],
+    "KXECBMENTION": [
+      19,
+      13
+    ],
+    "KXEARNINGSMENTIONMCD": [
+      12,
+      7
+    ],
+    "KXEARNINGSMENTIONABNB": [
+      10,
+      4
+    ],
+    "KXEARNINGSMENTIONSNAP": [
+      12,
+      8
+    ],
+    "KXZIWEMENTION": [
+      26,
+      5
+    ],
+    "KX60MINMENTION": [
+      39,
+      17
+    ],
+    "KXSCOTUSMENTION": [
+      15,
+      7
+    ],
+    "KXCUOMOMENTION": [
+      11,
+      6
+    ],
+    "KXEARNINGSMENTIONCRWV": [
+      10,
+      6
+    ],
+    "KXEARNINGSMENTIONRKLB": [
+      12,
+      9
+    ],
+    "KXEARNINGSMENTIONNBIS": [
+      10,
+      5
+    ],
+    "KXEARNINGSMENTIONCRCL": [
+      8,
+      6
+    ],
+    "KXNEWSOMMENTION": [
+      93,
+      37
+    ],
+    "KXEARNINGSMENTIONTGT": [
+      12,
+      4
+    ],
+    "KXEARNINGSMENTIONHD": [
+      10,
+      4
+    ],
+    "KXZAKARIAMENTION": [
+      40,
+      13
+    ],
+    "KXACOOPERMENTION": [
+      50,
+      10
+    ],
+    "KXALTHOFFMENTION": [
+      14,
+      4
+    ],
+    "KXMVEMENTIONSSINGLE": [
+      153,
+      61
+    ],
+    "KXMINAJMENTION": [
+      10,
+      4
+    ],
+    "KXBUSHMENTION": [
+      12,
+      2
+    ],
+    "KXACKMANMENTION": [
+      12,
+      3
+    ],
+    "KXEARNINGSMENTIONCRWD": [
+      10,
+      7
+    ],
+    "KXEARNINGSMENTIONMRVL": [
+      10,
+      5
+    ],
+    "KXEARNINGSMENTIONRY": [
+      10,
+      8
+    ],
+    "KXEARNINGSMENTIONCRM": [
+      11,
+      8
+    ],
+    "KXEARNINGSMENTIONKR": [
+      13,
+      9
+    ],
+    "KXWALESMENTION": [
+      8,
+      3
+    ],
+    "KXEARNINGSMENTIONULTA": [
+      12,
+      8
+    ],
+    "KXEARNINGSMENTIONHPE": [
+      10,
+      8
+    ],
+    "KXCFBMENTION": [
+      22,
+      14
+    ],
+    "KXPSAKIMENTION": [
+      35,
+      15
+    ],
+    "KXEARNINGSMENTIONADBE": [
+      11,
+      6
+    ],
+    "KXEARNINGSMENTIONCHWY": [
+      12,
+      6
+    ],
+    "KXEARNINGSMENTIONAVGO": [
+      10,
+      5
+    ],
+    "KXGAMEDAYMENTION": [
+      10,
+      0
+    ],
+    "KXAWARDMENTION": [
+      24,
+      7
+    ],
+    "KXTHEWEEKNIGHTMENTION": [
+      46,
+      21
+    ],
+    "KXCARLSONMENTION": [
+      13,
+      4
+    ],
+    "KXBANNONMENTION": [
+      13,
+      4
+    ],
+    "KXKIRKMENTION": [
+      10,
+      3
+    ],
+    "KXPAULMENTION": [
+      22,
+      1
+    ],
+    "KXFIGHTMENTION": [
+      26,
+      7
+    ],
+    "KXKINGMENTION": [
+      9,
+      2
+    ],
+    "KXEARNINGSMENTIONACI": [
+      13,
+      8
+    ],
+    "KXEARNINGSMENTIONSTZ": [
+      10,
+      6
+    ],
+    "KXMTGMENTION": [
+      12,
+      9
+    ],
+    "KXMTPMENTION": [
+      12,
+      6
+    ],
+    "KXWALZMENTION": [
+      55,
+      26
+    ],
+    "KXHOCHULMENTION": [
+      85,
+      60
+    ],
+    "KXEARNINGSMENTIONWFC": [
+      9,
+      6
+    ],
+    "KXEARNINGSMENTIONJNJ": [
+      12,
+      9
+    ],
+    "KXEARNINGSMENTIONGEV": [
+      9,
+      8
+    ],
+    "KXBONGINOMENTION": [
+      13,
+      8
+    ],
+    "KXGLASERMENTION": [
+      19,
+      5
+    ],
+    "KXFTNMENTION": [
+      62,
+      19
+    ],
+    "KXUNMENTION": [
+      35,
+      21
+    ],
+    "KXLASTWORDMENTION": [
+      12,
+      5
+    ],
+    "KXTALARICOMENTION": [
+      14,
+      11
+    ],
+    "KXCROCKETTMENTION": [
+      14,
+      8
+    ],
+    "KXDESANTISMENTION": [
+      14,
+      5
+    ],
+    "KXFREYMENTION": [
+      20,
+      14
+    ],
+    "KXFOXNEWSMENTION": [
+      39,
+      22
+    ],
+    "KXINFANTINOMENTION": [
+      10,
+      4
+    ],
+    "KXSHIRLEYMENTION": [
+      12,
+      3
+    ],
+    "KXWEFMENTION": [
+      38,
+      20
+    ],
+    "KXGOVERNORMENTION": [
+      29,
+      18
+    ],
+    "KXMADDOWMENTION": [
+      12,
+      3
+    ],
+    "KXNEWSNATIONMENTION": [
+      15,
+      1
+    ],
+    "KXRUBIOMENTION": [
+      17,
+      12
+    ],
+    "KXLAMMYMENTION": [
+      11,
+      3
+    ]
+  },
+  "word_stats": {
+    "america first": [
+      40,
+      15
+    ],
+    "ai/artificial intelligence": [
+      2,
+      1
+    ],
+    "china": [
+      194,
+      118
+    ],
+    "elon/musk": [
+      4,
+      0
+    ],
+    "greenland": [
+      41,
+      15
+    ],
+    "good afternoon": [
+      2,
+      2
+    ],
+    "golden age": [
+      11,
+      4
+    ],
+    "israel": [
+      72,
+      37
+    ],
+    "tiktok": [
+      37,
+      5
+    ],
+    "woke": [
+      49,
+      8
+    ],
+    "doge / department of government efficiency": [
+      14,
+      4
+    ],
+    "tulsi / gabbard": [
+      2,
+      1
+    ],
+    "super bowl": [
+      2,
+      1
+    ],
+    "inflation": [
+      101,
+      53
+    ],
+    "gaza": [
+      30,
+      13
+    ],
+    "elon / musk": [
+      53,
+      24
+    ],
+    "eric adams": [
+      3,
+      1
+    ],
+    "egg": [
+      22,
+      5
+    ],
+    "cryptocurrency / crypto / bitcoin": [
+      2,
+      1
+    ],
+    "ai / artificial intelligence": [
+      73,
+      37
+    ],
+    "kash / patel": [
+      6,
+      3
+    ],
+    "russia": [
+      63,
+      35
+    ],
+    "ukraine": [
+      81,
+      37
+    ],
+    "nato": [
+      36,
+      18
+    ],
+    "doge / department of government efficiency / doge": [
+      2,
+      1
+    ],
+    "deepseek": [
+      4,
+      2
+    ],
+    "grok": [
+      2,
+      1
+    ],
+    "amazon": [
+      11,
+      1
+    ],
+    "apple": [
+      4,
+      1
+    ],
+    "microsoft": [
+      8,
+      2
+    ],
+    "trump": [
+      225,
+      114
+    ],
+    "taiwan": [
+      11,
+      1
+    ],
+    "tesla": [
+      14,
+      2
+    ],
+    "supply chain": [
+      14,
+      11
+    ],
+    "inference": [
+      6,
+      4
+    ],
+    "h100": [
+      2,
+      1
+    ],
+    "buyback": [
+      12,
+      3
+    ],
+    "blackwell": [
+      4,
+      4
+    ],
+    "cuda": [
+      2,
+      2
+    ],
+    "g7": [
+      3,
+      0
+    ],
+    "epstein": [
+      71,
+      11
+    ],
+    "immigration": [
+      25,
+      7
+    ],
+    "mineral": [
+      4,
+      0
+    ],
+    "commonwealth": [
+      3,
+      1
+    ],
+    "football": [
+      4,
+      1
+    ],
+    "karla sofa gascn": [
+      2,
+      2
+    ],
+    "bob dylan / dylan": [
+      2,
+      2
+    ],
+    "drake": [
+      2,
+      2
+    ],
+    "adrien / brody": [
+      2,
+      0
+    ],
+    "timothee / chalamet": [
+      2,
+      2
+    ],
+    "disney": [
+      5,
+      1
+    ],
+    "botox": [
+      2,
+      0
+    ],
+    "kidman": [
+      2,
+      0
+    ],
+    "la / los angeles": [
+      4,
+      2
+    ],
+    "kendrick / lamar": [
+      2,
+      2
+    ],
+    "stream / streaming": [
+      2,
+      2
+    ],
+    "fire": [
+      12,
+      7
+    ],
+    "fraud": [
+      40,
+      20
+    ],
+    "trillion": [
+      74,
+      49
+    ],
+    "tariff": [
+      235,
+      133
+    ],
+    "interest rate": [
+      4,
+      0
+    ],
+    "mars": [
+      2,
+      1
+    ],
+    "cbs": [
+      2,
+      1
+    ],
+    "intelligence": [
+      4,
+      3
+    ],
+    "crypto": [
+      4,
+      0
+    ],
+    "lawsuit": [
+      2,
+      0
+    ],
+    "stock": [
+      6,
+      1
+    ],
+    "trade war": [
+      4,
+      0
+    ],
+    "bessent": [
+      2,
+      0
+    ],
+    "wall street": [
+      3,
+      2
+    ],
+    "dei / diversity equity and inclusion": [
+      5,
+      0
+    ],
+    "subscription": [
+      10,
+      8
+    ],
+    "retention": [
+      5,
+      3
+    ],
+    "generative ai / gen ai": [
+      3,
+      2
+    ],
+    "innovation": [
+      15,
+      9
+    ],
+    "expansion": [
+      7,
+      6
+    ],
+    "digital": [
+      4,
+      4
+    ],
+    "putin": [
+      58,
+      25
+    ],
+    "zelenskyy": [
+      7,
+      2
+    ],
+    "defense": [
+      12,
+      5
+    ],
+    "marco / rubio": [
+      6,
+      2
+    ],
+    "turkey": [
+      7,
+      2
+    ],
+    "deterrence": [
+      3,
+      2
+    ],
+    "energy": [
+      45,
+      34
+    ],
+    "missile": [
+      7,
+      3
+    ],
+    "pentagon": [
+      3,
+      1
+    ],
+    "crime": [
+      18,
+      11
+    ],
+    "death penalty": [
+      2,
+      1
+    ],
+    "judge": [
+      4,
+      3
+    ],
+    "border": [
+      116,
+      76
+    ],
+    "hunter / biden": [
+      2,
+      2
+    ],
+    "insurrection": [
+      3,
+      1
+    ],
+    "martial law": [
+      3,
+      0
+    ],
+    "national security": [
+      16,
+      8
+    ],
+    "pardon": [
+      4,
+      0
+    ],
+    "sanctuary": [
+      4,
+      2
+    ],
+    "bitcoin": [
+      14,
+      6
+    ],
+    "recession": [
+      25,
+      3
+    ],
+    "tether": [
+      2,
+      0
+    ],
+    "canada": [
+      26,
+      10
+    ],
+    "mexico": [
+      19,
+      6
+    ],
+    "milk": [
+      2,
+      0
+    ],
+    "shutdown / shut down": [
+      113,
+      36
+    ],
+    "ceasefire": [
+      35,
+      14
+    ],
+    "cnn": [
+      7,
+      2
+    ],
+    "hostage": [
+      9,
+      5
+    ],
+    "peace": [
+      31,
+      17
+    ],
+    "socialist": [
+      6,
+      1
+    ],
+    "mahmoud / khalil": [
+      2,
+      0
+    ],
+    "currency": [
+      2,
+      1
+    ],
+    "stock market": [
+      47,
+      17
+    ],
+    "volatility": [
+      6,
+      3
+    ],
+    "jerome / powell": [
+      2,
+      0
+    ],
+    "e-commerce / ecommerce": [
+      3,
+      2
+    ],
+    "freight": [
+      5,
+      2
+    ],
+    "labor": [
+      8,
+      5
+    ],
+    "sustainability": [
+      6,
+      0
+    ],
+    "inventory": [
+      11,
+      7
+    ],
+    "autonomous": [
+      14,
+      8
+    ],
+    "backlog": [
+      3,
+      3
+    ],
+    "chip": [
+      10,
+      7
+    ],
+    "delivery": [
+      9,
+      9
+    ],
+    "europe": [
+      6,
+      3
+    ],
+    "gross margin": [
+      2,
+      2
+    ],
+    "subsidy": [
+      3,
+      0
+    ],
+    "digital sales": [
+      4,
+      0
+    ],
+    "consumer demand": [
+      3,
+      0
+    ],
+    "jordan": [
+      2,
+      2
+    ],
+    "north america": [
+      2,
+      2
+    ],
+    "veteran": [
+      9,
+      5
+    ],
+    "treasury": [
+      3,
+      2
+    ],
+    "infrastructure": [
+      8,
+      4
+    ],
+    "data center": [
+      9,
+      7
+    ],
+    "automotive / automobile": [
+      2,
+      2
+    ],
+    "cloud": [
+      10,
+      9
+    ],
+    "eu / european union": [
+      7,
+      3
+    ],
+    "pc / personal computer": [
+      3,
+      3
+    ],
+    "smartphone": [
+      3,
+      2
+    ],
+    "constitution": [
+      5,
+      1
+    ],
+    "education": [
+      7,
+      2
+    ],
+    "conspiracy": [
+      3,
+      0
+    ],
+    "impeach": [
+      2,
+      0
+    ],
+    "generative ai / gen ai / gen-ai": [
+      2,
+      2
+    ],
+    "hopper": [
+      2,
+      2
+    ],
+    "omniverse": [
+      3,
+      3
+    ],
+    "amd": [
+      3,
+      1
+    ],
+    "crypto / cryptocurrency": [
+      6,
+      1
+    ],
+    "demand": [
+      4,
+      3
+    ],
+    "export restriction": [
+      2,
+      2
+    ],
+    "gpu shortage": [
+      2,
+      0
+    ],
+    "quantum": [
+      12,
+      5
+    ],
+    "azure": [
+      3,
+      3
+    ],
+    "openai": [
+      10,
+      8
+    ],
+    "chatgpt": [
+      9,
+      3
+    ],
+    "copilot": [
+      4,
+      4
+    ],
+    "cybersecurity": [
+      5,
+      1
+    ],
+    "enterprise ai": [
+      2,
+      0
+    ],
+    "linkedin": [
+      4,
+      4
+    ],
+    "teams": [
+      5,
+      4
+    ],
+    "cybertruck": [
+      5,
+      2
+    ],
+    "full self-driving / fsd": [
+      2,
+      2
+    ],
+    "gigafactory": [
+      5,
+      1
+    ],
+    "robotaxi": [
+      5,
+      5
+    ],
+    "protest": [
+      3,
+      2
+    ],
+    "regulator / regulatory / regulation": [
+      11,
+      8
+    ],
+    "solar": [
+      3,
+      0
+    ],
+    "macbook": [
+      2,
+      1
+    ],
+    "privacy": [
+      13,
+      3
+    ],
+    "apple intelligence": [
+      3,
+      3
+    ],
+    "ecosystem": [
+      2,
+      2
+    ],
+    "loyalty": [
+      6,
+      4
+    ],
+    "regulation / regulator / regulatory": [
+      2,
+      1
+    ],
+    "efficiency": [
+      6,
+      5
+    ],
+    "metaverse": [
+      2,
+      1
+    ],
+    "threads": [
+      4,
+      3
+    ],
+    "vr / virtual reality": [
+      6,
+      2
+    ],
+    "whatsapp": [
+      3,
+      3
+    ],
+    "election": [
+      78,
+      48
+    ],
+    "europe / european": [
+      9,
+      7
+    ],
+    "instagram": [
+      3,
+      2
+    ],
+    "pixel": [
+      3,
+      3
+    ],
+    "regulator / regulation / regulatory": [
+      4,
+      2
+    ],
+    "waymo": [
+      8,
+      8
+    ],
+    "youtube shorts": [
+      2,
+      2
+    ],
+    "android": [
+      2,
+      2
+    ],
+    "operating margin": [
+      5,
+      5
+    ],
+    "deepmind / deep mind": [
+      3,
+      1
+    ],
+    "aws / amazon web services": [
+      2,
+      2
+    ],
+    "prime day": [
+      3,
+      3
+    ],
+    "prime video": [
+      2,
+      2
+    ],
+    "robotics": [
+      4,
+      4
+    ],
+    "ai platform": [
+      2,
+      0
+    ],
+    "apollo": [
+      2,
+      1
+    ],
+    "foundry": [
+      2,
+      2
+    ],
+    "kill": [
+      2,
+      0
+    ],
+    "lethal": [
+      4,
+      4
+    ],
+    "market share": [
+      5,
+      1
+    ],
+    "reddit": [
+      3,
+      0
+    ],
+    "revolution": [
+      4,
+      2
+    ],
+    "vibe": [
+      2,
+      1
+    ],
+    "fleet": [
+      2,
+      2
+    ],
+    "pricing": [
+      3,
+      3
+    ],
+    "union": [
+      7,
+      3
+    ],
+    "debt": [
+      16,
+      3
+    ],
+    "international": [
+      9,
+      8
+    ],
+    "partnership": [
+      9,
+      8
+    ],
+    "popcorn": [
+      2,
+      1
+    ],
+    "streaming": [
+      6,
+      4
+    ],
+    "bankruptcy": [
+      2,
+      0
+    ],
+    "slate": [
+      2,
+      2
+    ],
+    "ai chip": [
+      2,
+      0
+    ],
+    "gaming": [
+      12,
+      10
+    ],
+    "nvidia": [
+      24,
+      10
+    ],
+    "hpc": [
+      3,
+      3
+    ],
+    "yemen": [
+      3,
+      0
+    ],
+    "signal": [
+      4,
+      1
+    ],
+    "houthi": [
+      6,
+      1
+    ],
+    "hegseth": [
+      7,
+      5
+    ],
+    "goldberg": [
+      2,
+      1
+    ],
+    "gabbard": [
+      2,
+      0
+    ],
+    "classified": [
+      3,
+      2
+    ],
+    "cost discipline": [
+      2,
+      0
+    ],
+    "driver incentives": [
+      3,
+      0
+    ],
+    "gross bookings": [
+      2,
+      2
+    ],
+    "doordash": [
+      2,
+      0
+    ],
+    "esg": [
+      2,
+      0
+    ],
+    "india": [
+      21,
+      11
+    ],
+    "lyft": [
+      3,
+      1
+    ],
+    "platform": [
+      2,
+      2
+    ],
+    "box office": [
+      2,
+      2
+    ],
+    "advertising": [
+      7,
+      6
+    ],
+    "espn": [
+      3,
+      3
+    ],
+    "ip / intellectual property": [
+      3,
+      2
+    ],
+    "netflix": [
+      8,
+      1
+    ],
+    "sports": [
+      2,
+      2
+    ],
+    "ad-supported": [
+      3,
+      2
+    ],
+    "churn": [
+      3,
+      1
+    ],
+    "squid game": [
+      4,
+      2
+    ],
+    "sec / securities and exchange commission": [
+      2,
+      2
+    ],
+    "institution / institutional": [
+      3,
+      2
+    ],
+    "crypto winter": [
+      2,
+      0
+    ],
+    "custodial / custody": [
+      2,
+      2
+    ],
+    "decentralized exchange / dex": [
+      2,
+      2
+    ],
+    "margin": [
+      8,
+      8
+    ],
+    "stablecoin": [
+      8,
+      4
+    ],
+    "staking / stake": [
+      2,
+      2
+    ],
+    "trading volume": [
+      3,
+      3
+    ],
+    "web3": [
+      2,
+      1
+    ],
+    "blockchain": [
+      12,
+      4
+    ],
+    "arizona": [
+      6,
+      4
+    ],
+    "flagrant": [
+      5,
+      3
+    ],
+    "good if it goes": [
+      2,
+      0
+    ],
+    "cinderella": [
+      2,
+      0
+    ],
+    "fouled out": [
+      4,
+      1
+    ],
+    "golden": [
+      5,
+      2
+    ],
+    "nba": [
+      4,
+      4
+    ],
+    "nil / name image and likeness": [
+      3,
+      0
+    ],
+    "perimeter": [
+      2,
+      2
+    ],
+    "pressure": [
+      8,
+      1
+    ],
+    "cabinet": [
+      2,
+      1
+    ],
+    "car": [
+      4,
+      2
+    ],
+    "columbia": [
+      2,
+      1
+    ],
+    "ice": [
+      48,
+      8
+    ],
+    "hoax": [
+      17,
+      5
+    ],
+    "3-ball / 3 ball": [
+      2,
+      1
+    ],
+    "overtime": [
+      7,
+      5
+    ],
+    "one-and-done / one and done": [
+      2,
+      2
+    ],
+    "full-court press": [
+      2,
+      0
+    ],
+    "clutch": [
+      2,
+      1
+    ],
+    "buzzer-beater": [
+      2,
+      0
+    ],
+    "blowout": [
+      2,
+      0
+    ],
+    "foul trouble": [
+      2,
+      0
+    ],
+    "carney": [
+      2,
+      0
+    ],
+    "japan": [
+      12,
+      9
+    ],
+    "korea": [
+      3,
+      2
+    ],
+    "liberation day": [
+      2,
+      1
+    ],
+    "reciprocal": [
+      8,
+      1
+    ],
+    "copper": [
+      2,
+      0
+    ],
+    "farm / farmer": [
+      2,
+      2
+    ],
+    "tsmc": [
+      5,
+      4
+    ],
+    "biden": [
+      195,
+      143
+    ],
+    "steel": [
+      6,
+      6
+    ],
+    "aluminum": [
+      3,
+      0
+    ],
+    "security": [
+      14,
+      9
+    ],
+    "negotiation": [
+      2,
+      0
+    ],
+    "middle east": [
+      32,
+      16
+    ],
+    "netanyahu": [
+      3,
+      2
+    ],
+    "navarro": [
+      2,
+      0
+    ],
+    "hamas": [
+      23,
+      12
+    ],
+    "crypto / cryptocurrency / bitcoin": [
+      2,
+      0
+    ],
+    "unemployment": [
+      2,
+      0
+    ],
+    "tax": [
+      39,
+      26
+    ],
+    "budget": [
+      5,
+      0
+    ],
+    "housing": [
+      10,
+      8
+    ],
+    "healthcare": [
+      88,
+      42
+    ],
+    "climate": [
+      7,
+      2
+    ],
+    "affordability": [
+      2,
+      2
+    ],
+    "el salvador": [
+      4,
+      2
+    ],
+    "iran": [
+      36,
+      24
+    ],
+    "nayib / bukele": [
+      2,
+      2
+    ],
+    "kilmar / abrego / garcia": [
+      2,
+      1
+    ],
+    "abortion": [
+      10,
+      1
+    ],
+    "brookfield": [
+      2,
+      1
+    ],
+    "billionaire": [
+      29,
+      15
+    ],
+    "fentanyl": [
+      20,
+      6
+    ],
+    "tent": [
+      2,
+      0
+    ],
+    "homeless": [
+      10,
+      7
+    ],
+    "malarkey": [
+      2,
+      0
+    ],
+    "medicare": [
+      5,
+      1
+    ],
+    "democracy": [
+      26,
+      11
+    ],
+    "supreme court": [
+      29,
+      9
+    ],
+    "layoff": [
+      4,
+      0
+    ],
+    "dictator": [
+      7,
+      1
+    ],
+    "kamala / harris": [
+      3,
+      2
+    ],
+    "university": [
+      3,
+      0
+    ],
+    "trudeau": [
+      3,
+      1
+    ],
+    "economy": [
+      72,
+      33
+    ],
+    "gang": [
+      4,
+      3
+    ],
+    "drug": [
+      35,
+      22
+    ],
+    "deal": [
+      11,
+      7
+    ],
+    "consumer": [
+      3,
+      1
+    ],
+    "automotive": [
+      8,
+      4
+    ],
+    "pope": [
+      3,
+      2
+    ],
+    "harvard": [
+      4,
+      1
+    ],
+    "powell": [
+      16,
+      2
+    ],
+    "scotus / supreme court": [
+      2,
+      1
+    ],
+    "birthright": [
+      2,
+      0
+    ],
+    "student": [
+      4,
+      1
+    ],
+    "engagement": [
+      3,
+      3
+    ],
+    "live event": [
+      3,
+      3
+    ],
+    "subscriber": [
+      7,
+      2
+    ],
+    "kamala": [
+      10,
+      2
+    ],
+    "drill baby drill": [
+      6,
+      4
+    ],
+    "manufacturing": [
+      32,
+      13
+    ],
+    "mit / massachusetts institute of technology": [
+      2,
+      0
+    ],
+    "sleepy joe": [
+      8,
+      3
+    ],
+    "alien": [
+      3,
+      1
+    ],
+    "kennedy": [
+      3,
+      2
+    ],
+    "xi / jinping": [
+      3,
+      0
+    ],
+    "fed / federal reserve": [
+      6,
+      2
+    ],
+    "trade": [
+      19,
+      12
+    ],
+    "freedom": [
+      6,
+      3
+    ],
+    "saban": [
+      3,
+      2
+    ],
+    "student loan": [
+      2,
+      0
+    ],
+    "transgender": [
+      24,
+      1
+    ],
+    "venezuela": [
+      10,
+      2
+    ],
+    "deportation": [
+      8,
+      5
+    ],
+    "media": [
+      2,
+      2
+    ],
+    "flag day": [
+      2,
+      0
+    ],
+    "court": [
+      3,
+      3
+    ],
+    "birthday": [
+      5,
+      1
+    ],
+    "antitrust": [
+      4,
+      0
+    ],
+    "gemini": [
+      3,
+      2
+    ],
+    "search advertising": [
+      2,
+      0
+    ],
+    "wiz": [
+      2,
+      0
+    ],
+    "usmca / united states-mexico-canada agreement": [
+      2,
+      1
+    ],
+    "water": [
+      35,
+      11
+    ],
+    "electricity": [
+      2,
+      1
+    ],
+    "sovereignty": [
+      2,
+      0
+    ],
+    "legacy": [
+      3,
+      1
+    ],
+    "afghanistan": [
+      2,
+      0
+    ],
+    "debate": [
+      8,
+      5
+    ],
+    "pakistan": [
+      7,
+      2
+    ],
+    "pharmaceutical": [
+      8,
+      3
+    ],
+    "automobile": [
+      2,
+      1
+    ],
+    "luxury": [
+      2,
+      2
+    ],
+    "uk / united kingdom": [
+      3,
+      2
+    ],
+    "ice / immigration and customs enforcement": [
+      9,
+      5
+    ],
+    "fetterman": [
+      2,
+      0
+    ],
+    "atc / air traffic control": [
+      2,
+      2
+    ],
+    "houthis": [
+      3,
+      1
+    ],
+    "qatar": [
+      6,
+      2
+    ],
+    "oil": [
+      38,
+      12
+    ],
+    "prescription": [
+      3,
+      1
+    ],
+    "nuclear": [
+      88,
+      55
+    ],
+    "m365 / microsoft 365": [
+      2,
+      2
+    ],
+    "phi": [
+      3,
+      1
+    ],
+    "server": [
+      2,
+      2
+    ],
+    "windows": [
+      2,
+      2
+    ],
+    "activision": [
+      2,
+      0
+    ],
+    "stargate": [
+      7,
+      0
+    ],
+    "rxpass": [
+      2,
+      0
+    ],
+    "project kuiper": [
+      2,
+      2
+    ],
+    "grocery": [
+      16,
+      10
+    ],
+    "alexa+ / alexa plus": [
+      2,
+      2
+    ],
+    "gen-ai / gen ai / generative ai": [
+      2,
+      2
+    ],
+    "siri": [
+      3,
+      2
+    ],
+    "cancer": [
+      3,
+      1
+    ],
+    "children": [
+      3,
+      3
+    ],
+    "future": [
+      4,
+      2
+    ],
+    "big beautiful bill": [
+      33,
+      22
+    ],
+    "pool": [
+      2,
+      0
+    ],
+    "beautiful": [
+      4,
+      4
+    ],
+    "drone": [
+      24,
+      5
+    ],
+    "golden dome": [
+      12,
+      6
+    ],
+    "sanction": [
+      28,
+      4
+    ],
+    "starlink": [
+      4,
+      2
+    ],
+    "refugee": [
+      4,
+      0
+    ],
+    "genocide": [
+      5,
+      1
+    ],
+    "discrimination": [
+      2,
+      0
+    ],
+    "duty": [
+      2,
+      2
+    ],
+    "honor": [
+      3,
+      3
+    ],
+    "space": [
+      2,
+      1
+    ],
+    "strongest": [
+      2,
+      1
+    ],
+    "farmer": [
+      8,
+      3
+    ],
+    "jet": [
+      2,
+      1
+    ],
+    "medicaid / medicare": [
+      3,
+      3
+    ],
+    "criminal": [
+      4,
+      4
+    ],
+    "south africa": [
+      2,
+      1
+    ],
+    "nft": [
+      2,
+      0
+    ],
+    "harris": [
+      2,
+      0
+    ],
+    "genius act": [
+      5,
+      3
+    ],
+    "ethereum": [
+      2,
+      0
+    ],
+    "sec": [
+      3,
+      0
+    ],
+    "saylor": [
+      2,
+      1
+    ],
+    "decentralized": [
+      2,
+      1
+    ],
+    "war": [
+      10,
+      8
+    ],
+    "nippon": [
+      3,
+      1
+    ],
+    "congress": [
+      5,
+      3
+    ],
+    "covid": [
+      6,
+      1
+    ],
+    "senate": [
+      4,
+      3
+    ],
+    "social security": [
+      5,
+      3
+    ],
+    "artificial intelligence / ai": [
+      4,
+      2
+    ],
+    "wife": [
+      2,
+      2
+    ],
+    "spacex": [
+      3,
+      0
+    ],
+    "autopen": [
+      31,
+      9
+    ],
+    "corrupt": [
+      5,
+      3
+    ],
+    "radical": [
+      5,
+      4
+    ],
+    "congestion": [
+      6,
+      1
+    ],
+    "immigrant": [
+      9,
+      4
+    ],
+    "rent": [
+      4,
+      4
+    ],
+    "safety": [
+      6,
+      2
+    ],
+    "subway": [
+      11,
+      3
+    ],
+    "transit": [
+      2,
+      1
+    ],
+    "black lives matter / blm": [
+      2,
+      0
+    ],
+    "knicks": [
+      6,
+      4
+    ],
+    "rat": [
+      8,
+      1
+    ],
+    "rikers": [
+      4,
+      4
+    ],
+    "stop and frisk": [
+      2,
+      0
+    ],
+    "paris": [
+      2,
+      1
+    ],
+    "pipeline": [
+      5,
+      3
+    ],
+    "free speech": [
+      15,
+      6
+    ],
+    "elon": [
+      5,
+      0
+    ],
+    "investment": [
+      56,
+      24
+    ],
+    "trump 10+ times": [
+      2,
+      2
+    ],
+    "california": [
+      12,
+      7
+    ],
+    "los angeles": [
+      2,
+      0
+    ],
+    "palestine": [
+      12,
+      1
+    ],
+    "national guard": [
+      49,
+      9
+    ],
+    "school": [
+      2,
+      1
+    ],
+    "newscum": [
+      5,
+      1
+    ],
+    "january 6": [
+      3,
+      1
+    ],
+    "patriot": [
+      7,
+      4
+    ],
+    "medal of honor": [
+      3,
+      3
+    ],
+    "ayatollah / khamenei": [
+      3,
+      1
+    ],
+    "regime": [
+      4,
+      3
+    ],
+    "king": [
+      5,
+      2
+    ],
+    "ayatollah": [
+      2,
+      1
+    ],
+    "diplomacy": [
+      3,
+      2
+    ],
+    "fordow": [
+      2,
+      2
+    ],
+    "natanz": [
+      2,
+      2
+    ],
+    "isfahan": [
+      2,
+      2
+    ],
+    "khamenei": [
+      3,
+      0
+    ],
+    "victory": [
+      3,
+      0
+    ],
+    "bunker buster": [
+      2,
+      0
+    ],
+    "dog": [
+      2,
+      0
+    ],
+    "event does not occur": [
+      2,
+      0
+    ],
+    "obliterated": [
+      3,
+      3
+    ],
+    "alliance": [
+      12,
+      2
+    ],
+    "dogecoin": [
+      3,
+      0
+    ],
+    "spending": [
+      2,
+      2
+    ],
+    "strike": [
+      2,
+      2
+    ],
+    "bunker": [
+      2,
+      1
+    ],
+    "ever": [
+      2,
+      2
+    ],
+    "diamond": [
+      2,
+      0
+    ],
+    "fake news": [
+      20,
+      7
+    ],
+    "nobel": [
+      19,
+      0
+    ],
+    "bibi / netanyahu": [
+      2,
+      0
+    ],
+    "washington": [
+      3,
+      3
+    ],
+    "maga / make america great again": [
+      8,
+      4
+    ],
+    "obama": [
+      9,
+      4
+    ],
+    "house": [
+      4,
+      2
+    ],
+    "schumer": [
+      28,
+      9
+    ],
+    "freeze": [
+      2,
+      1
+    ],
+    "transparency": [
+      2,
+      1
+    ],
+    "family": [
+      10,
+      10
+    ],
+    "tax on tips": [
+      5,
+      1
+    ],
+    "worker": [
+      8,
+      6
+    ],
+    "gas": [
+      6,
+      3
+    ],
+    "military": [
+      9,
+      6
+    ],
+    "opportunity": [
+      2,
+      2
+    ],
+    "small business": [
+      2,
+      1
+    ],
+    "meta": [
+      4,
+      1
+    ],
+    "competition": [
+      16,
+      8
+    ],
+    "regulation": [
+      10,
+      3
+    ],
+    "risk": [
+      12,
+      2
+    ],
+    "capital": [
+      3,
+      0
+    ],
+    "iphone": [
+      2,
+      2
+    ],
+    "m3": [
+      2,
+      0
+    ],
+    "wearable": [
+      2,
+      2
+    ],
+    "modem": [
+      2,
+      0
+    ],
+    "formula 1 / f1": [
+      2,
+      2
+    ],
+    "cosmos": [
+      2,
+      2
+    ],
+    "robotic": [
+      2,
+      1
+    ],
+    "sovereign": [
+      2,
+      1
+    ],
+    "llama": [
+      4,
+      2
+    ],
+    "behemoth": [
+      2,
+      0
+    ],
+    "channel": [
+      2,
+      1
+    ],
+    "maverick": [
+      2,
+      0
+    ],
+    "orion": [
+      3,
+      2
+    ],
+    "ray-ban": [
+      3,
+      2
+    ],
+    "scout": [
+      2,
+      0
+    ],
+    "amnesty": [
+      2,
+      1
+    ],
+    "comey": [
+      3,
+      0
+    ],
+    "robot / robotic": [
+      2,
+      0
+    ],
+    "rare earth": [
+      3,
+      0
+    ],
+    "palantir": [
+      2,
+      1
+    ],
+    "president xi": [
+      3,
+      1
+    ],
+    "grok4": [
+      2,
+      1
+    ],
+    "optimus": [
+      4,
+      4
+    ],
+    "democrat": [
+      97,
+      69
+    ],
+    "scotland": [
+      5,
+      3
+    ],
+    "genius": [
+      3,
+      0
+    ],
+    "severance": [
+      2,
+      2
+    ],
+    "vietnam": [
+      3,
+      1
+    ],
+    "ai growth": [
+      2,
+      0
+    ],
+    "commercial growth": [
+      2,
+      1
+    ],
+    "revenue guidance": [
+      2,
+      2
+    ],
+    "government contract": [
+      2,
+      0
+    ],
+    "titan deployment": [
+      2,
+      0
+    ],
+    "warp speed": [
+      3,
+      3
+    ],
+    "record aum": [
+      2,
+      1
+    ],
+    "aladdin": [
+      2,
+      2
+    ],
+    "performance fee": [
+      2,
+      2
+    ],
+    "private market": [
+      2,
+      2
+    ],
+    "digital asset": [
+      2,
+      2
+    ],
+    "etf inflow": [
+      2,
+      1
+    ],
+    "multicloud": [
+      2,
+      2
+    ],
+    "gpu": [
+      2,
+      1
+    ],
+    "machine learning": [
+      2,
+      0
+    ],
+    "vaccine": [
+      6,
+      2
+    ],
+    "too late": [
+      8,
+      2
+    ],
+    "medicare / medicaid": [
+      14,
+      9
+    ],
+    "rate": [
+      5,
+      3
+    ],
+    "emission": [
+      2,
+      1
+    ],
+    "south park": [
+      2,
+      0
+    ],
+    "cambodia": [
+      2,
+      1
+    ],
+    "brazil": [
+      2,
+      0
+    ],
+    "2028": [
+      9,
+      1
+    ],
+    "donald / trump": [
+      2,
+      1
+    ],
+    "governor": [
+      5,
+      4
+    ],
+    "zohran / mamdani": [
+      10,
+      2
+    ],
+    "campaign": [
+      7,
+      4
+    ],
+    "bipartisan": [
+      6,
+      5
+    ],
+    "retire": [
+      2,
+      0
+    ],
+    "alexandria": [
+      2,
+      0
+    ],
+    "bezos": [
+      2,
+      1
+    ],
+    "oligarchy 5+ times": [
+      2,
+      0
+    ],
+    "corruption": [
+      2,
+      0
+    ],
+    "doge": [
+      2,
+      0
+    ],
+    "greed": [
+      2,
+      2
+    ],
+    "new york city": [
+      10,
+      2
+    ],
+    "lucid": [
+      2,
+      1
+    ],
+    "olympics": [
+      4,
+      0
+    ],
+    "boat": [
+      2,
+      1
+    ],
+    "dei": [
+      6,
+      1
+    ],
+    "sydney sweeney": [
+      6,
+      0
+    ],
+    "boom": [
+      2,
+      0
+    ],
+    "bitcoin / crypto": [
+      14,
+      2
+    ],
+    "ballroom": [
+      31,
+      8
+    ],
+    "msdnc": [
+      3,
+      0
+    ],
+    "maga": [
+      4,
+      1
+    ],
+    "satan": [
+      2,
+      0
+    ],
+    "taylor swift": [
+      3,
+      1
+    ],
+    "meme stock": [
+      2,
+      0
+    ],
+    "nfl deal": [
+      2,
+      1
+    ],
+    "abu dhabi": [
+      2,
+      2
+    ],
+    "cruise": [
+      2,
+      2
+    ],
+    "moana 2": [
+      2,
+      0
+    ],
+    "acquisition": [
+      16,
+      11
+    ],
+    "money": [
+      11,
+      8
+    ],
+    "time": [
+      11,
+      11
+    ],
+    "survive": [
+      8,
+      4
+    ],
+    "subscribe": [
+      11,
+      6
+    ],
+    "prize": [
+      12,
+      5
+    ],
+    "million": [
+      11,
+      10
+    ],
+    "island": [
+      4,
+      1
+    ],
+    "insane": [
+      11,
+      3
+    ],
+    "elimination": [
+      8,
+      2
+    ],
+    "contestant": [
+      11,
+      6
+    ],
+    "challenge": [
+      11,
+      9
+    ],
+    "camera": [
+      8,
+      3
+    ],
+    "beast": [
+      11,
+      6
+    ],
+    "melania": [
+      3,
+      1
+    ],
+    "gender": [
+      3,
+      0
+    ],
+    "10+ min": [
+      4,
+      3
+    ],
+    "20+ min": [
+      4,
+      2
+    ],
+    "30+ min": [
+      4,
+      2
+    ],
+    "40+ min": [
+      4,
+      1
+    ],
+    "50+ min": [
+      3,
+      0
+    ],
+    "job": [
+      5,
+      5
+    ],
+    "data": [
+      2,
+      2
+    ],
+    "hottest": [
+      105,
+      56
+    ],
+    "georgia": [
+      2,
+      1
+    ],
+    "george washington": [
+      2,
+      1
+    ],
+    "dead country": [
+      9,
+      2
+    ],
+    "cdc / centers for disease control": [
+      2,
+      0
+    ],
+    "renovation": [
+      6,
+      0
+    ],
+    "new york": [
+      25,
+      11
+    ],
+    "alaska": [
+      3,
+      3
+    ],
+    "dc / district of columbia": [
+      2,
+      2
+    ],
+    "texas": [
+      4,
+      0
+    ],
+    "engage / engaged": [
+      3,
+      1
+    ],
+    "tour": [
+      7,
+      5
+    ],
+    "era": [
+      4,
+      4
+    ],
+    "album": [
+      4,
+      4
+    ],
+    "kelce": [
+      4,
+      0
+    ],
+    "crypto / bitcoin": [
+      95,
+      9
+    ],
+    "gold": [
+      6,
+      0
+    ],
+    "crimea": [
+      4,
+      0
+    ],
+    "gaza / israel": [
+      9,
+      6
+    ],
+    "hell": [
+      4,
+      2
+    ],
+    "donbas": [
+      3,
+      0
+    ],
+    "world war": [
+      7,
+      4
+    ],
+    "dead": [
+      2,
+      1
+    ],
+    "guarantee": [
+      2,
+      1
+    ],
+    "moscow": [
+      2,
+      1
+    ],
+    "feastable": [
+      11,
+      5
+    ],
+    "seatgeek": [
+      2,
+      0
+    ],
+    "bible": [
+      3,
+      0
+    ],
+    "charlie kirk": [
+      2,
+      1
+    ],
+    "college": [
+      3,
+      1
+    ],
+    "dude": [
+      2,
+      1
+    ],
+    "fat": [
+      2,
+      0
+    ],
+    "podcast": [
+      3,
+      0
+    ],
+    "kristi / noem": [
+      4,
+      1
+    ],
+    "president": [
+      4,
+      3
+    ],
+    "white house": [
+      4,
+      1
+    ],
+    "dividend": [
+      14,
+      9
+    ],
+    "capex": [
+      4,
+      2
+    ],
+    "automation": [
+      12,
+      5
+    ],
+    "omnichannel": [
+      2,
+      2
+    ],
+    "washington dc / nations capital": [
+      3,
+      3
+    ],
+    "newsom": [
+      5,
+      1
+    ],
+    "fight": [
+      2,
+      1
+    ],
+    "fossil fuel": [
+      2,
+      1
+    ],
+    "middle class": [
+      7,
+      3
+    ],
+    "one percent": [
+      7,
+      6
+    ],
+    "tuition": [
+      4,
+      4
+    ],
+    "chip / semiconductor": [
+      3,
+      0
+    ],
+    "hyundai": [
+      3,
+      1
+    ],
+    "car / automobile": [
+      2,
+      1
+    ],
+    "rare earth / mineral": [
+      25,
+      11
+    ],
+    "samsung": [
+      2,
+      0
+    ],
+    "trade deal": [
+      5,
+      2
+    ],
+    "maduro": [
+      35,
+      7
+    ],
+    "korea / korean": [
+      4,
+      0
+    ],
+    "epstein / maxwell": [
+      5,
+      0
+    ],
+    "health / healthy": [
+      6,
+      3
+    ],
+    "maduro / venezuela": [
+      31,
+      10
+    ],
+    "executive order": [
+      2,
+      1
+    ],
+    "chicago": [
+      16,
+      6
+    ],
+    "emergency": [
+      3,
+      2
+    ],
+    "department of defense": [
+      3,
+      0
+    ],
+    "department of war": [
+      6,
+      0
+    ],
+    "shutdown": [
+      2,
+      0
+    ],
+    "eric / adams": [
+      7,
+      4
+    ],
+    "hakeem / jeffries": [
+      2,
+      0
+    ],
+    "socialism / socialist": [
+      12,
+      2
+    ],
+    "uganda": [
+      2,
+      0
+    ],
+    "token": [
+      2,
+      1
+    ],
+    "charity": [
+      8,
+      0
+    ],
+    "win": [
+      9,
+      8
+    ],
+    "ally / alliance": [
+      2,
+      1
+    ],
+    "carriage": [
+      2,
+      0
+    ],
+    "churchill": [
+      3,
+      2
+    ],
+    "god": [
+      8,
+      6
+    ],
+    "historic": [
+      2,
+      0
+    ],
+    "london": [
+      2,
+      0
+    ],
+    "starmer": [
+      2,
+      1
+    ],
+    "buckingham / windsor": [
+      2,
+      1
+    ],
+    "charlie": [
+      4,
+      3
+    ],
+    "golf": [
+      3,
+      0
+    ],
+    "immigration / migration": [
+      2,
+      1
+    ],
+    "queen": [
+      2,
+      2
+    ],
+    "russia / ukraine": [
+      10,
+      5
+    ],
+    "20+ mins": [
+      2,
+      1
+    ],
+    "30+ mins": [
+      2,
+      1
+    ],
+    "40+ mins": [
+      2,
+      1
+    ],
+    "60+ mins": [
+      2,
+      0
+    ],
+    "10+ mins": [
+      2,
+      1
+    ],
+    "terrorist / terrorism": [
+      14,
+      7
+    ],
+    "antifa": [
+      22,
+      5
+    ],
+    "college / university": [
+      4,
+      4
+    ],
+    "fund / funding": [
+      5,
+      1
+    ],
+    "investigate / investigation": [
+      4,
+      3
+    ],
+    "republican": [
+      32,
+      19
+    ],
+    "rico": [
+      6,
+      1
+    ],
+    "bolsonaro": [
+      2,
+      0
+    ],
+    "cartel": [
+      8,
+      3
+    ],
+    "radical left / left wing": [
+      3,
+      2
+    ],
+    "memphis": [
+      7,
+      3
+    ],
+    "north carolina": [
+      3,
+      0
+    ],
+    "political violence": [
+      15,
+      3
+    ],
+    "soros": [
+      4,
+      0
+    ],
+    "growth": [
+      2,
+      2
+    ],
+    "glasses": [
+      2,
+      2
+    ],
+    "open source": [
+      5,
+      3
+    ],
+    "talent": [
+      5,
+      2
+    ],
+    "ufc": [
+      2,
+      0
+    ],
+    "book": [
+      4,
+      4
+    ],
+    "charlie / kirk": [
+      13,
+      5
+    ],
+    "israel / israeli": [
+      7,
+      3
+    ],
+    "palestine / palestinian": [
+      2,
+      1
+    ],
+    "jd / vance": [
+      3,
+      1
+    ],
+    "american dream": [
+      10,
+      9
+    ],
+    "home / housing": [
+      38,
+      28
+    ],
+    "wage": [
+      3,
+      2
+    ],
+    "available": [
+      3,
+      0
+    ],
+    "explore": [
+      3,
+      0
+    ],
+    "game": [
+      5,
+      3
+    ],
+    "speed": [
+      6,
+      4
+    ],
+    "week": [
+      5,
+      2
+    ],
+    "guidance": [
+      5,
+      5
+    ],
+    "revenue": [
+      9,
+      3
+    ],
+    "renewal": [
+      2,
+      2
+    ],
+    "valuation": [
+      2,
+      0
+    ],
+    "membership": [
+      2,
+      1
+    ],
+    "direct to consumer / dtc": [
+      2,
+      0
+    ],
+    "nike factory": [
+      2,
+      1
+    ],
+    "sustainable": [
+      2,
+      2
+    ],
+    "momentum": [
+      2,
+      2
+    ],
+    "trading": [
+      5,
+      4
+    ],
+    "cuomo": [
+      6,
+      2
+    ],
+    "dc / capital": [
+      2,
+      2
+    ],
+    "youth": [
+      4,
+      3
+    ],
+    "radical left": [
+      59,
+      17
+    ],
+    "hollywood": [
+      4,
+      2
+    ],
+    "profitable": [
+      3,
+      2
+    ],
+    "battery": [
+      3,
+      2
+    ],
+    "fsd / full self driving": [
+      3,
+      3
+    ],
+    "supercharger / super charger": [
+      2,
+      1
+    ],
+    "hiring": [
+      4,
+      4
+    ],
+    "hyperion": [
+      2,
+      0
+    ],
+    "oakley": [
+      2,
+      1
+    ],
+    "prediction market": [
+      4,
+      3
+    ],
+    "lie": [
+      2,
+      1
+    ],
+    "socialist / socialism": [
+      16,
+      5
+    ],
+    "ackman": [
+      4,
+      1
+    ],
+    "kathy / hochul": [
+      11,
+      3
+    ],
+    "corrupt / corruption": [
+      25,
+      11
+    ],
+    "puppet": [
+      3,
+      2
+    ],
+    "horse": [
+      2,
+      0
+    ],
+    "luigi / mangione": [
+      2,
+      0
+    ],
+    "algorithm": [
+      3,
+      1
+    ],
+    "promotion": [
+      3,
+      2
+    ],
+    "comparable sales": [
+      2,
+      0
+    ],
+    "non dairy": [
+      2,
+      1
+    ],
+    "condiment bar": [
+      2,
+      1
+    ],
+    "holiday": [
+      17,
+      13
+    ],
+    "oatmilk / oat milk": [
+      2,
+      0
+    ],
+    "smart queue / smartq": [
+      2,
+      2
+    ],
+    "marketing": [
+      2,
+      2
+    ],
+    "retirement": [
+      4,
+      1
+    ],
+    "tokenization": [
+      2,
+      1
+    ],
+    "panther lake": [
+      2,
+      2
+    ],
+    "xeon": [
+      2,
+      2
+    ],
+    "smart factory": [
+      2,
+      0
+    ],
+    "personal computing": [
+      2,
+      0
+    ],
+    "assassinated": [
+      2,
+      1
+    ],
+    "college / campus": [
+      4,
+      3
+    ],
+    "faith": [
+      4,
+      4
+    ],
+    "fbi": [
+      12,
+      4
+    ],
+    "heaven": [
+      3,
+      1
+    ],
+    "turning point": [
+      5,
+      4
+    ],
+    "horrific": [
+      2,
+      1
+    ],
+    "roof": [
+      2,
+      0
+    ],
+    "unite": [
+      3,
+      1
+    ],
+    "hot dog": [
+      2,
+      1
+    ],
+    "ban / banned": [
+      2,
+      1
+    ],
+    "communist": [
+      2,
+      0
+    ],
+    "meme": [
+      3,
+      0
+    ],
+    "celsius": [
+      4,
+      0
+    ],
+    "prebiotic": [
+      2,
+      0
+    ],
+    "pregnant / pregnancy": [
+      8,
+      2
+    ],
+    "maha / make america healthy again": [
+      6,
+      1
+    ],
+    "tylenol": [
+      7,
+      2
+    ],
+    "autopen / auto pen": [
+      6,
+      2
+    ],
+    "autism": [
+      4,
+      1
+    ],
+    "sorry / apologize": [
+      2,
+      2
+    ],
+    "fcc": [
+      3,
+      1
+    ],
+    "fascist / fascism": [
+      4,
+      0
+    ],
+    "comedy / comedian": [
+      5,
+      3
+    ],
+    "censorship": [
+      3,
+      1
+    ],
+    "cancel culture": [
+      2,
+      0
+    ],
+    "abc": [
+      2,
+      2
+    ],
+    "nexstar / sinclair": [
+      2,
+      0
+    ],
+    "eliminate": [
+      2,
+      0
+    ],
+    "peace deal / peace treaty": [
+      2,
+      0
+    ],
+    "soldier": [
+      2,
+      0
+    ],
+    "abraham": [
+      7,
+      5
+    ],
+    "october 7": [
+      6,
+      2
+    ],
+    "gamble / gambling": [
+      2,
+      1
+    ],
+    "jesus": [
+      3,
+      3
+    ],
+    "kalshi": [
+      6,
+      2
+    ],
+    "labubu": [
+      2,
+      0
+    ],
+    "draftkings": [
+      2,
+      0
+    ],
+    "trump 3+ times": [
+      10,
+      6
+    ],
+    "oil / gas": [
+      8,
+      2
+    ],
+    "wedding": [
+      4,
+      1
+    ],
+    "cat": [
+      4,
+      1
+    ],
+    "the life of a showgirl": [
+      4,
+      2
+    ],
+    "sydney / sweeney": [
+      2,
+      0
+    ],
+    "superbowl / super bowl": [
+      3,
+      0
+    ],
+    "sabrina carpenter": [
+      3,
+      0
+    ],
+    "poet": [
+      4,
+      1
+    ],
+    "nfl": [
+      4,
+      0
+    ],
+    "midnight": [
+      2,
+      0
+    ],
+    "james / comey": [
+      2,
+      0
+    ],
+    "grammy": [
+      6,
+      0
+    ],
+    "22": [
+      2,
+      0
+    ],
+    "breakup / break up": [
+      2,
+      0
+    ],
+    "bad bunny": [
+      4,
+      0
+    ],
+    "abigail": [
+      2,
+      0
+    ],
+    "ring": [
+      7,
+      1
+    ],
+    "peppermint": [
+      2,
+      1
+    ],
+    "pumpkin spice": [
+      2,
+      0
+    ],
+    "express lane": [
+      2,
+      1
+    ],
+    "tatum": [
+      3,
+      1
+    ],
+    "sabrina": [
+      2,
+      2
+    ],
+    "retailer": [
+      2,
+      0
+    ],
+    "midterm": [
+      7,
+      2
+    ],
+    "bibi": [
+      3,
+      3
+    ],
+    "hezbollah": [
+      2,
+      0
+    ],
+    "iron dome": [
+      2,
+      0
+    ],
+    "october 7th": [
+      3,
+      2
+    ],
+    "portland": [
+      13,
+      5
+    ],
+    "terrorist": [
+      15,
+      7
+    ],
+    "syria": [
+      3,
+      1
+    ],
+    "25 or above": [
+      8,
+      7
+    ],
+    "30 or above": [
+      12,
+      9
+    ],
+    "40 or above": [
+      12,
+      3
+    ],
+    "45 or above": [
+      9,
+      1
+    ],
+    "50 or above": [
+      10,
+      2
+    ],
+    "55 or above": [
+      6,
+      1
+    ],
+    "35 or above": [
+      9,
+      4
+    ],
+    "blindside / blind side": [
+      10,
+      3
+    ],
+    "bromance": [
+      3,
+      0
+    ],
+    "fake": [
+      4,
+      1
+    ],
+    "quit": [
+      3,
+      0
+    ],
+    "target": [
+      12,
+      3
+    ],
+    "trust": [
+      11,
+      3
+    ],
+    "unfair": [
+      4,
+      0
+    ],
+    "weak": [
+      5,
+      0
+    ],
+    "terror": [
+      2,
+      0
+    ],
+    "unwell": [
+      3,
+      1
+    ],
+    "trauma": [
+      3,
+      0
+    ],
+    "toxic": [
+      3,
+      2
+    ],
+    "relationship": [
+      4,
+      4
+    ],
+    "red flag": [
+      4,
+      0
+    ],
+    "father cooper": [
+      2,
+      0
+    ],
+    "audition": [
+      3,
+      0
+    ],
+    "acting": [
+      2,
+      1
+    ],
+    "youtube": [
+      5,
+      3
+    ],
+    "weather": [
+      6,
+      3
+    ],
+    "technology": [
+      4,
+      3
+    ],
+    "nonstop / non-stop": [
+      4,
+      0
+    ],
+    "private credit": [
+      3,
+      2
+    ],
+    "ma": [
+      5,
+      3
+    ],
+    "geopolitical": [
+      3,
+      2
+    ],
+    "fintech": [
+      4,
+      2
+    ],
+    "coinbase": [
+      2,
+      0
+    ],
+    "taylor / swift": [
+      6,
+      0
+    ],
+    "surprise": [
+      2,
+      0
+    ],
+    "nervous": [
+      4,
+      1
+    ],
+    "crazy": [
+      3,
+      2
+    ],
+    "lights out": [
+      2,
+      0
+    ],
+    "killer": [
+      2,
+      1
+    ],
+    "jake paul": [
+      2,
+      1
+    ],
+    "dana": [
+      2,
+      0
+    ],
+    "sleep": [
+      2,
+      1
+    ],
+    "daddy gang 4+ times": [
+      3,
+      3
+    ],
+    "charge off / charge-off": [
+      3,
+      2
+    ],
+    "marcus": [
+      2,
+      1
+    ],
+    "uncertainty": [
+      3,
+      3
+    ],
+    "beauty": [
+      3,
+      2
+    ],
+    "e-commerce": [
+      2,
+      1
+    ],
+    "laundry": [
+      2,
+      2
+    ],
+    "toothpaste": [
+      2,
+      0
+    ],
+    "sombrero": [
+      3,
+      0
+    ],
+    "deluxe": [
+      4,
+      0
+    ],
+    "retire / retirement": [
+      6,
+      0
+    ],
+    "thune": [
+      2,
+      1
+    ],
+    "illegal alien": [
+      56,
+      24
+    ],
+    "american": [
+      3,
+      2
+    ],
+    "65 or above": [
+      8,
+      0
+    ],
+    "new album": [
+      2,
+      0
+    ],
+    "storm": [
+      2,
+      0
+    ],
+    "reward": [
+      11,
+      10
+    ],
+    "puzzle": [
+      10,
+      3
+    ],
+    "immunity idol": [
+      10,
+      5
+    ],
+    "hungry / hunger": [
+      10,
+      1
+    ],
+    "flint": [
+      7,
+      4
+    ],
+    "acceleration": [
+      2,
+      0
+    ],
+    "influencer": [
+      4,
+      0
+    ],
+    "gaza / hamas": [
+      3,
+      0
+    ],
+    "gulf of america": [
+      2,
+      1
+    ],
+    "pearl harbor": [
+      2,
+      0
+    ],
+    "clean cr / clean continuing resolution": [
+      5,
+      3
+    ],
+    "hispanic": [
+      3,
+      0
+    ],
+    "stupid question": [
+      10,
+      0
+    ],
+    "lumber": [
+      2,
+      0
+    ],
+    "championship": [
+      5,
+      3
+    ],
+    "business": [
+      2,
+      0
+    ],
+    "final": [
+      2,
+      0
+    ],
+    "comedy": [
+      2,
+      1
+    ],
+    "acting / actor / actress": [
+      2,
+      2
+    ],
+    "fame / famous": [
+      2,
+      1
+    ],
+    "lunatic": [
+      3,
+      0
+    ],
+    "60 or above": [
+      7,
+      1
+    ],
+    "divorce": [
+      2,
+      1
+    ],
+    "sing / singing": [
+      2,
+      2
+    ],
+    "aoc": [
+      3,
+      1
+    ],
+    "negotiate": [
+      3,
+      1
+    ],
+    "agi": [
+      2,
+      0
+    ],
+    "compute": [
+      2,
+      1
+    ],
+    "google / gemini": [
+      2,
+      1
+    ],
+    "sora": [
+      2,
+      1
+    ],
+    "video": [
+      2,
+      1
+    ],
+    "windmill": [
+      5,
+      2
+    ],
+    "atc": [
+      3,
+      1
+    ],
+    "jetblue": [
+      2,
+      0
+    ],
+    "newark": [
+      2,
+      2
+    ],
+    "on-time / on time": [
+      2,
+      2
+    ],
+    "record": [
+      4,
+      3
+    ],
+    "military / veteran": [
+      2,
+      2
+    ],
+    "bread": [
+      3,
+      2
+    ],
+    "key": [
+      9,
+      2
+    ],
+    "snake": [
+      2,
+      0
+    ],
+    "barron": [
+      4,
+      0
+    ],
+    "mother": [
+      2,
+      0
+    ],
+    "nobel peace prize": [
+      4,
+      0
+    ],
+    "donald": [
+      4,
+      1
+    ],
+    "documentary": [
+      3,
+      0
+    ],
+    "christmas": [
+      15,
+      8
+    ],
+    "heinous": [
+      2,
+      1
+    ],
+    "paycheck to paycheck": [
+      8,
+      5
+    ],
+    "oligarch": [
+      3,
+      2
+    ],
+    "continuing resolution": [
+      2,
+      0
+    ],
+    "chuck / schumer": [
+      5,
+      1
+    ],
+    "authoritarian": [
+      4,
+      1
+    ],
+    "engagement / engaged": [
+      2,
+      1
+    ],
+    "fan": [
+      2,
+      1
+    ],
+    "deepfake / deep fake": [
+      3,
+      1
+    ],
+    "fed chair": [
+      3,
+      1
+    ],
+    "deficit": [
+      2,
+      1
+    ],
+    "stake": [
+      2,
+      1
+    ],
+    "coachella": [
+      2,
+      0
+    ],
+    "manchild": [
+      2,
+      2
+    ],
+    "wig": [
+      2,
+      2
+    ],
+    "iraq": [
+      2,
+      1
+    ],
+    "recruit / recruitment": [
+      4,
+      2
+    ],
+    "bomber": [
+      2,
+      1
+    ],
+    "baby": [
+      2,
+      2
+    ],
+    "cut": [
+      4,
+      2
+    ],
+    "restrictive": [
+      2,
+      1
+    ],
+    "bank / banking": [
+      2,
+      2
+    ],
+    "cybersecurity / cyber security": [
+      2,
+      1
+    ],
+    "chatgpt / chat gpt": [
+      2,
+      0
+    ],
+    "regulation / regulatory": [
+      5,
+      3
+    ],
+    "productivity": [
+      2,
+      2
+    ],
+    "monetary policy": [
+      2,
+      0
+    ],
+    "ozempic": [
+      5,
+      0
+    ],
+    "socialism": [
+      2,
+      0
+    ],
+    "kanye": [
+      2,
+      1
+    ],
+    "halloween": [
+      2,
+      0
+    ],
+    "billionaire 3+ times": [
+      3,
+      2
+    ],
+    "queens": [
+      7,
+      4
+    ],
+    "disaster": [
+      23,
+      10
+    ],
+    "250": [
+      8,
+      5
+    ],
+    "olympic": [
+      3,
+      0
+    ],
+    "italian": [
+      2,
+      1
+    ],
+    "capitalism": [
+      3,
+      0
+    ],
+    "czar": [
+      2,
+      0
+    ],
+    "donation": [
+      3,
+      1
+    ],
+    "low iq": [
+      3,
+      0
+    ],
+    "agentic ai": [
+      2,
+      0
+    ],
+    "20 or above": [
+      3,
+      3
+    ],
+    "70 or above": [
+      3,
+      0
+    ],
+    "10 or above": [
+      3,
+      3
+    ],
+    "tomahawk": [
+      8,
+      3
+    ],
+    "tired": [
+      2,
+      0
+    ],
+    "capitalist / capitalism": [
+      2,
+      0
+    ],
+    "defund": [
+      2,
+      1
+    ],
+    "mental health": [
+      6,
+      4
+    ],
+    "minimum wage": [
+      4,
+      2
+    ],
+    "taxi": [
+      3,
+      3
+    ],
+    "hbo": [
+      3,
+      0
+    ],
+    "player": [
+      2,
+      1
+    ],
+    "regret": [
+      2,
+      0
+    ],
+    "att": [
+      2,
+      2
+    ],
+    "centennial": [
+      2,
+      1
+    ],
+    "lavazza": [
+      2,
+      1
+    ],
+    "world cup": [
+      5,
+      0
+    ],
+    "tiger": [
+      2,
+      1
+    ],
+    "no king": [
+      2,
+      0
+    ],
+    "grocery 2+ times": [
+      2,
+      1
+    ],
+    "inequality": [
+      8,
+      1
+    ],
+    "rent control": [
+      2,
+      1
+    ],
+    "traffic": [
+      5,
+      4
+    ],
+    "negotiate / negotiation": [
+      4,
+      2
+    ],
+    "modi": [
+      2,
+      2
+    ],
+    "flip": [
+      2,
+      0
+    ],
+    "bubble": [
+      7,
+      3
+    ],
+    "protein": [
+      2,
+      2
+    ],
+    "pardon / pardons / pardoned": [
+      2,
+      2
+    ],
+    "hyperscaler": [
+      10,
+      5
+    ],
+    "supersonic": [
+      2,
+      0
+    ],
+    "self driving": [
+      5,
+      3
+    ],
+    "rubin": [
+      3,
+      2
+    ],
+    "rtx 50": [
+      2,
+      0
+    ],
+    "humanoid": [
+      4,
+      2
+    ],
+    "gm / general motors": [
+      3,
+      0
+    ],
+    "domestic": [
+      6,
+      1
+    ],
+    "500 billion": [
+      2,
+      1
+    ],
+    "real estate": [
+      2,
+      0
+    ],
+    "stagflation": [
+      2,
+      0
+    ],
+    "fish / fishing": [
+      3,
+      1
+    ],
+    "strength / strong": [
+      7,
+      4
+    ],
+    "medic / medical": [
+      2,
+      1
+    ],
+    "tom cruise": [
+      2,
+      0
+    ],
+    "bedminster": [
+      3,
+      0
+    ],
+    "cheat / cheater / cheated": [
+      3,
+      0
+    ],
+    "invest / investment": [
+      5,
+      2
+    ],
+    "antisemitism / antisemitic": [
+      3,
+      1
+    ],
+    "shinzo / abe": [
+      2,
+      2
+    ],
+    "soybean": [
+      4,
+      1
+    ],
+    "toyota": [
+      2,
+      1
+    ],
+    "car / truck": [
+      2,
+      2
+    ],
+    "kim / jong un": [
+      4,
+      2
+    ],
+    "free bus": [
+      3,
+      0
+    ],
+    "lebron": [
+      3,
+      1
+    ],
+    "mvp": [
+      2,
+      0
+    ],
+    "playoff": [
+      3,
+      0
+    ],
+    "steph": [
+      2,
+      0
+    ],
+    "credit": [
+      14,
+      6
+    ],
+    "tariff 3+ times": [
+      4,
+      3
+    ],
+    "best economy / greatest economy": [
+      2,
+      0
+    ],
+    "shipbuilding / ship building": [
+      2,
+      0
+    ],
+    "buffalo": [
+      2,
+      0
+    ],
+    "social media": [
+      3,
+      2
+    ],
+    "washington / white house": [
+      2,
+      1
+    ],
+    "communist / communism": [
+      19,
+      5
+    ],
+    "snap": [
+      2,
+      0
+    ],
+    "storage": [
+      3,
+      3
+    ],
+    "comeback / come back": [
+      6,
+      1
+    ],
+    "common sense": [
+      2,
+      2
+    ],
+    "new york / mayor": [
+      7,
+      5
+    ],
+    "bernie / sanders": [
+      3,
+      1
+    ],
+    "doubt / doubted": [
+      2,
+      1
+    ],
+    "five boroughs": [
+      2,
+      2
+    ],
+    "islamophobia": [
+      4,
+      2
+    ],
+    "nypd / police": [
+      2,
+      1
+    ],
+    "nypd": [
+      27,
+      10
+    ],
+    "snap / food stamps": [
+      2,
+      0
+    ],
+    "charlie / turning point": [
+      2,
+      0
+    ],
+    "debut": [
+      2,
+      0
+    ],
+    "golden globes": [
+      2,
+      0
+    ],
+    "miami": [
+      2,
+      2
+    ],
+    "adams": [
+      2,
+      2
+    ],
+    "islam / islamic": [
+      2,
+      0
+    ],
+    "token / tokenization": [
+      2,
+      1
+    ],
+    "air traffic": [
+      4,
+      1
+    ],
+    "filibuster": [
+      3,
+      0
+    ],
+    "snap / food stamp": [
+      15,
+      4
+    ],
+    "thanksgiving": [
+      5,
+      2
+    ],
+    "muslim": [
+      7,
+      0
+    ],
+    "dress": [
+      2,
+      0
+    ],
+    "movie": [
+      3,
+      2
+    ],
+    "government": [
+      2,
+      2
+    ],
+    "human": [
+      2,
+      2
+    ],
+    "uber": [
+      2,
+      1
+    ],
+    "ice / national guard": [
+      76,
+      34
+    ],
+    "climate change": [
+      5,
+      1
+    ],
+    "clean energy": [
+      2,
+      1
+    ],
+    "brave / bravery": [
+      2,
+      1
+    ],
+    "fed / too late": [
+      2,
+      0
+    ],
+    "black friday": [
+      4,
+      2
+    ],
+    "synergy": [
+      3,
+      3
+    ],
+    "scholarship": [
+      2,
+      1
+    ],
+    "reform": [
+      7,
+      7
+    ],
+    "immigrant / immigration": [
+      54,
+      19
+    ],
+    "clean / green": [
+      5,
+      1
+    ],
+    "british": [
+      2,
+      0
+    ],
+    "bbc": [
+      2,
+      0
+    ],
+    "email": [
+      6,
+      1
+    ],
+    "impeach / impeached / impeachment": [
+      2,
+      1
+    ],
+    "stimulus": [
+      4,
+      1
+    ],
+    "affordable / affordability": [
+      121,
+      64
+    ],
+    "mike tirico and/or cris collinsworth says fumble / fumbles / fum": [
+      10,
+      9
+    ],
+    "green": [
+      2,
+      0
+    ],
+    "mike tirico and/or cris collinsworth says facemask / face maskye": [
+      6,
+      5
+    ],
+    "mike tirico and/or cris collinsworth says cheesesteakyes mike ti": [
+      2,
+      0
+    ],
+    "mike tirico and/or cris collinsworth says pickedyes mike tirico ": [
+      7,
+      7
+    ],
+    "mike tirico and/or cris collinsworth says safetyyes mike tirico ": [
+      3,
+      3
+    ],
+    "soccer": [
+      3,
+      3
+    ],
+    "olympic / olympics": [
+      2,
+      2
+    ],
+    "beef": [
+      4,
+      1
+    ],
+    "walmart": [
+      3,
+      1
+    ],
+    "joe buck and/or troy aikman says late hityes joe buck and/or tro": [
+      5,
+      0
+    ],
+    "joe buck and/or troy aikman says sin cityyes joe buck and/or tro": [
+      4,
+      1
+    ],
+    "joe buck and/or troy aikman says inch / inchesyes joe buck and/o": [
+      7,
+      0
+    ],
+    "joe buck and/or troy aikman says jerry jonesyes joe buck and/or ": [
+      7,
+      3
+    ],
+    "joe buck and/or troy aikman says one handedyes joe buck and/or t": [
+      2,
+      0
+    ],
+    "joe buck and/or troy aikman says intentional groundingyes joe bu": [
+      5,
+      3
+    ],
+    "joe buck and/or troy aikman says safetyyes joe buck and/or troy ": [
+      3,
+      3
+    ],
+    "joe buck and/or troy aikman says concussion protocolyes joe buck": [
+      5,
+      0
+    ],
+    "joe buck and/or troy aikman says facemask / face maskyes joe buc": [
+      16,
+      10
+    ],
+    "joe buck and/or troy aikman says pickedyes joe buck and/or troy ": [
+      3,
+      3
+    ],
+    "joe buck and/or troy aikman says casinoyes joe buck and/or troy ": [
+      3,
+      0
+    ],
+    "joe buck and/or troy aikman says fumble / fumbles / fumbledyes j": [
+      4,
+      4
+    ],
+    "joe buck and/or troy aikman says overtimeyes joe buck and/or tro": [
+      2,
+      2
+    ],
+    "al michaels and/or kirk herbstreit says late hityes al michaels ": [
+      6,
+      0
+    ],
+    "witch": [
+      3,
+      0
+    ],
+    "al michaels and/or kirk herbstreit says concussion protocolyes a": [
+      2,
+      1
+    ],
+    "al michaels and/or kirk herbstreit says facemask / face maskyes ": [
+      5,
+      1
+    ],
+    "ronaldo": [
+      2,
+      0
+    ],
+    "bone": [
+      6,
+      0
+    ],
+    "al michaels and/or kirk herbstreit says pylonyes al michaels and": [
+      2,
+      0
+    ],
+    "al michaels and/or kirk herbstreit says hail maryyes al michaels": [
+      2,
+      0
+    ],
+    "bus": [
+      2,
+      2
+    ],
+    "al michaels and/or kirk herbstreit says intentional groundingyes": [
+      2,
+      0
+    ],
+    "pardon / pardoned": [
+      5,
+      2
+    ],
+    "al michaels and/or kirk herbstreit says inch / inchesyes al mich": [
+      2,
+      0
+    ],
+    "dividend / stimulus": [
+      11,
+      3
+    ],
+    "cost of living": [
+      2,
+      2
+    ],
+    "gas / gasoline": [
+      5,
+      2
+    ],
+    "piggy": [
+      2,
+      0
+    ],
+    "sedition": [
+      3,
+      1
+    ],
+    "execution / death threat": [
+      2,
+      1
+    ],
+    "billion": [
+      15,
+      8
+    ],
+    "working class": [
+      3,
+      2
+    ],
+    "aoc / alexandria ocasio-cortez": [
+      2,
+      1
+    ],
+    "aws / amazon": [
+      2,
+      1
+    ],
+    "working class / middle class": [
+      3,
+      1
+    ],
+    "produce": [
+      2,
+      0
+    ],
+    "personalization": [
+      2,
+      1
+    ],
+    "glp-1": [
+      2,
+      2
+    ],
+    "donate / donation": [
+      2,
+      2
+    ],
+    "wicked": [
+      3,
+      2
+    ],
+    "tie / ties / tied": [
+      2,
+      1
+    ],
+    "eight wars": [
+      2,
+      0
+    ],
+    "human right": [
+      2,
+      2
+    ],
+    "russia / putin": [
+      2,
+      0
+    ],
+    "play-by-play or color commentary announcer says facemask / face ": [
+      2,
+      1
+    ],
+    "jim nantz or tony romo says jerry jonesyes jim nantz or tony rom": [
+      2,
+      0
+    ],
+    "play-by-play or color commentary announcer says cheese headyes p": [
+      2,
+      0
+    ],
+    "jim nantz or tony romo says facemask / face maskyes jim nantz or": [
+      2,
+      0
+    ],
+    "the play-by-play or color commentary announcer says late hityes ": [
+      2,
+      0
+    ],
+    "somali / somalia": [
+      2,
+      1
+    ],
+    "drug / cartel": [
+      4,
+      3
+    ],
+    "investment / invested": [
+      21,
+      13
+    ],
+    "diddy": [
+      2,
+      0
+    ],
+    "insurance": [
+      2,
+      1
+    ],
+    "november 5": [
+      6,
+      3
+    ],
+    "eight war": [
+      33,
+      20
+    ],
+    "santa": [
+      4,
+      0
+    ],
+    "merry christmas": [
+      2,
+      2
+    ],
+    "somalia / somalian / somali": [
+      3,
+      0
+    ],
+    "economy / economic": [
+      50,
+      26
+    ],
+    "innovation / innovate": [
+      2,
+      0
+    ],
+    "ticket": [
+      3,
+      1
+    ],
+    "tourist / tourism": [
+      3,
+      2
+    ],
+    "racist / racism": [
+      4,
+      2
+    ],
+    "somalia / somalian": [
+      2,
+      2
+    ],
+    "highest inflation": [
+      4,
+      3
+    ],
+    "tax on tips / tax on overtime": [
+      5,
+      5
+    ],
+    "250 / olympics": [
+      3,
+      2
+    ],
+    "ice / border patrol": [
+      7,
+      3
+    ],
+    "traitor": [
+      2,
+      2
+    ],
+    "free speech / freedom of speech": [
+      5,
+      2
+    ],
+    "rainbow": [
+      2,
+      0
+    ],
+    "saudi arabia": [
+      3,
+      0
+    ],
+    "fed": [
+      3,
+      2
+    ],
+    "tax cut": [
+      5,
+      1
+    ],
+    "fortnite": [
+      2,
+      1
+    ],
+    "rap / rapper / rapping": [
+      4,
+      0
+    ],
+    "cartel / drug": [
+      2,
+      1
+    ],
+    "middle class / working class": [
+      3,
+      0
+    ],
+    "two child": [
+      3,
+      0
+    ],
+    "2028 / campaign": [
+      6,
+      0
+    ],
+    "hanukkah": [
+      5,
+      1
+    ],
+    "nhs / national health service": [
+      6,
+      4
+    ],
+    "oil / gas / gasoline": [
+      17,
+      11
+    ],
+    "foreign": [
+      2,
+      0
+    ],
+    "clean energy / green": [
+      2,
+      0
+    ],
+    "crisis": [
+      24,
+      7
+    ],
+    "logan": [
+      3,
+      1
+    ],
+    "slap / slaps / slapped": [
+      2,
+      0
+    ],
+    "problem child": [
+      3,
+      0
+    ],
+    "hydrate / hydrated": [
+      2,
+      0
+    ],
+    "prize / purse": [
+      2,
+      0
+    ],
+    "olympic / olympics / olympian": [
+      3,
+      1
+    ],
+    "cynthia / erivo": [
+      2,
+      0
+    ],
+    "snl / saturday night live": [
+      3,
+      1
+    ],
+    "youtube / youtuber": [
+      5,
+      0
+    ],
+    "olympics / 250": [
+      2,
+      1
+    ],
+    "fascism / fascist": [
+      2,
+      0
+    ],
+    "free bus / fast free": [
+      15,
+      3
+    ],
+    "housing / home": [
+      3,
+      3
+    ],
+    "machado": [
+      3,
+      1
+    ],
+    "pete / hegseth": [
+      2,
+      1
+    ],
+    "terrorist / narcoterrorist": [
+      9,
+      2
+    ],
+    "cuba": [
+      2,
+      1
+    ],
+    "dictator / dictatorship": [
+      3,
+      0
+    ],
+    "china / russia": [
+      3,
+      2
+    ],
+    "somali / somalia / somalian": [
+      36,
+      13
+    ],
+    "maduro / oil": [
+      2,
+      0
+    ],
+    "homeless / homelessness": [
+      4,
+      4
+    ],
+    "shirley": [
+      6,
+      1
+    ],
+    "taxpayer": [
+      3,
+      2
+    ],
+    "learing": [
+      8,
+      2
+    ],
+    "walz": [
+      12,
+      4
+    ],
+    "task force": [
+      5,
+      1
+    ],
+    "free bus / fast and free": [
+      2,
+      0
+    ],
+    "subway / fare evasion": [
+      3,
+      1
+    ],
+    "race / racism / racist": [
+      6,
+      3
+    ],
+    "campaign / election": [
+      2,
+      2
+    ],
+    "childcare / child care": [
+      4,
+      2
+    ],
+    "safe / safety / safer": [
+      3,
+      0
+    ],
+    "fentanyl / cocaine": [
+      3,
+      1
+    ],
+    "mayor / new york city": [
+      2,
+      2
+    ],
+    "upstate / up state": [
+      2,
+      1
+    ],
+    "subway / mta": [
+      10,
+      2
+    ],
+    "new era": [
+      10,
+      3
+    ],
+    "constitution / unconstitutional": [
+      3,
+      2
+    ],
+    "governor / hochul": [
+      7,
+      3
+    ],
+    "inequality / crisis": [
+      5,
+      4
+    ],
+    "delinquency": [
+      2,
+      2
+    ],
+    "paramount": [
+      2,
+      1
+    ],
+    "administration": [
+      2,
+      2
+    ],
+    "policy / budget": [
+      2,
+      1
+    ],
+    "woke / dei": [
+      4,
+      1
+    ],
+    "safe / safer / safety": [
+      22,
+      14
+    ],
+    "transparent / transparency": [
+      3,
+      0
+    ],
+    "buffalo / bills": [
+      2,
+      2
+    ],
+    "mamdani": [
+      2,
+      1
+    ],
+    "self defense": [
+      5,
+      1
+    ],
+    "julia roberts": [
+      2,
+      1
+    ],
+    "landlord": [
+      3,
+      0
+    ],
+    "somalia / somali / somalian": [
+      3,
+      0
+    ],
+    "mayor / frey": [
+      2,
+      1
+    ],
+    "protest / protester": [
+      17,
+      11
+    ],
+    "self defense / defending": [
+      2,
+      0
+    ],
+    "israel / hamas": [
+      2,
+      0
+    ],
+    "working people / working class": [
+      11,
+      4
+    ],
+    "daycare / day care": [
+      2,
+      0
+    ],
+    "canada / canadian": [
+      3,
+      1
+    ],
+    "nurse": [
+      5,
+      2
+    ],
+    "robot / robotics": [
+      2,
+      1
+    ],
+    "nato / allies": [
+      2,
+      1
+    ],
+    "accountable / accountability": [
+      4,
+      2
+    ],
+    "minnesota / walz": [
+      2,
+      1
+    ],
+    "hurricane": [
+      2,
+      2
+    ],
+    "golden globe": [
+      2,
+      2
+    ],
+    "investigate / investigating / investigation": [
+      5,
+      1
+    ],
+    "mask / masked": [
+      5,
+      1
+    ],
+    "discriminate / discriminating / discrimination": [
+      3,
+      2
+    ],
+    "invade / invading / invasion": [
+      2,
+      0
+    ],
+    "bobby / kennedy": [
+      2,
+      2
+    ],
+    "constitution / constitutional": [
+      3,
+      1
+    ],
+    "grok / chatgpt": [
+      2,
+      1
+    ],
+    "take it down": [
+      2,
+      1
+    ],
+    "walz / frey": [
+      3,
+      2
+    ],
+    "mlk / martin luther king": [
+      2,
+      0
+    ],
+    "walz / governor": [
+      4,
+      4
+    ],
+    "greenland / venezuela": [
+      3,
+      2
+    ],
+    "mayor / mamdani": [
+      2,
+      2
+    ],
+    "film / filmed / filming": [
+      2,
+      1
+    ],
+    "golden globe / golden globes": [
+      3,
+      2
+    ],
+    "trump / president": [
+      7,
+      3
+    ],
+    "inequality / equality": [
+      4,
+      0
+    ],
+    "roe / wade": [
+      2,
+      1
+    ],
+    "unborn": [
+      3,
+      2
+    ],
+    "gdp": [
+      2,
+      1
+    ],
+    "race / racist / racism": [
+      3,
+      0
+    ],
+    "buffalo / bill": [
+      3,
+      3
+    ],
+    "invested / investment": [
+      4,
+      4
+    ],
+    "afford / affordable / affordability": [
+      14,
+      8
+    ],
+    "justify / justified": [
+      2,
+      0
+    ],
+    "davos": [
+      3,
+      1
+    ],
+    "hochul / governor": [
+      10,
+      4
+    ],
+    "golden age / golden dome": [
+      4,
+      1
+    ],
+    "energy / nuclear": [
+      2,
+      0
+    ],
+    "investigate / investigated / investigation": [
+      2,
+      2
+    ],
+    "iceland": [
+      3,
+      0
+    ],
+    "snow / storm": [
+      2,
+      2
+    ],
+    "blizzard": [
+      4,
+      0
+    ],
+    "cleanup / clean up": [
+      4,
+      0
+    ],
+    "snow day": [
+      4,
+      1
+    ],
+    "remote": [
+      4,
+      2
+    ],
+    "plow / plowing": [
+      3,
+      1
+    ],
+    "inside / indoors": [
+      5,
+      4
+    ],
+    "nypd / fdny": [
+      4,
+      2
+    ],
+    "noem": [
+      4,
+      2
+    ],
+    "peace / peaceful": [
+      2,
+      1
+    ],
+    "climate / green": [
+      2,
+      1
+    ],
+    "crime / criminal": [
+      4,
+      3
+    ],
+    "paid agitator / professional agitator": [
+      3,
+      2
+    ],
+    "burnham": [
+      2,
+      0
+    ],
+    "greenland / denmark": [
+      2,
+      0
+    ],
+    "twitter / x": [
+      2,
+      0
+    ],
+    "budget / deficit": [
+      3,
+      3
+    ],
+    "adams / previous administration": [
+      2,
+      1
+    ],
+    "teacher": [
+      2,
+      1
+    ]
+  },
+  "series_word_stats": {
+    "KXSECPRESSMENTION::america first": [
+      8,
+      4
+    ],
+    "KXSECPRESSMENTION::china": [
+      34,
+      19
+    ],
+    "KXSECPRESSMENTION::greenland": [
+      9,
+      2
+    ],
+    "KXSECPRESSMENTION::good afternoon": [
+      2,
+      2
+    ],
+    "KXSECPRESSMENTION::golden age": [
+      3,
+      0
+    ],
+    "KXSECPRESSMENTION::israel": [
+      26,
+      16
+    ],
+    "KXSECPRESSMENTION::tiktok": [
+      4,
+      0
+    ],
+    "KXSECPRESSMENTION::woke": [
+      5,
+      0
+    ],
+    "KXSECPRESSMENTION::doge / department of government efficiency": [
+      6,
+      2
+    ],
+    "KXSECPRESSMENTION::tulsi / gabbard": [
+      2,
+      1
+    ],
+    "KXSECPRESSMENTION::inflation": [
+      16,
+      10
+    ],
+    "KXSECPRESSMENTION::gaza": [
+      15,
+      7
+    ],
+    "KXSECPRESSMENTION::elon / musk": [
+      14,
+      8
+    ],
+    "KXSECPRESSMENTION::eric adams": [
+      2,
+      0
+    ],
+    "KXSECPRESSMENTION::egg": [
+      9,
+      3
+    ],
+    "KXSECPRESSMENTION::cryptocurrency / crypto / bitcoin": [
+      2,
+      1
+    ],
+    "KXSECPRESSMENTION::ai / artificial intelligence": [
+      11,
+      5
+    ],
+    "KXSECPRESSMENTION::kash / patel": [
+      2,
+      1
+    ],
+    "KXSECPRESSMENTION::russia": [
+      18,
+      11
+    ],
+    "KXSECPRESSMENTION::ukraine": [
+      19,
+      7
+    ],
+    "KXSECPRESSMENTION::nato": [
+      5,
+      2
+    ],
+    "KXSECPRESSMENTION::doge / department of government efficiency / doge": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONNVDA::china": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONNVDA::trump": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONNVDA::taiwan": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONNVDA::inference": [
+      3,
+      3
+    ],
+    "KXEARNINGSMENTIONNVDA::h100": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONNVDA::blackwell": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONNVDA::cuda": [
+      2,
+      2
+    ],
+    "KXSTARMERMENTION::nato": [
+      2,
+      1
+    ],
+    "KXSTARMERMENTION::trump": [
+      9,
+      4
+    ],
+    "KXOSCARMENTION::karla sofa gascn": [
+      2,
+      2
+    ],
+    "KXOSCARMENTION::bob dylan / dylan": [
+      2,
+      2
+    ],
+    "KXOSCARMENTION::drake": [
+      2,
+      2
+    ],
+    "KXOSCARMENTION::adrien / brody": [
+      2,
+      0
+    ],
+    "KXOSCARMENTION::timothee / chalamet": [
+      2,
+      2
+    ],
+    "KXOSCARMENTION::disney": [
+      2,
+      0
+    ],
+    "KXOSCARMENTION::botox": [
+      2,
+      0
+    ],
+    "KXOSCARMENTION::kidman": [
+      2,
+      0
+    ],
+    "KXOSCARMENTION::la / los angeles": [
+      2,
+      2
+    ],
+    "KXOSCARMENTION::kendrick / lamar": [
+      2,
+      2
+    ],
+    "KXOSCARMENTION::stream / streaming": [
+      2,
+      2
+    ],
+    "KXOSCARMENTION::trump": [
+      2,
+      0
+    ],
+    "KXSECPRESSMENTION::fraud": [
+      5,
+      4
+    ],
+    "KXSECPRESSMENTION::trillion": [
+      4,
+      0
+    ],
+    "KXSECPRESSMENTION::tariff": [
+      33,
+      19
+    ],
+    "KXSECPRESSMENTION::interest rate": [
+      3,
+      0
+    ],
+    "KXSECPRESSMENTION::cbs": [
+      2,
+      1
+    ],
+    "KXSECPRESSMENTION::intelligence": [
+      2,
+      2
+    ],
+    "KXSECPRESSMENTION::stock": [
+      5,
+      1
+    ],
+    "KXSECPRESSMENTION::trade war": [
+      3,
+      0
+    ],
+    "KXBESSENTMTPMENTION::tariff": [
+      5,
+      5
+    ],
+    "KXBESSENTMTPMENTION::china": [
+      5,
+      3
+    ],
+    "KXBESSENTMTPMENTION::stock market": [
+      5,
+      2
+    ],
+    "KXEARNINGSMENTIONFDX::e-commerce / ecommerce": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONFDX::freight": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONFDX::labor": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONFDX::tariff": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONFDX::inventory": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONNKE::digital sales": [
+      3,
+      0
+    ],
+    "KXEARNINGSMENTIONNKE::china": [
+      3,
+      3
+    ],
+    "KXEARNINGSMENTIONNKE::consumer demand": [
+      3,
+      0
+    ],
+    "KXEARNINGSMENTIONNKE::inventory": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONNKE::jordan": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONNKE::north america": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONNKE::supply chain": [
+      3,
+      3
+    ],
+    "KXSECPRESSMENTION::veteran": [
+      2,
+      0
+    ],
+    "KXSECPRESSMENTION::border": [
+      26,
+      21
+    ],
+    "KXSECPRESSMENTION::treasury": [
+      2,
+      1
+    ],
+    "KXSECPRESSMENTION::immigration": [
+      11,
+      4
+    ],
+    "KXSECPRESSMENTION::ceasefire": [
+      13,
+      6
+    ],
+    "KXEARNINGSMENTIONMU::inventory": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONMU::china": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONMU::cloud": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONMU::pc / personal computer": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONMU::smartphone": [
+      2,
+      1
+    ],
+    "KXSECPRESSMENTION::education": [
+      2,
+      0
+    ],
+    "KXSECPRESSMENTION::tesla": [
+      4,
+      1
+    ],
+    "KXSECPRESSMENTION::putin": [
+      11,
+      4
+    ],
+    "KXEARNINGSMENTIONNVDA::hopper": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONNVDA::omniverse": [
+      3,
+      3
+    ],
+    "KXEARNINGSMENTIONMSFT::azure": [
+      3,
+      3
+    ],
+    "KXEARNINGSMENTIONMSFT::openai": [
+      4,
+      4
+    ],
+    "KXEARNINGSMENTIONMSFT::copilot": [
+      3,
+      3
+    ],
+    "KXEARNINGSMENTIONMSFT::cybersecurity": [
+      4,
+      0
+    ],
+    "KXEARNINGSMENTIONMSFT::enterprise ai": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONMSFT::linkedin": [
+      4,
+      4
+    ],
+    "KXEARNINGSMENTIONMSFT::teams": [
+      4,
+      4
+    ],
+    "KXEARNINGSMENTIONTSLA::cybertruck": [
+      4,
+      2
+    ],
+    "KXEARNINGSMENTIONTSLA::full self-driving / fsd": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONTSLA::gigafactory": [
+      4,
+      1
+    ],
+    "KXEARNINGSMENTIONTSLA::robotaxi": [
+      4,
+      4
+    ],
+    "KXEARNINGSMENTIONTSLA::autonomous": [
+      4,
+      4
+    ],
+    "KXEARNINGSMENTIONTSLA::china": [
+      3,
+      3
+    ],
+    "KXEARNINGSMENTIONTSLA::regulator / regulatory / regulation": [
+      4,
+      4
+    ],
+    "KXEARNINGSMENTIONAAPL::china": [
+      3,
+      3
+    ],
+    "KXEARNINGSMENTIONAAPL::apple intelligence": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONAAPL::regulation / regulator / regulatory": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONMETA::threads": [
+      3,
+      3
+    ],
+    "KXEARNINGSMENTIONMETA::vr / virtual reality": [
+      3,
+      2
+    ],
+    "KXEARNINGSMENTIONMETA::whatsapp": [
+      3,
+      3
+    ],
+    "KXEARNINGSMENTIONMETA::tiktok": [
+      3,
+      0
+    ],
+    "KXEARNINGSMENTIONGOOGL::cloud": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONGOOGL::pixel": [
+      3,
+      3
+    ],
+    "KXEARNINGSMENTIONGOOGL::regulator / regulation / regulatory": [
+      3,
+      1
+    ],
+    "KXEARNINGSMENTIONGOOGL::waymo": [
+      3,
+      3
+    ],
+    "KXEARNINGSMENTIONGOOGL::youtube shorts": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONGOOGL::android": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONGOOGL::operating margin": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONGOOGL::privacy": [
+      3,
+      0
+    ],
+    "KXEARNINGSMENTIONGOOGL::quantum": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONGOOGL::subscription": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONGOOGL::deepmind / deep mind": [
+      3,
+      1
+    ],
+    "KXEARNINGSMENTIONAMZN::aws / amazon web services": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONAMZN::prime day": [
+      3,
+      3
+    ],
+    "KXEARNINGSMENTIONAMZN::prime video": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONAMZN::robotics": [
+      3,
+      3
+    ],
+    "KXEARNINGSMENTIONAMZN::subscription": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONPLTR::ai platform": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONPLTR::apollo": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONPLTR::foundry": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONPLTR::kill": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONPLTR::lethal": [
+      3,
+      3
+    ],
+    "KXEARNINGSMENTIONAMC::debt": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONAMC::popcorn": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONAMC::streaming": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONAMC::bankruptcy": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONAMD::ai chip": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONAMD::nvidia": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONAMD::hpc": [
+      2,
+      2
+    ],
+    "KXSECPRESSMENTION::yemen": [
+      2,
+      0
+    ],
+    "KXSECPRESSMENTION::signal": [
+      3,
+      1
+    ],
+    "KXSECPRESSMENTION::houthi": [
+      2,
+      1
+    ],
+    "KXSECPRESSMENTION::hegseth": [
+      3,
+      2
+    ],
+    "KXSECPRESSMENTION::goldberg": [
+      2,
+      1
+    ],
+    "KXSECPRESSMENTION::classified": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONUBER::cost discipline": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONUBER::delivery": [
+      3,
+      3
+    ],
+    "KXEARNINGSMENTIONUBER::driver incentives": [
+      3,
+      0
+    ],
+    "KXEARNINGSMENTIONUBER::gross bookings": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONUBER::market share": [
+      3,
+      0
+    ],
+    "KXEARNINGSMENTIONUBER::regulator / regulatory / regulation": [
+      3,
+      0
+    ],
+    "KXEARNINGSMENTIONUBER::autonomous": [
+      3,
+      2
+    ],
+    "KXEARNINGSMENTIONUBER::doordash": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONUBER::esg": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONUBER::freight": [
+      3,
+      0
+    ],
+    "KXEARNINGSMENTIONUBER::india": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONUBER::lyft": [
+      3,
+      1
+    ],
+    "KXEARNINGSMENTIONUBER::platform": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONUBER::waymo": [
+      3,
+      3
+    ],
+    "KXEARNINGSMENTIONDIS::espn": [
+      3,
+      3
+    ],
+    "KXEARNINGSMENTIONDIS::streaming": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONNFLX::ad-supported": [
+      3,
+      2
+    ],
+    "KXEARNINGSMENTIONNFLX::churn": [
+      3,
+      1
+    ],
+    "KXEARNINGSMENTIONNFLX::gaming": [
+      4,
+      4
+    ],
+    "KXEARNINGSMENTIONNFLX::squid game": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONCOINBASE::sec / securities and exchange commission": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONCOINBASE::institution / institutional": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONCOINBASE::crypto winter": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONCOINBASE::custodial / custody": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONCOINBASE::decentralized exchange / dex": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONCOINBASE::bitcoin": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONCOINBASE::international": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONCOINBASE::margin": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONCOINBASE::regulator / regulatory / regulation": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONCOINBASE::stablecoin": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONCOINBASE::staking / stake": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONCOINBASE::subscription": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONCOINBASE::trading volume": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONCOINBASE::web3": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONCOINBASE::blockchain": [
+      2,
+      2
+    ],
+    "KXMMMENTION::flagrant": [
+      5,
+      3
+    ],
+    "KXMMMENTION::good if it goes": [
+      2,
+      0
+    ],
+    "KXMMMENTION::cinderella": [
+      2,
+      0
+    ],
+    "KXMMMENTION::fouled out": [
+      4,
+      1
+    ],
+    "KXMMMENTION::nba": [
+      4,
+      4
+    ],
+    "KXMMMENTION::nil / name image and likeness": [
+      3,
+      0
+    ],
+    "KXMMMENTION::perimeter": [
+      2,
+      2
+    ],
+    "KXSECPRESSMENTION::canada": [
+      8,
+      3
+    ],
+    "KXSECPRESSMENTION::ice": [
+      8,
+      3
+    ],
+    "KXSECPRESSMENTION::mexico": [
+      10,
+      2
+    ],
+    "KXSECPRESSMENTION::hoax": [
+      2,
+      0
+    ],
+    "KXMMMENTION::3-ball / 3 ball": [
+      2,
+      1
+    ],
+    "KXMMMENTION::overtime": [
+      3,
+      1
+    ],
+    "KXMMMENTION::one-and-done / one and done": [
+      2,
+      2
+    ],
+    "KXMMMENTION::full-court press": [
+      2,
+      0
+    ],
+    "KXMMMENTION::clutch": [
+      2,
+      1
+    ],
+    "KXMMMENTION::buzzer-beater": [
+      2,
+      0
+    ],
+    "KXMMMENTION::blowout": [
+      2,
+      0
+    ],
+    "KXMMMENTION::foul trouble": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTION::america first": [
+      9,
+      4
+    ],
+    "KXTRUMPMENTION::canada": [
+      5,
+      2
+    ],
+    "KXTRUMPMENTION::china": [
+      49,
+      35
+    ],
+    "KXTRUMPMENTION::chip": [
+      7,
+      5
+    ],
+    "KXTRUMPMENTION::japan": [
+      6,
+      4
+    ],
+    "KXTRUMPMENTION::mexico": [
+      3,
+      2
+    ],
+    "KXTRUMPMENTION::reciprocal": [
+      7,
+      1
+    ],
+    "KXTRUMPMENTION::taiwan": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTION::tesla": [
+      5,
+      0
+    ],
+    "KXTRUMPMENTION::copper": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTION::inflation": [
+      20,
+      10
+    ],
+    "KXTRUMPMENTION::trillion": [
+      26,
+      17
+    ],
+    "KXTRUMPMENTION::biden": [
+      82,
+      64
+    ],
+    "KXTRUMPMENTION::egg": [
+      5,
+      2
+    ],
+    "KXTRUMPMENTION::steel": [
+      5,
+      5
+    ],
+    "KXTRUMPMENTION::aluminum": [
+      3,
+      0
+    ],
+    "KXTRUMPMENTION::golden age": [
+      5,
+      4
+    ],
+    "KXTRUMPMENTION::gaza": [
+      6,
+      3
+    ],
+    "KXTRUMPMENTION::tariff": [
+      51,
+      34
+    ],
+    "KXTRUMPMENTION::security": [
+      3,
+      1
+    ],
+    "KXTRUMPMENTION::peace": [
+      16,
+      11
+    ],
+    "KXTRUMPMENTION::negotiation": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTION::middle east": [
+      11,
+      6
+    ],
+    "KXTRUMPMENTION::hostage": [
+      4,
+      2
+    ],
+    "KXTRUMPMENTION::ceasefire": [
+      12,
+      3
+    ],
+    "KXSECPRESSMENTION::netanyahu": [
+      2,
+      2
+    ],
+    "KXSECPRESSMENTION::navarro": [
+      2,
+      0
+    ],
+    "KXSECPRESSMENTION::india": [
+      8,
+      4
+    ],
+    "KXSECPRESSMENTION::hamas": [
+      7,
+      2
+    ],
+    "KXSECPRESSMENTION::tax": [
+      5,
+      3
+    ],
+    "KXSECPRESSMENTION::recession": [
+      2,
+      0
+    ],
+    "KXSECPRESSMENTION::budget": [
+      2,
+      0
+    ],
+    "KXSECPRESSMENTION::el salvador": [
+      2,
+      1
+    ],
+    "KXSECPRESSMENTION::iran": [
+      9,
+      5
+    ],
+    "KXSECPRESSMENTION::nayib / bukele": [
+      2,
+      2
+    ],
+    "KXSECPRESSMENTION::kilmar / abrego / garcia": [
+      2,
+      1
+    ],
+    "KXBIDENMENTION::trump": [
+      3,
+      2
+    ],
+    "KXBIDENMENTION::immigration": [
+      2,
+      0
+    ],
+    "KXBIDENMENTION::putin": [
+      3,
+      1
+    ],
+    "KXBIDENMENTION::malarkey": [
+      2,
+      0
+    ],
+    "KXBIDENMENTION::democracy": [
+      3,
+      2
+    ],
+    "KXBIDENMENTION::tariff": [
+      3,
+      0
+    ],
+    "KXBIDENMENTION::tax": [
+      2,
+      2
+    ],
+    "KXBIDENMENTION::elon / musk": [
+      2,
+      0
+    ],
+    "KXBIDENMENTION::kamala / harris": [
+      2,
+      1
+    ],
+    "KXBIDENMENTION::recession": [
+      2,
+      1
+    ],
+    "KXBIDENMENTION::university": [
+      2,
+      0
+    ],
+    "KXSECPRESSMENTION::economy": [
+      6,
+      3
+    ],
+    "KXSECPRESSMENTION::gang": [
+      2,
+      1
+    ],
+    "KXSECPRESSMENTION::drug": [
+      5,
+      4
+    ],
+    "KXSECPRESSMENTION::deal": [
+      3,
+      1
+    ],
+    "KXSECPRESSMENTION::automotive": [
+      2,
+      0
+    ],
+    "KXSECPRESSMENTION::japan": [
+      2,
+      1
+    ],
+    "KXSECPRESSMENTION::pope": [
+      3,
+      2
+    ],
+    "KXEARNINGSMENTIONTSLA::doge / department of government efficiency": [
+      4,
+      1
+    ],
+    "KXSECPRESSMENTION::harvard": [
+      2,
+      1
+    ],
+    "KXSECPRESSMENTION::powell": [
+      8,
+      1
+    ],
+    "KXSECPRESSMENTION::birthright": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONNFLX::engagement": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONNFLX::live event": [
+      3,
+      3
+    ],
+    "KXEARNINGSMENTIONNFLX::subscriber": [
+      3,
+      0
+    ],
+    "KXEARNINGSMENTIONNFLX::partnership": [
+      3,
+      3
+    ],
+    "KXTRUMPMENTION::kamala": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTION::abortion": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTION::drill baby drill": [
+      2,
+      2
+    ],
+    "KXTRUMPMENTION::elon / musk": [
+      4,
+      2
+    ],
+    "KXTRUMPMENTION::fentanyl": [
+      5,
+      1
+    ],
+    "KXTRUMPMENTION::hegseth": [
+      2,
+      2
+    ],
+    "KXTRUMPMENTION::manufacturing": [
+      10,
+      1
+    ],
+    "KXTRUMPMENTION::mit / massachusetts institute of technology": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTION::sleepy joe": [
+      5,
+      2
+    ],
+    "KXTRUMPMENTION::gang": [
+      2,
+      2
+    ],
+    "KXTRUMPMENTION::israel": [
+      20,
+      10
+    ],
+    "KXTRUMPMENTION::kennedy": [
+      3,
+      2
+    ],
+    "KXTRUMPMENTION::putin": [
+      25,
+      10
+    ],
+    "KXTRUMPMENTION::tax": [
+      7,
+      5
+    ],
+    "KXTRUMPMENTION::xi / jinping": [
+      2,
+      0
+    ],
+    "KXSECPRESSMENTION::fed / federal reserve": [
+      3,
+      1
+    ],
+    "KXSECPRESSMENTION::trade": [
+      2,
+      2
+    ],
+    "KXTRUMPMENTION::woke": [
+      16,
+      3
+    ],
+    "KXTRUMPMENTION::freedom": [
+      3,
+      2
+    ],
+    "KXTRUMPMENTION::election": [
+      34,
+      22
+    ],
+    "KXTRUMPMENTION::border": [
+      47,
+      28
+    ],
+    "KXTRUMPMENTION::hamas": [
+      13,
+      8
+    ],
+    "KXTRUMPMENTION::dei / diversity equity and inclusion": [
+      3,
+      0
+    ],
+    "KXTRUMPMENTION::crime": [
+      5,
+      1
+    ],
+    "KXTRUMPMENTION::transgender": [
+      12,
+      0
+    ],
+    "KXTRUMPMENTION::zelenskyy": [
+      4,
+      2
+    ],
+    "KXTRUMPMENTION::cnn": [
+      5,
+      1
+    ],
+    "KXSECPRESSMENTION::venezuela": [
+      3,
+      1
+    ],
+    "KXSECPRESSMENTION::deportation": [
+      8,
+      5
+    ],
+    "KXSECPRESSMENTION::court": [
+      2,
+      2
+    ],
+    "KXSECPRESSMENTION::birthday": [
+      3,
+      0
+    ],
+    "KXEARNINGSMENTIONGOOGL::ai / artificial intelligence": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONGOOGL::antitrust": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONGOOGL::eu / european union": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONGOOGL::gemini": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONGOOGL::search advertising": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONGOOGL::wiz": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTION::deal": [
+      6,
+      6
+    ],
+    "KXTRUMPMENTION::water": [
+      11,
+      5
+    ],
+    "KXTRUMPMENTION::harvard": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTION::immigration": [
+      5,
+      0
+    ],
+    "KXTRUMPMENTION::sovereignty": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTION::trudeau": [
+      2,
+      1
+    ],
+    "KXBIDENMENTION::ukraine": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONTSLA::tariff": [
+      2,
+      2
+    ],
+    "KXSECPRESSMENTION::pakistan": [
+      3,
+      0
+    ],
+    "KXTRUMPMENTION::india": [
+      8,
+      6
+    ],
+    "KXTRUMPMENTION::eu / european union": [
+      4,
+      3
+    ],
+    "KXTRUMPMENTION::pakistan": [
+      4,
+      2
+    ],
+    "KXTRUMPMENTION::pharmaceutical": [
+      7,
+      3
+    ],
+    "KXTRUMPMENTION::russia": [
+      21,
+      10
+    ],
+    "KXTRUMPMENTION::drug": [
+      15,
+      10
+    ],
+    "KXSECPRESSMENTION::ice / immigration and customs enforcement": [
+      6,
+      4
+    ],
+    "KXSECPRESSMENTION::qatar": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTION::healthcare": [
+      7,
+      4
+    ],
+    "KXTRUMPMENTION::energy": [
+      15,
+      10
+    ],
+    "KXTRUMPMENTION::houthis": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTION::oil": [
+      21,
+      6
+    ],
+    "KXTRUMPMENTION::prescription": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTION::nuclear": [
+      43,
+      27
+    ],
+    "KXEARNINGSMENTIONMSFT::ai / artificial intelligence": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONMSFT::cloud": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONMSFT::gaming": [
+      3,
+      3
+    ],
+    "KXEARNINGSMENTIONMSFT::m365 / microsoft 365": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONMSFT::phi": [
+      3,
+      1
+    ],
+    "KXEARNINGSMENTIONMSFT::server": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONMSFT::windows": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONMSFT::activision": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONMSFT::stargate": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONAMZN::tariff": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONAMZN::supply chain": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONAMZN::rxpass": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONAMZN::operating margin": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONAMZN::project kuiper": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONAMZN::alexa+ / alexa plus": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONAMZN::gen-ai / gen ai / generative ai": [
+      2,
+      2
+    ],
+    "KXSECPRESSMENTION::biden": [
+      23,
+      21
+    ],
+    "KXSECPRESSMENTION::big beautiful bill": [
+      9,
+      8
+    ],
+    "KXSECPRESSMENTION::energy": [
+      8,
+      6
+    ],
+    "KXSECPRESSMENTION::healthcare": [
+      8,
+      3
+    ],
+    "KXSECPRESSMENTION::pool": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTION::beautiful": [
+      4,
+      4
+    ],
+    "KXTRUMPMENTION::drone": [
+      10,
+      1
+    ],
+    "KXTRUMPMENTION::golden dome": [
+      8,
+      3
+    ],
+    "KXTRUMPMENTION::missile": [
+      3,
+      1
+    ],
+    "KXTRUMPMENTION::qatar": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTION::trade": [
+      6,
+      3
+    ],
+    "KXTRUMPMENTION::sanction": [
+      18,
+      2
+    ],
+    "KXTRUMPMENTION::mineral": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTION::ukraine": [
+      21,
+      9
+    ],
+    "KXTRUMPMENTION::starlink": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTION::refugee": [
+      3,
+      0
+    ],
+    "KXTRUMPMENTION::duty": [
+      2,
+      2
+    ],
+    "KXTRUMPMENTION::national security": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTION::veteran": [
+      4,
+      3
+    ],
+    "KXTRUMPMENTION::legacy": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTION::space": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTION::strongest": [
+      2,
+      1
+    ],
+    "KXSECPRESSMENTION::medicaid / medicare": [
+      2,
+      2
+    ],
+    "KXSECPRESSMENTION::supreme court": [
+      8,
+      4
+    ],
+    "KXSECPRESSMENTION::judge": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTION::war": [
+      5,
+      4
+    ],
+    "KXSECPRESSMENTION::congress": [
+      2,
+      2
+    ],
+    "KXSECPRESSMENTION::senate": [
+      3,
+      3
+    ],
+    "KXTRUMPMENTION::artificial intelligence / ai": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTION::wife": [
+      2,
+      2
+    ],
+    "KXTRUMPMENTION::big beautiful bill": [
+      14,
+      8
+    ],
+    "KXTRUMPMENTION::spacex": [
+      2,
+      0
+    ],
+    "KXBILATERALMENTION::tariff": [
+      4,
+      3
+    ],
+    "KXBILATERALMENTION::ukraine": [
+      2,
+      2
+    ],
+    "KXBILATERALMENTION::trade": [
+      4,
+      3
+    ],
+    "KXBILATERALMENTION::security": [
+      3,
+      1
+    ],
+    "KXBILATERALMENTION::russia": [
+      3,
+      2
+    ],
+    "KXBILATERALMENTION::nato": [
+      3,
+      1
+    ],
+    "KXBILATERALMENTION::gaza": [
+      2,
+      0
+    ],
+    "KXBILATERALMENTION::defense": [
+      4,
+      2
+    ],
+    "KXBILATERALMENTION::china": [
+      4,
+      3
+    ],
+    "KXBILATERALMENTION::border": [
+      4,
+      3
+    ],
+    "KXBILATERALMENTION::energy": [
+      3,
+      2
+    ],
+    "KXTRUMPMENTION::autopen": [
+      17,
+      5
+    ],
+    "KXTRUMPMENTION::corrupt": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTION::radical": [
+      4,
+      4
+    ],
+    "KXTRUMPMENTION::supreme court": [
+      8,
+      0
+    ],
+    "KXNYCMDEBMENTION::congestion": [
+      2,
+      0
+    ],
+    "KXNYCMDEBMENTION::immigrant": [
+      2,
+      2
+    ],
+    "KXNYCMDEBMENTION::billionaire": [
+      2,
+      2
+    ],
+    "KXNYCMDEBMENTION::black lives matter / blm": [
+      2,
+      0
+    ],
+    "KXNYCMDEBMENTION::egg": [
+      2,
+      0
+    ],
+    "KXNYCMDEBMENTION::knicks": [
+      2,
+      1
+    ],
+    "KXNYCMDEBMENTION::rikers": [
+      2,
+      2
+    ],
+    "KXNYCMDEBMENTION::sanctuary": [
+      2,
+      2
+    ],
+    "KXNYCMDEBMENTION::stop and frisk": [
+      2,
+      0
+    ],
+    "KXSECPRESSMENTION::autopen": [
+      8,
+      2
+    ],
+    "KXBILATERALMENTION::investment": [
+      3,
+      2
+    ],
+    "KXSECPRESSMENTION::fentanyl": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTION::newscum": [
+      5,
+      1
+    ],
+    "KXTRUMPMENTION::patriot": [
+      4,
+      4
+    ],
+    "KXTRUMPMENTION::medal of honor": [
+      2,
+      2
+    ],
+    "KXTRUMPMENTION::nato": [
+      19,
+      9
+    ],
+    "KXTRUMPMENTION::national guard": [
+      18,
+      6
+    ],
+    "KXTRUMPMENTION::birthday": [
+      2,
+      1
+    ],
+    "KXSECPRESSMENTION::nuclear": [
+      3,
+      3
+    ],
+    "KXSECPRESSMENTION::oil": [
+      3,
+      1
+    ],
+    "KXSECPRESSMENTION::sanction": [
+      6,
+      2
+    ],
+    "KXTRUMPMENTION::iran": [
+      20,
+      14
+    ],
+    "KXTRUMPMENTION::khamenei": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTION::victory": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTION::dog": [
+      2,
+      0
+    ],
+    "KXHEGSETHMENTION::nuclear": [
+      3,
+      2
+    ],
+    "KXTRUMPMENTION::defense": [
+      5,
+      2
+    ],
+    "KXTRUMPMENTION::obliterated": [
+      2,
+      2
+    ],
+    "KXTRUMPMENTION::bunker": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTION::ever": [
+      2,
+      2
+    ],
+    "KXTRUMPMENTION::fake news": [
+      12,
+      6
+    ],
+    "KXTRUMPMENTION::nobel": [
+      11,
+      0
+    ],
+    "KXTRUMPMENTION::bibi / netanyahu": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTION::obama": [
+      3,
+      2
+    ],
+    "KXSECPRESSMENTION::schumer": [
+      2,
+      0
+    ],
+    "KXVANCEMENTION::big beautiful bill": [
+      2,
+      1
+    ],
+    "KXVANCEMENTION::energy": [
+      2,
+      2
+    ],
+    "KXVANCEMENTION::family": [
+      3,
+      3
+    ],
+    "KXVANCEMENTION::manufacturing": [
+      5,
+      2
+    ],
+    "KXVANCEMENTION::tax on tips": [
+      4,
+      1
+    ],
+    "KXVANCEMENTION::worker": [
+      2,
+      2
+    ],
+    "KXVANCEMENTION::immigration": [
+      3,
+      2
+    ],
+    "KXVANCEMENTION::israel": [
+      4,
+      1
+    ],
+    "KXVANCEMENTION::infrastructure": [
+      2,
+      0
+    ],
+    "KXVANCEMENTION::gas": [
+      2,
+      0
+    ],
+    "KXVANCEMENTION::biden": [
+      13,
+      11
+    ],
+    "KXVANCEMENTION::peace": [
+      5,
+      1
+    ],
+    "KXVANCEMENTION::security": [
+      2,
+      2
+    ],
+    "KXVANCEMENTION::small business": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTION::golden": [
+      4,
+      1
+    ],
+    "KXTRUMPMENTION::investment": [
+      22,
+      10
+    ],
+    "KXTRUMPMENTION::gas": [
+      3,
+      3
+    ],
+    "KXTRUMPMENTION::nvidia": [
+      5,
+      1
+    ],
+    "KXALTMANMENTION::china": [
+      3,
+      0
+    ],
+    "KXALTMANMENTION::deepseek": [
+      2,
+      0
+    ],
+    "KXALTMANMENTION::regulation": [
+      3,
+      1
+    ],
+    "KXALTMANMENTION::privacy": [
+      3,
+      0
+    ],
+    "KXEARNINGSMENTIONAAPL::m3": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONAAPL::streaming": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONAAPL::manufacturing": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONAAPL::wearable": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONAAPL::siri": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONAAPL::modem": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONAAPL::formula 1 / f1": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONNVDA::gaming": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONNVDA::cosmos": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONMETA::llama": [
+      3,
+      2
+    ],
+    "KXEARNINGSMENTIONMETA::advertising": [
+      3,
+      3
+    ],
+    "KXEARNINGSMENTIONMETA::antitrust": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONMETA::behemoth": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONMETA::channel": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONMETA::maverick": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONMETA::orion": [
+      3,
+      2
+    ],
+    "KXEARNINGSMENTIONMETA::ray-ban": [
+      3,
+      2
+    ],
+    "KXEARNINGSMENTIONMETA::scout": [
+      2,
+      0
+    ],
+    "KXSECPRESSMENTION::epstein": [
+      10,
+      1
+    ],
+    "KXBILATERALMENTION::biden": [
+      2,
+      2
+    ],
+    "KXBILATERALMENTION::drone": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTION::epstein": [
+      11,
+      1
+    ],
+    "KXTRUMPMENTION::rare earth": [
+      3,
+      0
+    ],
+    "KXTRUMPMENTION::president xi": [
+      3,
+      1
+    ],
+    "KXEARNINGSMENTIONTSLA::grok4": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONTSLA::trump": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONTSLA::optimus": [
+      3,
+      3
+    ],
+    "KXSECPRESSMENTION::democrat": [
+      2,
+      2
+    ],
+    "KXSECPRESSMENTION::scotland": [
+      2,
+      2
+    ],
+    "KXSECPRESSMENTION::obama": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONPLTR::ai growth": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONPLTR::commercial growth": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONPLTR::revenue guidance": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONPLTR::government contract": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONPLTR::partnership": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONPLTR::titan deployment": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONPLTR::warp speed": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONBLK::record aum": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONBLK::aladdin": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONBLK::performance fee": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONBLK::private market": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONBLK::digital asset": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONBLK::etf inflow": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONORCL::multicloud": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONORCL::stargate": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTION::vaccine": [
+      4,
+      2
+    ],
+    "KXTRUMPMENTION::too late": [
+      7,
+      2
+    ],
+    "KXTRUMPMENTION::powell": [
+      4,
+      1
+    ],
+    "KXTRUMPMENTION::medicare / medicaid": [
+      3,
+      3
+    ],
+    "KXTRUMPMENTION::ai / artificial intelligence": [
+      16,
+      7
+    ],
+    "KXSECPRESSMENTION::transgender": [
+      2,
+      0
+    ],
+    "KXKAMALAMENTION::2028": [
+      4,
+      0
+    ],
+    "KXKAMALAMENTION::zohran / mamdani": [
+      2,
+      0
+    ],
+    "KXKAMALAMENTION::campaign": [
+      3,
+      3
+    ],
+    "KXKAMALAMENTION::tariff": [
+      3,
+      0
+    ],
+    "KXKAMALAMENTION::biden": [
+      4,
+      1
+    ],
+    "KXBERNIEMENTION::elon / musk": [
+      8,
+      6
+    ],
+    "KXBERNIEMENTION::alexandria": [
+      2,
+      0
+    ],
+    "KXBERNIEMENTION::big beautiful bill": [
+      2,
+      2
+    ],
+    "KXBERNIEMENTION::bezos": [
+      2,
+      1
+    ],
+    "KXBERNIEMENTION::tariff": [
+      2,
+      0
+    ],
+    "KXBERNIEMENTION::worker": [
+      3,
+      3
+    ],
+    "KXBERNIEMENTION::veteran": [
+      2,
+      2
+    ],
+    "KXBERNIEMENTION::ai / artificial intelligence": [
+      2,
+      2
+    ],
+    "KXBERNIEMENTION::climate": [
+      2,
+      0
+    ],
+    "KXBERNIEMENTION::corruption": [
+      2,
+      0
+    ],
+    "KXBERNIEMENTION::doge": [
+      2,
+      0
+    ],
+    "KXBERNIEMENTION::epstein": [
+      5,
+      0
+    ],
+    "KXBERNIEMENTION::greed": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONUBER::lucid": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTION::dei": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTION::sydney sweeney": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTION::boom": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTION::bitcoin / crypto": [
+      4,
+      0
+    ],
+    "KXTRUMPMENTION::economy": [
+      18,
+      11
+    ],
+    "KXTRUMPMENTION::fed / federal reserve": [
+      3,
+      1
+    ],
+    "KXTRUMPMENTION::ballroom": [
+      12,
+      5
+    ],
+    "KXTRUMPMENTION::genius": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTION::msdnc": [
+      3,
+      0
+    ],
+    "KXSOUTHPARKMENTION::biden": [
+      2,
+      0
+    ],
+    "KXSOUTHPARKMENTION::kamala": [
+      2,
+      0
+    ],
+    "KXSOUTHPARKMENTION::maga": [
+      2,
+      0
+    ],
+    "KXSOUTHPARKMENTION::satan": [
+      2,
+      0
+    ],
+    "KXSOUTHPARKMENTION::sydney sweeney": [
+      2,
+      0
+    ],
+    "KXSOUTHPARKMENTION::trump": [
+      3,
+      2
+    ],
+    "KXSOUTHPARKMENTION::patriot": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONDIS::nfl deal": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONDIS::margin": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONDIS::subscriber": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONDIS::abu dhabi": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONDIS::buyback": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONDIS::competition": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONDIS::cruise": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONDIS::debt": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONDIS::moana 2": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONDIS::acquisition": [
+      2,
+      2
+    ],
+    "KXMRBEASTMENTION::money": [
+      11,
+      8
+    ],
+    "KXMRBEASTMENTION::time": [
+      11,
+      11
+    ],
+    "KXMRBEASTMENTION::survive": [
+      8,
+      4
+    ],
+    "KXMRBEASTMENTION::subscribe": [
+      11,
+      6
+    ],
+    "KXMRBEASTMENTION::squid game": [
+      2,
+      0
+    ],
+    "KXMRBEASTMENTION::prize": [
+      11,
+      5
+    ],
+    "KXMRBEASTMENTION::million": [
+      11,
+      10
+    ],
+    "KXMRBEASTMENTION::island": [
+      3,
+      1
+    ],
+    "KXMRBEASTMENTION::insane": [
+      11,
+      3
+    ],
+    "KXMRBEASTMENTION::elimination": [
+      8,
+      2
+    ],
+    "KXMRBEASTMENTION::contestant": [
+      11,
+      6
+    ],
+    "KXMRBEASTMENTION::challenge": [
+      11,
+      9
+    ],
+    "KXMRBEASTMENTION::camera": [
+      8,
+      3
+    ],
+    "KXMRBEASTMENTION::beast": [
+      11,
+      6
+    ],
+    "KXMRBEASTMENTION::amazon": [
+      2,
+      0
+    ],
+    "KXSOUTHPARKMENTION::israel": [
+      3,
+      0
+    ],
+    "KXSOUTHPARKMENTION::palestine": [
+      2,
+      0
+    ],
+    "KXSOUTHPARKMENTION::elon / musk": [
+      3,
+      0
+    ],
+    "KXSOUTHPARKMENTION::epstein": [
+      3,
+      0
+    ],
+    "KXSOUTHPARKMENTION::gender": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTIONDURATION::10+ min": [
+      4,
+      3
+    ],
+    "KXTRUMPMENTIONDURATION::20+ min": [
+      4,
+      2
+    ],
+    "KXTRUMPMENTIONDURATION::30+ min": [
+      4,
+      2
+    ],
+    "KXTRUMPMENTIONDURATION::40+ min": [
+      4,
+      1
+    ],
+    "KXTRUMPMENTIONDURATION::50+ min": [
+      3,
+      0
+    ],
+    "KXTRUMPMENTION::apple": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTION::hottest": [
+      56,
+      31
+    ],
+    "KXMRBEASTMENTION::water": [
+      11,
+      5
+    ],
+    "KXTRUMPMENTION::democrat": [
+      41,
+      29
+    ],
+    "KXTRUMPMENTION::george washington": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTION::dead country": [
+      8,
+      1
+    ],
+    "KXTRUMPMENTION::cdc / centers for disease control": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTION::new york": [
+      10,
+      5
+    ],
+    "KXTRUMPMENTION::homeless": [
+      2,
+      1
+    ],
+    "KXSECPRESSMENTION::alaska": [
+      2,
+      2
+    ],
+    "KXSECPRESSMENTION::ballroom": [
+      7,
+      2
+    ],
+    "KXSECPRESSMENTION::job": [
+      2,
+      2
+    ],
+    "KXSECPRESSMENTION::texas": [
+      2,
+      0
+    ],
+    "KXSWIFTMENTION::engage / engaged": [
+      3,
+      1
+    ],
+    "KXSWIFTMENTION::trump": [
+      5,
+      0
+    ],
+    "KXSWIFTMENTION::tour": [
+      5,
+      5
+    ],
+    "KXSWIFTMENTION::era": [
+      4,
+      4
+    ],
+    "KXSWIFTMENTION::kelce": [
+      4,
+      0
+    ],
+    "KXTRUMPMENTION::crypto / bitcoin": [
+      31,
+      3
+    ],
+    "KXTRUMPMENTION::congress": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTION::crimea": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTION::europe / european": [
+      7,
+      5
+    ],
+    "KXTRUMPMENTION::gaza / israel": [
+      6,
+      3
+    ],
+    "KXTRUMPMENTION::world war": [
+      6,
+      3
+    ],
+    "KXMRBEASTMENTION::feastable": [
+      11,
+      5
+    ],
+    "KXMRBEASTMENTION::seatgeek": [
+      2,
+      0
+    ],
+    "KXSOUTHPARKMENTION::hell": [
+      3,
+      2
+    ],
+    "KXSOUTHPARKMENTION::hoax": [
+      2,
+      0
+    ],
+    "KXSOUTHPARKMENTION::white house": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONWMT::dividend": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONWMT::automation": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONWMT::omnichannel": [
+      2,
+      2
+    ],
+    "KXSECPRESSMENTION::washington dc / nations capital": [
+      2,
+      2
+    ],
+    "KXBERNIEMENTION::medicare / medicaid": [
+      4,
+      4
+    ],
+    "KXBERNIEMENTION::one percent": [
+      5,
+      5
+    ],
+    "KXBERNIEMENTION::social security": [
+      2,
+      1
+    ],
+    "KXBERNIEMENTION::tuition": [
+      3,
+      3
+    ],
+    "KXTRUMPMENTION::chip / semiconductor": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTION::hyundai": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTION::car / automobile": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTION::rare earth / mineral": [
+      11,
+      4
+    ],
+    "KXTRUMPMENTION::trade deal": [
+      3,
+      1
+    ],
+    "KXSECPRESSMENTION::maduro": [
+      4,
+      1
+    ],
+    "KXSECPRESSMENTION::korea / korean": [
+      4,
+      0
+    ],
+    "KXSECPRESSMENTION::epstein / maxwell": [
+      4,
+      0
+    ],
+    "KXTRUMPMENTION::health / healthy": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTION::maduro / venezuela": [
+      6,
+      3
+    ],
+    "KXTRUMPMENTION::hoax": [
+      5,
+      1
+    ],
+    "KXTRUMPMENTION::chicago": [
+      8,
+      4
+    ],
+    "KXTRUMPMENTION::housing": [
+      3,
+      3
+    ],
+    "KXTRUMPMENTION::newsom": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTION::department of war": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTION::trump": [
+      12,
+      4
+    ],
+    "KXTRUMPMENTION::marco / rubio": [
+      2,
+      1
+    ],
+    "KXMAMDANIMENTION::eric / adams": [
+      4,
+      2
+    ],
+    "KXMAMDANIMENTION::socialism / socialist": [
+      6,
+      2
+    ],
+    "KXMAMDANIMENTION::uganda": [
+      2,
+      0
+    ],
+    "KXMAMDANIMENTION::immigrant": [
+      4,
+      2
+    ],
+    "KXVLADTENEVMENTION::blockchain": [
+      2,
+      0
+    ],
+    "KXMRBEASTMENTION::charity": [
+      7,
+      0
+    ],
+    "KXMRBEASTMENTION::win": [
+      9,
+      8
+    ],
+    "KXTRUMPMENTION::carriage": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTION::churchill": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTION::god": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTION::london": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTION::buckingham / windsor": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTION::charlie": [
+      2,
+      2
+    ],
+    "KXTRUMPMENTION::golf": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTION::immigration / migration": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTION::queen": [
+      2,
+      2
+    ],
+    "KXTRUMPMENTION::russia / ukraine": [
+      6,
+      4
+    ],
+    "KXTRUMPMENTIONDURATION::20+ mins": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTIONDURATION::30+ mins": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTIONDURATION::40+ mins": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTIONDURATION::60+ mins": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTIONDURATION::10+ mins": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTION::palestine": [
+      6,
+      0
+    ],
+    "KXTRUMPMENTION::free speech": [
+      3,
+      3
+    ],
+    "KXTRUMPMENTION::terrorist / terrorism": [
+      4,
+      2
+    ],
+    "KXTRUMPMENTION::antifa": [
+      7,
+      2
+    ],
+    "KXTRUMPMENTION::college / university": [
+      2,
+      2
+    ],
+    "KXTRUMPMENTION::republican": [
+      3,
+      3
+    ],
+    "KXTRUMPMENTION::rico": [
+      3,
+      1
+    ],
+    "KXTRUMPMENTION::tiktok": [
+      10,
+      2
+    ],
+    "KXSECPRESSMENTION::antifa": [
+      6,
+      3
+    ],
+    "KXSECPRESSMENTION::bolsonaro": [
+      2,
+      0
+    ],
+    "KXSECPRESSMENTION::cartel": [
+      3,
+      1
+    ],
+    "KXSECPRESSMENTION::chicago": [
+      6,
+      2
+    ],
+    "KXSECPRESSMENTION::gaza / israel": [
+      3,
+      3
+    ],
+    "KXSECPRESSMENTION::health / healthy": [
+      3,
+      3
+    ],
+    "KXSECPRESSMENTION::radical left / left wing": [
+      3,
+      2
+    ],
+    "KXSECPRESSMENTION::memphis": [
+      3,
+      1
+    ],
+    "KXSECPRESSMENTION::north carolina": [
+      3,
+      0
+    ],
+    "KXSECPRESSMENTION::new york": [
+      3,
+      2
+    ],
+    "KXSECPRESSMENTION::national guard": [
+      8,
+      1
+    ],
+    "KXSECPRESSMENTION::political violence": [
+      4,
+      1
+    ],
+    "KXSECPRESSMENTION::rico": [
+      3,
+      0
+    ],
+    "KXSECPRESSMENTION::shutdown / shut down": [
+      5,
+      5
+    ],
+    "KXSECPRESSMENTION::soros": [
+      2,
+      0
+    ],
+    "KXKAMALAMENTION::book": [
+      2,
+      2
+    ],
+    "KXKAMALAMENTION::california": [
+      3,
+      2
+    ],
+    "KXKAMALAMENTION::economy": [
+      2,
+      1
+    ],
+    "KXKAMALAMENTION::national guard": [
+      3,
+      0
+    ],
+    "KXKAMALAMENTION::trump": [
+      3,
+      3
+    ],
+    "KXVANCEMENTION::american dream": [
+      9,
+      8
+    ],
+    "KXVANCEMENTION::ai / artificial intelligence": [
+      5,
+      0
+    ],
+    "KXVANCEMENTION::charlie / kirk": [
+      2,
+      2
+    ],
+    "KXVANCEMENTION::china": [
+      10,
+      3
+    ],
+    "KXVANCEMENTION::democrat": [
+      8,
+      7
+    ],
+    "KXVANCEMENTION::economy": [
+      5,
+      2
+    ],
+    "KXVANCEMENTION::election": [
+      5,
+      3
+    ],
+    "KXVANCEMENTION::healthcare": [
+      10,
+      3
+    ],
+    "KXVANCEMENTION::investment": [
+      5,
+      2
+    ],
+    "KXVANCEMENTION::middle class": [
+      4,
+      1
+    ],
+    "KXVANCEMENTION::overtime": [
+      2,
+      2
+    ],
+    "KXVANCEMENTION::tariff": [
+      11,
+      3
+    ],
+    "KXVANCEMENTION::trade": [
+      2,
+      0
+    ],
+    "KXVANCEMENTION::wage": [
+      3,
+      2
+    ],
+    "KXVANCEMENTION::border": [
+      7,
+      5
+    ],
+    "KXMRBEASTMENTION::available": [
+      3,
+      0
+    ],
+    "KXMRBEASTMENTION::explore": [
+      3,
+      0
+    ],
+    "KXMRBEASTMENTION::game": [
+      3,
+      1
+    ],
+    "KXMRBEASTMENTION::speed": [
+      5,
+      3
+    ],
+    "KXMRBEASTMENTION::week": [
+      5,
+      2
+    ],
+    "KXMRBEASTMENTION::house": [
+      3,
+      1
+    ],
+    "KXTRUMPMENTION::charlie / kirk": [
+      5,
+      2
+    ],
+    "KXEARNINGSMENTIONNKE::amazon": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONNKE::direct to consumer / dtc": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONNKE::nike factory": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONNKE::sustainable": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONNKE::tariff": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONBAC::margin": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONBAC::buyback": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONBAC::recession": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONBAC::tariff": [
+      2,
+      2
+    ],
+    "KXTRUMPMENTION::kash / patel": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTION::memphis": [
+      3,
+      1
+    ],
+    "KXTRUMPMENTION::youth": [
+      3,
+      3
+    ],
+    "KXTRUMPMENTION::radical left": [
+      20,
+      10
+    ],
+    "KXEARNINGSMENTIONNFLX::competition": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONNFLX::acquisition": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONNFLX::hollywood": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONNFLX::profitable": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONTSLA::delivery": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONTSLA::battery": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONTSLA::competition": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONTSLA::energy": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONTSLA::fsd / full self driving": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONTSLA::supercharger / super charger": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONMETA::hiring": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONMETA::hyperion": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONMETA::oakley": [
+      2,
+      1
+    ],
+    "KXNYCMAYORDEBATEMENTION::lie": [
+      2,
+      1
+    ],
+    "KXNYCMAYORDEBATEMENTION::trump": [
+      2,
+      2
+    ],
+    "KXNYCMAYORDEBATEMENTION::woke": [
+      2,
+      0
+    ],
+    "KXNYCMAYORDEBATEMENTION::economy": [
+      2,
+      2
+    ],
+    "KXNYCMAYORDEBATEMENTION::fentanyl": [
+      2,
+      0
+    ],
+    "KXNYCMAYORDEBATEMENTION::homeless": [
+      2,
+      2
+    ],
+    "KXNYCMAYORDEBATEMENTION::inflation": [
+      2,
+      0
+    ],
+    "KXNYCMAYORDEBATEMENTION::subway": [
+      2,
+      2
+    ],
+    "KXNYCMAYORDEBATEMENTION::socialist / socialism": [
+      2,
+      2
+    ],
+    "KXNYCMAYORDEBATEMENTION::ackman": [
+      2,
+      1
+    ],
+    "KXNYCMAYORDEBATEMENTION::kathy / hochul": [
+      2,
+      2
+    ],
+    "KXNYCMAYORDEBATEMENTION::puppet": [
+      2,
+      2
+    ],
+    "KXNYCMAYORDEBATEMENTION::gaza": [
+      2,
+      1
+    ],
+    "KXNYCMAYORDEBATEMENTION::horse": [
+      2,
+      0
+    ],
+    "KXNYCMAYORDEBATEMENTION::rikers": [
+      2,
+      2
+    ],
+    "KXNYCMAYORDEBATEMENTION::luigi / mangione": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONMETA::dividend": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONMETA::algorithm": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONMETA::cloud": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONSBUX::promotion": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONSBUX::comparable sales": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONSBUX::union": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONSBUX::non dairy": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONSBUX::canada": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONSBUX::condiment bar": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONSBUX::holiday": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONSBUX::loyalty": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONSBUX::oatmilk / oat milk": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONSBUX::smart queue / smartq": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONINTC::nvidia": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONINTC::panther lake": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONINTC::tariff": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONINTC::xeon": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONINTC::trump": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONINTC::smart factory": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONINTC::security": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONINTC::personal computing": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONINTC::department of defense": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTION::college / campus": [
+      2,
+      2
+    ],
+    "KXTRUMPMENTION::debate": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTION::faith": [
+      3,
+      3
+    ],
+    "KXTRUMPMENTION::turning point": [
+      2,
+      2
+    ],
+    "KXTRUMPMENTION::political violence": [
+      5,
+      1
+    ],
+    "KXVANCEMENTION::radical left": [
+      11,
+      0
+    ],
+    "KXVANCEMENTION::political violence": [
+      4,
+      1
+    ],
+    "KXVANCEMENTION::debate": [
+      2,
+      2
+    ],
+    "KXVANCEMENTION::fake news": [
+      2,
+      0
+    ],
+    "KXVANCEMENTION::god": [
+      2,
+      2
+    ],
+    "KXVANCEMENTION::antifa": [
+      3,
+      0
+    ],
+    "KXVANCEMENTION::free speech": [
+      2,
+      1
+    ],
+    "KXVANCEMENTION::terrorist / terrorism": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONCOST::hot dog": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONMU::nvidia": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTION::maha / make america healthy again": [
+      3,
+      1
+    ],
+    "KXTRUMPMENTION::tylenol": [
+      3,
+      1
+    ],
+    "KXTRUMPMENTION::autopen / auto pen": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTION::autism": [
+      3,
+      1
+    ],
+    "KXKIMMELMENTION::charlie / kirk": [
+      3,
+      1
+    ],
+    "KXKIMMELMENTION::trump": [
+      13,
+      8
+    ],
+    "KXKIMMELMENTION::sorry / apologize": [
+      2,
+      2
+    ],
+    "KXKIMMELMENTION::maga": [
+      2,
+      1
+    ],
+    "KXKIMMELMENTION::free speech": [
+      2,
+      1
+    ],
+    "KXKIMMELMENTION::fcc": [
+      3,
+      1
+    ],
+    "KXKIMMELMENTION::fascist / fascism": [
+      2,
+      0
+    ],
+    "KXKIMMELMENTION::disney": [
+      3,
+      1
+    ],
+    "KXKIMMELMENTION::comedy / comedian": [
+      2,
+      2
+    ],
+    "KXKIMMELMENTION::censorship": [
+      2,
+      1
+    ],
+    "KXKIMMELMENTION::cancel culture": [
+      2,
+      0
+    ],
+    "KXKIMMELMENTION::abc": [
+      2,
+      2
+    ],
+    "KXKIMMELMENTION::nexstar / sinclair": [
+      2,
+      0
+    ],
+    "KXKIMMELMENTION::dictator": [
+      2,
+      0
+    ],
+    "KXKIMMELMENTION::democracy": [
+      3,
+      0
+    ],
+    "KXZELENSKYYMENTION::ceasefire": [
+      2,
+      2
+    ],
+    "KXZELENSKYYMENTION::drone": [
+      2,
+      2
+    ],
+    "KXZELENSKYYMENTION::fund / funding": [
+      2,
+      1
+    ],
+    "KXZELENSKYYMENTION::missile": [
+      2,
+      2
+    ],
+    "KXZELENSKYYMENTION::putin": [
+      2,
+      2
+    ],
+    "KXZELENSKYYMENTION::soldier": [
+      2,
+      0
+    ],
+    "KXVANCEMENTION::drug": [
+      3,
+      0
+    ],
+    "KXVANCEMENTION::national guard": [
+      2,
+      1
+    ],
+    "KXSOUTHPARKMENTION::election": [
+      2,
+      0
+    ],
+    "KXSOUTHPARKMENTION::crypto / bitcoin": [
+      2,
+      0
+    ],
+    "KXSOUTHPARKMENTION::ice": [
+      2,
+      0
+    ],
+    "KXSOUTHPARKMENTION::jesus": [
+      2,
+      2
+    ],
+    "KXSOUTHPARKMENTION::kalshi": [
+      2,
+      1
+    ],
+    "KXSOUTHPARKMENTION::labubu": [
+      2,
+      0
+    ],
+    "KXSOUTHPARKMENTION::tylenol": [
+      2,
+      0
+    ],
+    "KXSWIFTMENTION::wedding": [
+      4,
+      1
+    ],
+    "KXSWIFTMENTION::cat": [
+      4,
+      1
+    ],
+    "KXSWIFTMENTION::the life of a showgirl": [
+      4,
+      2
+    ],
+    "KXSWIFTMENTION::sydney / sweeney": [
+      2,
+      0
+    ],
+    "KXSWIFTMENTION::superbowl / super bowl": [
+      3,
+      0
+    ],
+    "KXSWIFTMENTION::sabrina carpenter": [
+      3,
+      0
+    ],
+    "KXSWIFTMENTION::pregnant / pregnancy": [
+      4,
+      0
+    ],
+    "KXSWIFTMENTION::poet": [
+      4,
+      1
+    ],
+    "KXSWIFTMENTION::nfl": [
+      3,
+      0
+    ],
+    "KXSWIFTMENTION::midnight": [
+      2,
+      0
+    ],
+    "KXSWIFTMENTION::james / comey": [
+      2,
+      0
+    ],
+    "KXSWIFTMENTION::grammy": [
+      4,
+      0
+    ],
+    "KXSWIFTMENTION::elon / musk": [
+      2,
+      0
+    ],
+    "KXSWIFTMENTION::egg": [
+      3,
+      0
+    ],
+    "KXSWIFTMENTION::22": [
+      2,
+      0
+    ],
+    "KXSWIFTMENTION::breakup / break up": [
+      2,
+      0
+    ],
+    "KXSWIFTMENTION::bad bunny": [
+      3,
+      0
+    ],
+    "KXSWIFTMENTION::abigail": [
+      2,
+      0
+    ],
+    "KXSWIFTMENTION::ring": [
+      3,
+      0
+    ],
+    "KXEARNINGSMENTIONSBUX::peppermint": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONSBUX::pumpkin spice": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONNKE::express lane": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONNKE::sabrina": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONNKE::retailer": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTION::abraham": [
+      4,
+      4
+    ],
+    "KXTRUMPMENTION::bibi": [
+      2,
+      2
+    ],
+    "KXTRUMPMENTION::hezbollah": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTION::houthi": [
+      3,
+      0
+    ],
+    "KXTRUMPMENTION::iron dome": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTION::october 7th": [
+      3,
+      2
+    ],
+    "KXTRUMPMENTION::portland": [
+      7,
+      3
+    ],
+    "KXTRUMPMENTION::shutdown / shut down": [
+      31,
+      12
+    ],
+    "KXTRUMPMENTION::terrorist": [
+      8,
+      3
+    ],
+    "KXTRUMPMENTION::comey": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTION::syria": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTION::ice": [
+      10,
+      0
+    ],
+    "KXLEAVITTMENTIONDURATION::25 or above": [
+      8,
+      7
+    ],
+    "KXLEAVITTMENTIONDURATION::30 or above": [
+      9,
+      6
+    ],
+    "KXLEAVITTMENTIONDURATION::40 or above": [
+      9,
+      1
+    ],
+    "KXLEAVITTMENTIONDURATION::45 or above": [
+      9,
+      1
+    ],
+    "KXLEAVITTMENTIONDURATION::50 or above": [
+      8,
+      1
+    ],
+    "KXLEAVITTMENTIONDURATION::55 or above": [
+      6,
+      1
+    ],
+    "KXLEAVITTMENTIONDURATION::35 or above": [
+      9,
+      4
+    ],
+    "KXSURVIVORMENTION::alliance": [
+      11,
+      2
+    ],
+    "KXSURVIVORMENTION::blindside / blind side": [
+      10,
+      3
+    ],
+    "KXSURVIVORMENTION::bromance": [
+      3,
+      0
+    ],
+    "KXSURVIVORMENTION::fake": [
+      4,
+      1
+    ],
+    "KXSURVIVORMENTION::quit": [
+      3,
+      0
+    ],
+    "KXSURVIVORMENTION::risk": [
+      11,
+      1
+    ],
+    "KXSURVIVORMENTION::target": [
+      11,
+      2
+    ],
+    "KXSURVIVORMENTION::trust": [
+      11,
+      3
+    ],
+    "KXSURVIVORMENTION::unfair": [
+      4,
+      0
+    ],
+    "KXSURVIVORMENTION::weak": [
+      5,
+      0
+    ],
+    "KXTRUMPMENTION::terror": [
+      2,
+      0
+    ],
+    "KXCOOPERMENTION::unwell": [
+      3,
+      1
+    ],
+    "KXCOOPERMENTION::trauma": [
+      3,
+      0
+    ],
+    "KXCOOPERMENTION::toxic": [
+      3,
+      2
+    ],
+    "KXCOOPERMENTION::relationship": [
+      4,
+      4
+    ],
+    "KXCOOPERMENTION::red flag": [
+      4,
+      0
+    ],
+    "KXCOOPERMENTION::father cooper": [
+      2,
+      0
+    ],
+    "KXCOOPERMENTION::family": [
+      4,
+      4
+    ],
+    "KXCOOPERMENTION::audition": [
+      2,
+      0
+    ],
+    "KXCOOPERMENTION::tiktok": [
+      3,
+      2
+    ],
+    "KXEARNINGSMENTIONDAL::youtube": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONDAL::weather": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONDAL::technology": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONDAL::tariff": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONDAL::partnership": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONDAL::nonstop / non-stop": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONDAL::holiday": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONDAL::guidance": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONDAL::efficiency": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONDAL::acquisition": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONJPM::trading": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONJPM::tariff": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONJPM::regulation": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONJPM::recession": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONJPM::private credit": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONJPM::ma": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONJPM::inflation": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONJPM::hiring": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONJPM::geopolitical": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONJPM::fintech": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONJPM::crypto / bitcoin": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONJPM::buyback": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONJPM::blockchain": [
+      2,
+      1
+    ],
+    "KXSNLMENTION::trump": [
+      10,
+      4
+    ],
+    "KXSNLMENTION::taylor / swift": [
+      4,
+      0
+    ],
+    "KXSNLMENTION::nervous": [
+      4,
+      1
+    ],
+    "KXSNLMENTION::crypto / bitcoin": [
+      2,
+      0
+    ],
+    "KXSECPRESSMENTION::portland": [
+      5,
+      2
+    ],
+    "KXSECPRESSMENTION::october 7": [
+      4,
+      0
+    ],
+    "KXCOOPERMENTION::daddy gang 4+ times": [
+      3,
+      3
+    ],
+    "KXEARNINGSMENTIONGS::buyback": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONGS::charge off / charge-off": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONGS::inflation": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONGS::marcus": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONGS::recession": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONGS::regulation": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONGS::tariff": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONGS::trading": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONGS::uncertainty": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONPG::advertising": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONPG::beauty": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONPG::competition": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONPG::dividend": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONPG::inflation": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONPG::laundry": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONPG::revenue": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONPG::tariff": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONPG::toothpaste": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONPG::trade": [
+      2,
+      2
+    ],
+    "KXKIMMELMENTION::shutdown / shut down": [
+      2,
+      1
+    ],
+    "KXSWIFTMENTION::deluxe": [
+      4,
+      0
+    ],
+    "KXSECPRESSMENTION::illegal alien": [
+      12,
+      9
+    ],
+    "KXJOHNSONMENTION::democrat": [
+      2,
+      1
+    ],
+    "KXJOHNSONMENTION::trump": [
+      3,
+      3
+    ],
+    "KXLEAVITTMENTIONDURATION::65 or above": [
+      8,
+      0
+    ],
+    "KXSWIFTMENTION::new album": [
+      2,
+      0
+    ],
+    "KXSURVIVORMENTION::storm": [
+      2,
+      0
+    ],
+    "KXSURVIVORMENTION::reward": [
+      10,
+      10
+    ],
+    "KXSURVIVORMENTION::puzzle": [
+      10,
+      3
+    ],
+    "KXSURVIVORMENTION::immunity idol": [
+      10,
+      5
+    ],
+    "KXSURVIVORMENTION::hungry / hunger": [
+      10,
+      1
+    ],
+    "KXSURVIVORMENTION::flint": [
+      7,
+      4
+    ],
+    "KXSURVIVORMENTION::fire": [
+      10,
+      6
+    ],
+    "KXTRUMPMENTION::cartel": [
+      3,
+      2
+    ],
+    "KXTRUMPMENTION::gaza / hamas": [
+      3,
+      0
+    ],
+    "KXTRUMPMENTION::pearl harbor": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTION::schumer": [
+      11,
+      4
+    ],
+    "KXSECPRESSMENTION::clean cr / clean continuing resolution": [
+      5,
+      3
+    ],
+    "KXSECPRESSMENTION::hispanic": [
+      2,
+      0
+    ],
+    "KXSECPRESSMENTION::medicare": [
+      3,
+      0
+    ],
+    "KXSECPRESSMENTION::stupid question": [
+      10,
+      0
+    ],
+    "KXSECPRESSMENTION::terrorist": [
+      7,
+      4
+    ],
+    "KXSECPRESSMENTION::war": [
+      3,
+      3
+    ],
+    "KXSNLMENTION::new york city": [
+      9,
+      2
+    ],
+    "KXCOOPERMENTION::acting / actor / actress": [
+      2,
+      2
+    ],
+    "KXCOOPERMENTION::fame / famous": [
+      2,
+      1
+    ],
+    "KXLEAVITTMENTIONDURATION::60 or above": [
+      5,
+      1
+    ],
+    "KXTRUMPMENTION::aoc": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTION::negotiate": [
+      3,
+      1
+    ],
+    "KXTRUMPMENTION::socialist": [
+      3,
+      0
+    ],
+    "KXTRUMPMENTION::soros": [
+      2,
+      0
+    ],
+    "KXALTMANMENTION::agi": [
+      2,
+      0
+    ],
+    "KXALTMANMENTION::compute": [
+      2,
+      1
+    ],
+    "KXALTMANMENTION::elon": [
+      2,
+      0
+    ],
+    "KXALTMANMENTION::google / gemini": [
+      2,
+      1
+    ],
+    "KXALTMANMENTION::ip / intellectual property": [
+      2,
+      1
+    ],
+    "KXALTMANMENTION::meme": [
+      2,
+      0
+    ],
+    "KXALTMANMENTION::nuclear": [
+      2,
+      0
+    ],
+    "KXALTMANMENTION::nvidia": [
+      2,
+      0
+    ],
+    "KXALTMANMENTION::sora": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTION::windmill": [
+      3,
+      1
+    ],
+    "KXEARNINGSMENTIONUAL::holiday": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONUAL::jetblue": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONUAL::newark": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONUAL::nonstop / non-stop": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONUAL::on-time / on time": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONUAL::record": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONUAL::shutdown / shut down": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONUAL::tariff": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONUAL::union": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONUAL::weather": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTION::illegal alien": [
+      19,
+      5
+    ],
+    "KXTRUMPMENTION::military / veteran": [
+      2,
+      2
+    ],
+    "KXSWIFTMENTION::bread": [
+      3,
+      2
+    ],
+    "KXSURVIVORMENTION::key": [
+      9,
+      2
+    ],
+    "KXSURVIVORMENTION::snake": [
+      2,
+      0
+    ],
+    "KXMELANIAMENTION::ai / artificial intelligence": [
+      2,
+      0
+    ],
+    "KXMELANIAMENTION::barron": [
+      4,
+      0
+    ],
+    "KXMELANIAMENTION::children": [
+      2,
+      2
+    ],
+    "KXMELANIAMENTION::education": [
+      3,
+      0
+    ],
+    "KXMELANIAMENTION::mother": [
+      2,
+      0
+    ],
+    "KXMELANIAMENTION::donald": [
+      4,
+      1
+    ],
+    "KXMELANIAMENTION::christmas": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTION::melania": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTION::nobel peace prize": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTION::heinous": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTION::military": [
+      3,
+      3
+    ],
+    "KXBERNIEMENTION::ice": [
+      4,
+      1
+    ],
+    "KXBERNIEMENTION::paycheck to paycheck": [
+      6,
+      5
+    ],
+    "KXBERNIEMENTION::oligarch": [
+      2,
+      2
+    ],
+    "KXBERNIEMENTION::national guard": [
+      3,
+      0
+    ],
+    "KXBERNIEMENTION::economy": [
+      2,
+      2
+    ],
+    "KXBERNIEMENTION::dictator": [
+      2,
+      0
+    ],
+    "KXBERNIEMENTION::bitcoin / crypto": [
+      2,
+      0
+    ],
+    "KXBERNIEMENTION::billionaire": [
+      5,
+      5
+    ],
+    "KXBERNIEMENTION::authoritarian": [
+      3,
+      0
+    ],
+    "KXSWIFTMENTION::documentary": [
+      2,
+      0
+    ],
+    "KXSWIFTMENTION::engagement / engaged": [
+      2,
+      1
+    ],
+    "KXSWIFTMENTION::fan": [
+      2,
+      1
+    ],
+    "KXAOCMENTION::billionaire": [
+      2,
+      0
+    ],
+    "KXAOCMENTION::bipartisan": [
+      2,
+      2
+    ],
+    "KXAOCMENTION::elon / musk": [
+      3,
+      1
+    ],
+    "KXAOCMENTION::socialism / socialist": [
+      2,
+      0
+    ],
+    "KXCOLBERTMENTION::democrat": [
+      3,
+      2
+    ],
+    "KXCOLBERTMENTION::economy": [
+      4,
+      2
+    ],
+    "KXCOLBERTMENTION::free speech": [
+      2,
+      0
+    ],
+    "KXCOLBERTMENTION::republican": [
+      3,
+      3
+    ],
+    "KXCOLBERTMENTION::retire / retirement": [
+      2,
+      0
+    ],
+    "KXCOLBERTMENTION::tiktok": [
+      2,
+      0
+    ],
+    "KXCOLBERTMENTION::trump": [
+      10,
+      4
+    ],
+    "KXCOLBERTMENTION::woke": [
+      2,
+      0
+    ],
+    "KXBESSENTMTPMENTION::manufacturing": [
+      4,
+      2
+    ],
+    "KXBESSENTMTPMENTION::crypto / bitcoin": [
+      2,
+      0
+    ],
+    "KXBESSENTMTPMENTION::recession": [
+      4,
+      1
+    ],
+    "KXSNLMENTION::tiktok": [
+      2,
+      0
+    ],
+    "KXVANCEMENTION::america first": [
+      10,
+      2
+    ],
+    "KXVANCEMENTION::department of war": [
+      2,
+      0
+    ],
+    "KXVANCEMENTION::shutdown / shut down": [
+      3,
+      3
+    ],
+    "KXVANCEMENTION::woke": [
+      4,
+      0
+    ],
+    "KXMIRANMENTION::recession": [
+      2,
+      0
+    ],
+    "KXMIRANMENTION::rate": [
+      2,
+      2
+    ],
+    "KXMIRANMENTION::powell": [
+      2,
+      0
+    ],
+    "KXMIRANMENTION::fed chair": [
+      2,
+      0
+    ],
+    "KXMIRANMENTION::economy": [
+      2,
+      2
+    ],
+    "KXMIRANMENTION::restrictive": [
+      2,
+      1
+    ],
+    "KXMIRANMENTION::stock market": [
+      2,
+      1
+    ],
+    "KXMIRANMENTION::tariff": [
+      2,
+      1
+    ],
+    "KXMIRANMENTION::trump": [
+      2,
+      1
+    ],
+    "KXWALLERMENTION::fraud": [
+      2,
+      1
+    ],
+    "KXWALLERMENTION::cybersecurity / cyber security": [
+      2,
+      1
+    ],
+    "KXWALLERMENTION::automation": [
+      2,
+      0
+    ],
+    "KXWALLERMENTION::chatgpt / chat gpt": [
+      2,
+      0
+    ],
+    "KXWALLERMENTION::regulation / regulatory": [
+      2,
+      1
+    ],
+    "KXWALLERMENTION::privacy": [
+      2,
+      0
+    ],
+    "KXWALLERMENTION::monetary policy": [
+      2,
+      0
+    ],
+    "KXWALLERMENTION::labor": [
+      2,
+      1
+    ],
+    "KXWALLERMENTION::inflation": [
+      2,
+      1
+    ],
+    "KXMAMDANIMENTION::ackman": [
+      2,
+      0
+    ],
+    "KXMAMDANIMENTION::crime": [
+      2,
+      1
+    ],
+    "KXMAMDANIMENTION::grocery": [
+      10,
+      7
+    ],
+    "KXMAMDANIMENTION::homeless": [
+      3,
+      2
+    ],
+    "KXMAMDANIMENTION::queens": [
+      7,
+      4
+    ],
+    "KXMAMDANIMENTION::shutdown / shut down": [
+      3,
+      0
+    ],
+    "KXMAMDANIMENTION::transgender": [
+      2,
+      0
+    ],
+    "KXMAMDANIMENTION::trump 3+ times": [
+      3,
+      2
+    ],
+    "KXTRUMPMENTION::disaster": [
+      11,
+      6
+    ],
+    "KXTRUMPMENTION::lunatic": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTIONB::250": [
+      6,
+      3
+    ],
+    "KXTRUMPMENTIONB::america first": [
+      6,
+      1
+    ],
+    "KXTRUMPMENTIONB::autopen / auto pen": [
+      4,
+      2
+    ],
+    "KXTRUMPMENTIONB::biden": [
+      47,
+      32
+    ],
+    "KXTRUMPMENTIONB::border": [
+      26,
+      15
+    ],
+    "KXTRUMPMENTIONB::china": [
+      36,
+      19
+    ],
+    "KXTRUMPMENTIONB::crypto / bitcoin": [
+      34,
+      0
+    ],
+    "KXTRUMPMENTIONB::democrat": [
+      27,
+      18
+    ],
+    "KXTRUMPMENTIONB::economy": [
+      14,
+      3
+    ],
+    "KXTRUMPMENTIONB::election": [
+      22,
+      12
+    ],
+    "KXTRUMPMENTIONB::hottest": [
+      47,
+      25
+    ],
+    "KXTRUMPMENTIONB::middle east": [
+      13,
+      7
+    ],
+    "KXTRUMPMENTIONB::olympic": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTIONB::radical left": [
+      19,
+      6
+    ],
+    "KXTRUMPMENTIONB::schumer": [
+      7,
+      1
+    ],
+    "KXTRUMPMENTIONB::shutdown / shut down": [
+      18,
+      4
+    ],
+    "KXTRUMPMENTIONB::tariff": [
+      36,
+      26
+    ],
+    "KXTRUMPMENTIONB::ukraine": [
+      13,
+      8
+    ],
+    "KXTRUMPMENTIONB::woke": [
+      9,
+      0
+    ],
+    "KXNYCMAYORDEBATEMENTION::italian": [
+      2,
+      1
+    ],
+    "KXNYCMAYORDEBATEMENTION::czar": [
+      2,
+      0
+    ],
+    "KXNYCMAYORDEBATEMENTION::eric / adams": [
+      2,
+      2
+    ],
+    "KXNYCMAYORDEBATEMENTION::donation": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTIONB::healthcare": [
+      9,
+      7
+    ],
+    "KXTRUMPMENTIONB::low iq": [
+      3,
+      0
+    ],
+    "KXTRUMPMENTION::venezuela": [
+      3,
+      0
+    ],
+    "KXTRUMPMENTIONDURATION::20 or above": [
+      3,
+      3
+    ],
+    "KXTRUMPMENTIONDURATION::30 or above": [
+      3,
+      3
+    ],
+    "KXTRUMPMENTIONDURATION::40 or above": [
+      3,
+      2
+    ],
+    "KXTRUMPMENTIONDURATION::50 or above": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTIONDURATION::60 or above": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTIONDURATION::70 or above": [
+      3,
+      0
+    ],
+    "KXTRUMPMENTIONDURATION::10 or above": [
+      3,
+      3
+    ],
+    "KXTRUMPMENTION::tomahawk": [
+      4,
+      2
+    ],
+    "KXSURVIVORMENTION::tired": [
+      2,
+      0
+    ],
+    "KXNYCMAYORDEBATEMENTION::minimum wage": [
+      2,
+      1
+    ],
+    "KXLATENIGHTMENTION::hbo": [
+      2,
+      0
+    ],
+    "KXLATENIGHTMENTION::netflix": [
+      2,
+      1
+    ],
+    "KXMAHERMENTION::trump 3+ times": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONAAL::att": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONAAL::atc": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONAAL::centennial": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONAAL::holiday": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONAAL::lavazza": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONAAL::record": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONAAL::shutdown / shut down": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONAAL::tariff": [
+      2,
+      0
+    ],
+    "KXEARNINGSMENTIONAAL::weather": [
+      2,
+      1
+    ],
+    "KXEARNINGSMENTIONAAL::world cup": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTIONB::putin": [
+      9,
+      5
+    ],
+    "KXTRUMPMENTIONB::transgender": [
+      5,
+      1
+    ],
+    "KXCOLBERTMENTION::new york": [
+      2,
+      0
+    ],
+    "KXCOLBERTMENTION::shutdown / shut down": [
+      3,
+      0
+    ],
+    "KXMAMDANIMENTION::subway": [
+      6,
+      0
+    ],
+    "KXMAMDANIMENTION::economy": [
+      5,
+      0
+    ],
+    "KXMAMDANIMENTION::grocery 2+ times": [
+      2,
+      1
+    ],
+    "KXMAMDANIMENTION::inequality": [
+      7,
+      0
+    ],
+    "KXMAMDANIMENTION::inflation": [
+      4,
+      0
+    ],
+    "KXMAMDANIMENTION::kathy / hochul": [
+      9,
+      1
+    ],
+    "KXMAMDANIMENTION::taxi": [
+      2,
+      2
+    ],
+    "KXMAMDANIMENTION::billionaire": [
+      10,
+      3
+    ],
+    "KXBERNIEMENTION::inflation": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTIONB::national guard": [
+      5,
+      1
+    ],
+    "KXTRUMPMENTIONB::energy": [
+      8,
+      7
+    ],
+    "KXTRUMPMENTIONB::illegal alien": [
+      14,
+      4
+    ],
+    "KXTRUMPMENTIONB::india": [
+      3,
+      1
+    ],
+    "KXTRUMPMENTIONB::negotiate / negotiation": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTIONB::water": [
+      12,
+      1
+    ],
+    "KXTRUMPMENTIONB::oil": [
+      5,
+      3
+    ],
+    "KXTRUMPMENTIONB::russia": [
+      8,
+      5
+    ],
+    "KXTRUMPMENTIONB::tax": [
+      4,
+      4
+    ],
+    "KXTRUMPMENTIONB::trillion": [
+      36,
+      28
+    ],
+    "KXTRUMPMENTIONB::modi": [
+      2,
+      2
+    ],
+    "KXEARNINGSMENTIONSBUX::protein": [
+      2,
+      2
+    ],
+    "KXSECPRESSMENTION::renovation": [
+      4,
+      0
+    ],
+    "KXSECPRESSMENTION::crypto / bitcoin": [
+      9,
+      0
+    ],
+    "KXSECPRESSMENTION::pardon / pardons / pardoned": [
+      2,
+      2
+    ],
+    "KXJENSENMENTION::hyperscaler": [
+      3,
+      0
+    ],
+    "KXJENSENMENTION::tsmc": [
+      2,
+      2
+    ],
+    "KXJENSENMENTION::taiwan": [
+      3,
+      0
+    ],
+    "KXJENSENMENTION::supersonic": [
+      2,
+      0
+    ],
+    "KXJENSENMENTION::stargate": [
+      2,
+      0
+    ],
+    "KXJENSENMENTION::self driving": [
+      3,
+      2
+    ],
+    "KXJENSENMENTION::rubin": [
+      3,
+      2
+    ],
+    "KXJENSENMENTION::rtx 50": [
+      2,
+      0
+    ],
+    "KXJENSENMENTION::quantum": [
+      3,
+      2
+    ],
+    "KXJENSENMENTION::open source": [
+      2,
+      2
+    ],
+    "KXJENSENMENTION::vr / virtual reality": [
+      2,
+      0
+    ],
+    "KXJENSENMENTION::humanoid": [
+      3,
+      2
+    ],
+    "KXJENSENMENTION::gm / general motors": [
+      2,
+      0
+    ],
+    "KXJENSENMENTION::elon / musk": [
+      3,
+      2
+    ],
+    "KXJENSENMENTION::domestic": [
+      3,
+      0
+    ],
+    "KXJENSENMENTION::capital": [
+      2,
+      0
+    ],
+    "KXJENSENMENTION::blackwell": [
+      2,
+      2
+    ],
+    "KXJENSENMENTION::arizona": [
+      2,
+      1
+    ],
+    "KXJENSENMENTION::500 billion": [
+      2,
+      1
+    ],
+    "KXJENSENMENTION::trump": [
+      3,
+      1
+    ],
+    "KXDIMONMENTION::china": [
+      3,
+      3
+    ],
+    "KXDIMONMENTION::gold": [
+      2,
+      0
+    ],
+    "KXDIMONMENTION::inflation": [
+      2,
+      2
+    ],
+    "KXDIMONMENTION::regulation / regulatory": [
+      2,
+      2
+    ],
+    "KXDIMONMENTION::tariff": [
+      2,
+      2
+    ],
+    "KXSURVIVORMENTION::fish / fishing": [
+      2,
+      0
+    ],
+    "KXSURVIVORMENTION::strength / strong": [
+      5,
+      3
+    ],
+    "KXSURVIVORMENTION::medic / medical": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTION::farmer": [
+      4,
+      2
+    ],
+    "KXSNLMENTION::chatgpt": [
+      4,
+      0
+    ],
+    "KXSNLMENTION::shutdown / shut down": [
+      3,
+      2
+    ],
+    "KXSNLMENTION::tom cruise": [
+      2,
+      0
+    ],
+    "KXSNLMENTION::zohran / mamdani": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTIONB::bedminster": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTIONB::cheat / cheater / cheated": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTIONB::corrupt": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTIONB::disaster": [
+      12,
+      4
+    ],
+    "KXTRUMPMENTIONB::drug": [
+      10,
+      8
+    ],
+    "KXTRUMPMENTIONB::inflation": [
+      12,
+      6
+    ],
+    "KXTRUMPMENTIONB::invest / investment": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTIONB::trump": [
+      17,
+      10
+    ],
+    "KXTRUMPMENTIONB::windmill": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTIONB::antisemitism / antisemitic": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTIONB::new york": [
+      5,
+      2
+    ],
+    "KXTRUMPMENTIONB::crime": [
+      4,
+      2
+    ],
+    "KXTRUMPMENTIONB::farmer": [
+      3,
+      0
+    ],
+    "KXTRUMPMENTIONB::investment": [
+      23,
+      10
+    ],
+    "KXTRUMPMENTIONB::nippon": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTIONB::nuclear": [
+      23,
+      16
+    ],
+    "KXTRUMPMENTIONB::rare earth / mineral": [
+      12,
+      6
+    ],
+    "KXTRUMPMENTIONB::shinzo / abe": [
+      2,
+      2
+    ],
+    "KXTRUMPMENTIONB::soybean": [
+      3,
+      1
+    ],
+    "KXTRUMPMENTIONB::toyota": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTION::250": [
+      2,
+      2
+    ],
+    "KXTRUMPMENTIONB::car / truck": [
+      2,
+      2
+    ],
+    "KXTRUMPMENTIONB::kim / jong un": [
+      3,
+      1
+    ],
+    "KXTRUMPMENTIONB::manufacturing": [
+      7,
+      4
+    ],
+    "KXTRUMPMENTIONB::pipeline": [
+      3,
+      1
+    ],
+    "KXMAMDANIMENTION::cuomo": [
+      4,
+      2
+    ],
+    "KXMAMDANIMENTION::free bus": [
+      3,
+      0
+    ],
+    "KXMAMDANIMENTION::ice": [
+      3,
+      2
+    ],
+    "KXMAMDANIMENTION::national guard": [
+      2,
+      0
+    ],
+    "KXMAMDANIMENTION::rat": [
+      3,
+      0
+    ],
+    "KXMAMDANIMENTION::socialist / socialism": [
+      5,
+      1
+    ],
+    "KXTBPNMENTION::shutdown / shut down": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTIONB::stock market": [
+      14,
+      6
+    ],
+    "KXTRUMPMENTIONB::best economy / greatest economy": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTIONB::tariff 3+ times": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTIONB::oil / gas": [
+      4,
+      1
+    ],
+    "KXTRUMPMENTION::stock market": [
+      10,
+      6
+    ],
+    "KXVANCEMENTION::middle east": [
+      5,
+      2
+    ],
+    "KXVANCEMENTION::illegal alien": [
+      7,
+      4
+    ],
+    "KXTRUMPMENTIONB::nobel": [
+      6,
+      0
+    ],
+    "KXTRUMPMENTIONB::fentanyl": [
+      6,
+      2
+    ],
+    "KXTRUMPMENTIONB::tiktok": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTIONB::peace": [
+      6,
+      4
+    ],
+    "KXTRUMPMENTION::communist / communism": [
+      6,
+      2
+    ],
+    "KXSURVIVORMENTION::comeback / come back": [
+      6,
+      1
+    ],
+    "KXSURVIVORMENTION::pressure": [
+      6,
+      0
+    ],
+    "KXHEGSETHMENTION::autonomous": [
+      2,
+      0
+    ],
+    "KXHEGSETHMENTION::china": [
+      2,
+      1
+    ],
+    "KXHEGSETHMENTION::drone": [
+      2,
+      0
+    ],
+    "KXHEGSETHMENTION::golden dome": [
+      2,
+      2
+    ],
+    "KXHEGSETHMENTION::manufacturing": [
+      2,
+      1
+    ],
+    "KXHEGSETHMENTION::recruit / recruitment": [
+      2,
+      1
+    ],
+    "KXHEGSETHMENTION::russia": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTIONB::ceasefire": [
+      4,
+      1
+    ],
+    "KXTRUMPMENTIONB::communist / communism": [
+      10,
+      3
+    ],
+    "KXTRUMPMENTIONB::nato": [
+      3,
+      3
+    ],
+    "KXTRUMPMENTIONB::sanction": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTIONB::tomahawk": [
+      3,
+      0
+    ],
+    "KXHEGSETHMENTION::dei": [
+      2,
+      1
+    ],
+    "KXMAMDANIMENTION::bernie / sanders": [
+      3,
+      1
+    ],
+    "KXMAMDANIMENTION::doubt / doubted": [
+      2,
+      1
+    ],
+    "KXMAMDANIMENTION::five boroughs": [
+      2,
+      2
+    ],
+    "KXMAMDANIMENTION::islamophobia": [
+      3,
+      1
+    ],
+    "KXMAMDANIMENTION::nypd / police": [
+      2,
+      1
+    ],
+    "KXZIWEMENTION::trump": [
+      2,
+      0
+    ],
+    "KX60MINMENTION::crypto / bitcoin": [
+      2,
+      2
+    ],
+    "KX60MINMENTION::charlie / turning point": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTIONB::ballroom": [
+      7,
+      1
+    ],
+    "KXTRUMPMENTIONB::ai / artificial intelligence": [
+      9,
+      5
+    ],
+    "KXCOLBERTMENTION::campaign": [
+      2,
+      1
+    ],
+    "KXCOLBERTMENTION::election": [
+      3,
+      1
+    ],
+    "KXCOLBERTMENTION::ice": [
+      3,
+      1
+    ],
+    "KXCOLBERTMENTION::national guard": [
+      2,
+      0
+    ],
+    "KXSNLMENTION::debut": [
+      2,
+      0
+    ],
+    "KXSECPRESSMENTION::air traffic": [
+      2,
+      1
+    ],
+    "KXSECPRESSMENTION::filibuster": [
+      2,
+      0
+    ],
+    "KXSECPRESSMENTION::medicare / medicaid": [
+      2,
+      0
+    ],
+    "KXSECPRESSMENTION::stock market": [
+      8,
+      0
+    ],
+    "KXSECPRESSMENTION::thanksgiving": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTIONB::ice": [
+      3,
+      1
+    ],
+    "KXTRUMPMENTIONB::maduro": [
+      18,
+      4
+    ],
+    "KXTRUMPMENTIONB::supreme court": [
+      5,
+      3
+    ],
+    "KXMAMDANIMENTION::muslim": [
+      7,
+      0
+    ],
+    "KXMAMDANIMENTION::trump": [
+      22,
+      6
+    ],
+    "KXTRUMPMENTIONB::snap / food stamp": [
+      3,
+      1
+    ],
+    "KXTRUMPMENTION::new york / mayor": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTIONB::fake news": [
+      3,
+      1
+    ],
+    "KXVANCEMENTION::trillion": [
+      3,
+      0
+    ],
+    "KXVANCEMENTION::stock market": [
+      2,
+      0
+    ],
+    "KXVANCEMENTION::ice": [
+      3,
+      0
+    ],
+    "KXNEWSOMMENTION::democracy": [
+      6,
+      4
+    ],
+    "KXNEWSOMMENTION::climate change": [
+      3,
+      1
+    ],
+    "KXNEWSOMMENTION::clean energy": [
+      2,
+      1
+    ],
+    "KXNEWSOMMENTION::trump": [
+      7,
+      6
+    ],
+    "KXTRUMPMENTION::scholarship": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTIONB::epstein": [
+      7,
+      1
+    ],
+    "KXSTARMERMENTION::tax": [
+      8,
+      3
+    ],
+    "KXSTARMERMENTION::tariff": [
+      2,
+      0
+    ],
+    "KXSTARMERMENTION::scotland": [
+      2,
+      1
+    ],
+    "KXSTARMERMENTION::reform": [
+      7,
+      7
+    ],
+    "KXSTARMERMENTION::immigrant / immigration": [
+      7,
+      1
+    ],
+    "KXSTARMERMENTION::healthcare": [
+      8,
+      0
+    ],
+    "KXSTARMERMENTION::clean / green": [
+      5,
+      1
+    ],
+    "KXSTARMERMENTION::british": [
+      2,
+      0
+    ],
+    "KXSTARMERMENTION::bbc": [
+      2,
+      0
+    ],
+    "KXZAKARIAMENTION::democracy": [
+      2,
+      1
+    ],
+    "KXZAKARIAMENTION::china": [
+      3,
+      2
+    ],
+    "KXZAKARIAMENTION::tariff": [
+      2,
+      1
+    ],
+    "KXZAKARIAMENTION::supreme court": [
+      2,
+      1
+    ],
+    "KXZAKARIAMENTION::healthcare": [
+      3,
+      1
+    ],
+    "KXZAKARIAMENTION::epstein": [
+      3,
+      1
+    ],
+    "KXZAKARIAMENTION::ukraine": [
+      3,
+      1
+    ],
+    "KXACOOPERMENTION::email": [
+      3,
+      1
+    ],
+    "KXACOOPERMENTION::epstein": [
+      4,
+      2
+    ],
+    "KXACOOPERMENTION::snap / food stamp": [
+      2,
+      0
+    ],
+    "KXACOOPERMENTION::schumer": [
+      2,
+      0
+    ],
+    "KXACOOPERMENTION::healthcare": [
+      3,
+      0
+    ],
+    "KXACOOPERMENTION::fbi": [
+      4,
+      1
+    ],
+    "KXACOOPERMENTION::supreme court": [
+      4,
+      0
+    ],
+    "KXACOOPERMENTION::tariff": [
+      2,
+      0
+    ],
+    "KXSECPRESSMENTION::new york / mayor": [
+      3,
+      3
+    ],
+    "KXTRUMPMENTION::stimulus": [
+      3,
+      0
+    ],
+    "KXVANCEMENTION::affordable / affordability": [
+      8,
+      5
+    ],
+    "KXVANCEMENTION::epstein": [
+      3,
+      0
+    ],
+    "KXVANCEMENTION::fentanyl": [
+      2,
+      0
+    ],
+    "KXVANCEMENTION::snap / food stamp": [
+      2,
+      0
+    ],
+    "KXVANCEMENTION::maha / make america healthy again": [
+      2,
+      0
+    ],
+    "KXVANCEMENTION::maduro": [
+      3,
+      1
+    ],
+    "KXVANCEMENTION::schumer": [
+      2,
+      2
+    ],
+    "KXVANCEMENTION::tax": [
+      2,
+      0
+    ],
+    "KXMVEMENTIONSSINGLE::mike tirico and/or cris collinsworth says fumble / fumbles / fum": [
+      10,
+      9
+    ],
+    "KXVANCEMENTION::california": [
+      3,
+      3
+    ],
+    "KXMVEMENTIONSSINGLE::mike tirico and/or cris collinsworth says facemask / face maskye": [
+      6,
+      5
+    ],
+    "KXMVEMENTIONSSINGLE::mike tirico and/or cris collinsworth says cheesesteakyes mike ti": [
+      2,
+      0
+    ],
+    "KXMVEMENTIONSSINGLE::mike tirico and/or cris collinsworth says pickedyes mike tirico ": [
+      7,
+      7
+    ],
+    "KXMVEMENTIONSSINGLE::mike tirico and/or cris collinsworth says safetyyes mike tirico ": [
+      3,
+      3
+    ],
+    "KXTRUMPMENTIONB::soccer": [
+      2,
+      2
+    ],
+    "KXTRUMPMENTIONB::hoax": [
+      7,
+      4
+    ],
+    "KXCOLBERTMENTION::healthcare": [
+      6,
+      2
+    ],
+    "KXCOLBERTMENTION::billionaire": [
+      2,
+      2
+    ],
+    "KXCOLBERTMENTION::elon / musk": [
+      2,
+      1
+    ],
+    "KXCOLBERTMENTION::corrupt / corruption": [
+      3,
+      2
+    ],
+    "KXKIMMELMENTION::corrupt / corruption": [
+      2,
+      1
+    ],
+    "KXKIMMELMENTION::epstein": [
+      4,
+      1
+    ],
+    "KXKIMMELMENTION::healthcare": [
+      4,
+      2
+    ],
+    "KXKIMMELMENTION::tariff": [
+      2,
+      0
+    ],
+    "KXMVEMENTIONSSINGLE::joe buck and/or troy aikman says late hityes joe buck and/or tro": [
+      5,
+      0
+    ],
+    "KXMVEMENTIONSSINGLE::joe buck and/or troy aikman says sin cityyes joe buck and/or tro": [
+      4,
+      1
+    ],
+    "KXMVEMENTIONSSINGLE::joe buck and/or troy aikman says inch / inchesyes joe buck and/o": [
+      7,
+      0
+    ],
+    "KXMVEMENTIONSSINGLE::joe buck and/or troy aikman says jerry jonesyes joe buck and/or ": [
+      7,
+      3
+    ],
+    "KXMVEMENTIONSSINGLE::joe buck and/or troy aikman says one handedyes joe buck and/or t": [
+      2,
+      0
+    ],
+    "KXMVEMENTIONSSINGLE::joe buck and/or troy aikman says intentional groundingyes joe bu": [
+      5,
+      3
+    ],
+    "KXMVEMENTIONSSINGLE::joe buck and/or troy aikman says safetyyes joe buck and/or troy ": [
+      3,
+      3
+    ],
+    "KXMVEMENTIONSSINGLE::joe buck and/or troy aikman says concussion protocolyes joe buck": [
+      5,
+      0
+    ],
+    "KXMVEMENTIONSSINGLE::joe buck and/or troy aikman says facemask / face maskyes joe buc": [
+      16,
+      10
+    ],
+    "KXMVEMENTIONSSINGLE::joe buck and/or troy aikman says pickedyes joe buck and/or troy ": [
+      3,
+      3
+    ],
+    "KXMVEMENTIONSSINGLE::joe buck and/or troy aikman says casinoyes joe buck and/or troy ": [
+      3,
+      0
+    ],
+    "KXMVEMENTIONSSINGLE::joe buck and/or troy aikman says fumble / fumbles / fumbledyes j": [
+      4,
+      4
+    ],
+    "KXMVEMENTIONSSINGLE::joe buck and/or troy aikman says overtimeyes joe buck and/or tro": [
+      2,
+      2
+    ],
+    "KXMVEMENTIONSSINGLE::al michaels and/or kirk herbstreit says late hityes al michaels ": [
+      6,
+      0
+    ],
+    "KXTRUMPMENTIONB::abraham": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTIONB::affordable / affordability": [
+      26,
+      13
+    ],
+    "KXTRUMPMENTIONB::israel": [
+      3,
+      1
+    ],
+    "KXLATENIGHTMENTION::witch": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTION::affordable / affordability": [
+      16,
+      4
+    ],
+    "KXMVEMENTIONSSINGLE::al michaels and/or kirk herbstreit says concussion protocolyes a": [
+      2,
+      1
+    ],
+    "KXMVEMENTIONSSINGLE::al michaels and/or kirk herbstreit says facemask / face maskyes ": [
+      5,
+      1
+    ],
+    "KXTRUMPMENTION::bone": [
+      4,
+      0
+    ],
+    "KXMVEMENTIONSSINGLE::al michaels and/or kirk herbstreit says pylonyes al michaels and": [
+      2,
+      0
+    ],
+    "KXMVEMENTIONSSINGLE::al michaels and/or kirk herbstreit says hail maryyes al michaels": [
+      2,
+      0
+    ],
+    "KXMAMDANIMENTION::affordable / affordability": [
+      23,
+      12
+    ],
+    "KXMAMDANIMENTION::bus": [
+      2,
+      2
+    ],
+    "KXMAMDANIMENTION::immigrant / immigration": [
+      19,
+      6
+    ],
+    "KXMAMDANIMENTION::nypd": [
+      25,
+      8
+    ],
+    "KXMAMDANIMENTION::rent": [
+      2,
+      2
+    ],
+    "KXMVEMENTIONSSINGLE::al michaels and/or kirk herbstreit says intentional groundingyes": [
+      2,
+      0
+    ],
+    "KXSECPRESSMENTION::pardon / pardoned": [
+      3,
+      0
+    ],
+    "KXSECPRESSMENTION::affordable / affordability": [
+      6,
+      5
+    ],
+    "KXMVEMENTIONSSINGLE::al michaels and/or kirk herbstreit says inch / inchesyes al mich": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTIONB::dividend / stimulus": [
+      8,
+      2
+    ],
+    "KXMAMDANIMENTION::tax": [
+      3,
+      3
+    ],
+    "KXTRUMPMENTIONB::gas / gasoline": [
+      3,
+      1
+    ],
+    "KXMRBEASTMENTION::billion": [
+      4,
+      2
+    ],
+    "KXBERNIEMENTION::working class": [
+      3,
+      2
+    ],
+    "KXBERNIEMENTION::trump": [
+      4,
+      3
+    ],
+    "KXBERNIEMENTION::immigrant / immigration": [
+      3,
+      0
+    ],
+    "KXBERNIEMENTION::affordable / affordability": [
+      4,
+      4
+    ],
+    "KXBERNIEMENTION::aoc / alexandria ocasio-cortez": [
+      2,
+      1
+    ],
+    "KXBERNIEMENTION::biden": [
+      3,
+      1
+    ],
+    "KXBERNIEMENTION::corrupt / corruption": [
+      3,
+      2
+    ],
+    "KXBERNIEMENTION::socialist / socialism": [
+      3,
+      1
+    ],
+    "KXVANCEMENTION::working class / middle class": [
+      3,
+      1
+    ],
+    "KXVANCEMENTION::inflation": [
+      5,
+      4
+    ],
+    "KXTRUMPMENTIONB::drone": [
+      5,
+      1
+    ],
+    "KXTRUMPMENTIONB::olympics": [
+      3,
+      0
+    ],
+    "KXTRUMPMENTIONB::eight wars": [
+      2,
+      0
+    ],
+    "KXSTARMERMENTION::nuclear": [
+      2,
+      0
+    ],
+    "KXSTARMERMENTION::debt": [
+      7,
+      0
+    ],
+    "KXSTARMERMENTION::russia": [
+      6,
+      3
+    ],
+    "KXPSAKIMENTION::healthcare": [
+      3,
+      3
+    ],
+    "KXPSAKIMENTION::affordable / affordability": [
+      2,
+      2
+    ],
+    "KXPSAKIMENTION::epstein": [
+      2,
+      0
+    ],
+    "KXZAKARIAMENTION::maduro": [
+      2,
+      1
+    ],
+    "KXZAKARIAMENTION::ice": [
+      2,
+      0
+    ],
+    "KXZAKARIAMENTION::socialism / socialist": [
+      2,
+      0
+    ],
+    "KXZAKARIAMENTION::immigrant / immigration": [
+      2,
+      1
+    ],
+    "KXMVEMENTIONSSINGLE::play-by-play or color commentary announcer says facemask / face ": [
+      2,
+      1
+    ],
+    "KXMVEMENTIONSSINGLE::jim nantz or tony romo says jerry jonesyes jim nantz or tony rom": [
+      2,
+      0
+    ],
+    "KXMVEMENTIONSSINGLE::play-by-play or color commentary announcer says cheese headyes p": [
+      2,
+      0
+    ],
+    "KXMVEMENTIONSSINGLE::jim nantz or tony romo says facemask / face maskyes jim nantz or": [
+      2,
+      0
+    ],
+    "KXMVEMENTIONSSINGLE::the play-by-play or color commentary announcer says late hityes ": [
+      2,
+      0
+    ],
+    "KXCOLBERTMENTION::affordable / affordability": [
+      4,
+      0
+    ],
+    "KXCOLBERTMENTION::epstein": [
+      2,
+      0
+    ],
+    "KXSECPRESSMENTION::christmas": [
+      2,
+      1
+    ],
+    "KXSECPRESSMENTION::radical left": [
+      6,
+      1
+    ],
+    "KXSECPRESSMENTION::fbi": [
+      5,
+      3
+    ],
+    "KXTRUMPMENTIONB::investment / invested": [
+      10,
+      5
+    ],
+    "KXTRUMPMENTIONB::immigrant / immigration": [
+      4,
+      0
+    ],
+    "KXTRUMPMENTION::maduro": [
+      6,
+      0
+    ],
+    "KXTRUMPMENTIONB::credit": [
+      5,
+      2
+    ],
+    "KXTRUMPMENTIONB::sleepy joe": [
+      3,
+      1
+    ],
+    "KXTRUMPMENTIONB::mexico": [
+      2,
+      2
+    ],
+    "KXTRUMPMENTIONB::november 5": [
+      4,
+      2
+    ],
+    "KXTRUMPMENTIONB::drill baby drill": [
+      4,
+      2
+    ],
+    "KXTRUMPMENTION::eight war": [
+      12,
+      7
+    ],
+    "KXTRUMPMENTION::santa": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTIONB::eight war": [
+      21,
+      13
+    ],
+    "KXLATENIGHTMENTION::album": [
+      2,
+      2
+    ],
+    "KXLATENIGHTMENTION::trump": [
+      5,
+      0
+    ],
+    "KXDIMONMENTION::ai / artificial intelligence": [
+      2,
+      2
+    ],
+    "KXDIMONMENTION::national security": [
+      2,
+      2
+    ],
+    "KXTRUMPMENTIONB::bone": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTIONB::beef": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTIONB::highest inflation": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTIONB::tax on tips / tax on overtime": [
+      2,
+      2
+    ],
+    "KXTRUMPMENTIONB::250 / olympics": [
+      3,
+      2
+    ],
+    "KXTRUMPMENTIONB::ice / border patrol": [
+      3,
+      2
+    ],
+    "KXTRUMPMENTION::investment / invested": [
+      5,
+      3
+    ],
+    "KXMRBEASTMENTION::saudi arabia": [
+      3,
+      0
+    ],
+    "KXMRBEASTMENTION::car": [
+      3,
+      2
+    ],
+    "KXBESSENTMTPMENTION::fed": [
+      3,
+      2
+    ],
+    "KXBESSENTMTPMENTION::inflation": [
+      3,
+      3
+    ],
+    "KXBESSENTMTPMENTION::innovation": [
+      3,
+      1
+    ],
+    "KXBESSENTMTPMENTION::tax cut": [
+      3,
+      0
+    ],
+    "KXBESSENTMTPMENTION::national security": [
+      3,
+      2
+    ],
+    "KXTHEWEEKNIGHTMENTION::trump": [
+      5,
+      5
+    ],
+    "KXTHEWEEKNIGHTMENTION::republican": [
+      3,
+      1
+    ],
+    "KXTHEWEEKNIGHTMENTION::epstein": [
+      2,
+      1
+    ],
+    "KXVANCEMENTION::middle class / working class": [
+      3,
+      0
+    ],
+    "KXVANCEMENTION::investment / invested": [
+      3,
+      2
+    ],
+    "KXSTARMERMENTION::ukraine": [
+      6,
+      4
+    ],
+    "KXSTARMERMENTION::two child": [
+      3,
+      0
+    ],
+    "KXPSAKIMENTION::republican": [
+      2,
+      2
+    ],
+    "KXPSAKIMENTION::trump": [
+      2,
+      2
+    ],
+    "KXKIMMELMENTION::affordable / affordability": [
+      2,
+      1
+    ],
+    "KXKIMMELMENTION::republican": [
+      2,
+      1
+    ],
+    "KXKIMMELMENTION::ice / national guard": [
+      3,
+      0
+    ],
+    "KXTRUMPMENTION::immigrant / immigration": [
+      3,
+      0
+    ],
+    "KXTRUMPMENTION::dividend / stimulus": [
+      3,
+      1
+    ],
+    "KXTRUMPMENTIONB::hanukkah": [
+      3,
+      1
+    ],
+    "KXSNLMENTION::christmas": [
+      2,
+      2
+    ],
+    "KXSTARMERMENTION::nhs / national health service": [
+      5,
+      3
+    ],
+    "KXKAMALAMENTION::affordable / affordability": [
+      2,
+      1
+    ],
+    "KXKAMALAMENTION::billionaire": [
+      2,
+      0
+    ],
+    "KXKAMALAMENTION::corrupt / corruption": [
+      2,
+      1
+    ],
+    "KXKAMALAMENTION::foreign": [
+      2,
+      0
+    ],
+    "KXKAMALAMENTION::ice / border patrol": [
+      2,
+      0
+    ],
+    "KXNEWSOMMENTION::billionaire": [
+      2,
+      0
+    ],
+    "KXNEWSOMMENTION::clean energy / green": [
+      2,
+      0
+    ],
+    "KXNEWSOMMENTION::affordable / affordability": [
+      5,
+      2
+    ],
+    "KXNEWSOMMENTION::republican": [
+      4,
+      2
+    ],
+    "KXNEWSOMMENTION::healthcare": [
+      4,
+      1
+    ],
+    "KXNEWSOMMENTION::epstein": [
+      2,
+      0
+    ],
+    "KXNEWSOMMENTION::corrupt / corruption": [
+      2,
+      1
+    ],
+    "KXNEWSOMMENTION::crisis": [
+      2,
+      1
+    ],
+    "KXVANCEMENTION::tax on tips / tax on overtime": [
+      2,
+      2
+    ],
+    "KXVANCEMENTION::immigrant / immigration": [
+      2,
+      2
+    ],
+    "KXTRUMPMENTIONB::ice / national guard": [
+      6,
+      3
+    ],
+    "KXPAULMENTION::logan": [
+      2,
+      0
+    ],
+    "KXPAULMENTION::slap / slaps / slapped": [
+      2,
+      0
+    ],
+    "KXPAULMENTION::cut": [
+      2,
+      0
+    ],
+    "KXPAULMENTION::celsius": [
+      2,
+      0
+    ],
+    "KXPAULMENTION::problem child": [
+      2,
+      0
+    ],
+    "KXPAULMENTION::netflix": [
+      2,
+      0
+    ],
+    "KXPAULMENTION::hydrate / hydrated": [
+      2,
+      0
+    ],
+    "KXLATENIGHTMENTION::rap / rapper / rapping": [
+      3,
+      0
+    ],
+    "KXLATENIGHTMENTION::knicks": [
+      3,
+      2
+    ],
+    "KXTRUMPMENTIONB::christmas": [
+      5,
+      3
+    ],
+    "KXTRUMPMENTION::november 5": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTION::ice / national guard": [
+      8,
+      3
+    ],
+    "KXTRUMPMENTIONB::big beautiful bill": [
+      4,
+      3
+    ],
+    "KXTRUMPMENTIONB::venezuela": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTIONB::dei": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTIONB::department of war": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTIONB::strength / strong": [
+      2,
+      1
+    ],
+    "KXLATENIGHTMENTION::snl / saturday night live": [
+      3,
+      1
+    ],
+    "KXLATENIGHTMENTION::christmas": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTION::oil / gas / gasoline": [
+      7,
+      3
+    ],
+    "KXTRUMPMENTIONB::oil / gas / gasoline": [
+      7,
+      6
+    ],
+    "KXMAMDANIMENTION::ice / national guard": [
+      23,
+      5
+    ],
+    "KXAOCMENTION::trump": [
+      2,
+      0
+    ],
+    "KXMAMDANIMENTION::free bus / fast free": [
+      15,
+      3
+    ],
+    "KXCOLBERTMENTION::somali / somalia / somalian": [
+      2,
+      0
+    ],
+    "KXNEWSOMMENTION::2028 / campaign": [
+      4,
+      0
+    ],
+    "KXNEWSOMMENTION::fraud": [
+      3,
+      0
+    ],
+    "KXNEWSOMMENTION::economy / economic": [
+      4,
+      4
+    ],
+    "KXNEWSOMMENTION::immigrant / immigration": [
+      3,
+      3
+    ],
+    "KXNEWSOMMENTION::ice / national guard": [
+      3,
+      2
+    ],
+    "KXCONGRESSMENTION::corrupt / corruption": [
+      2,
+      2
+    ],
+    "KXCONGRESSMENTION::biden": [
+      2,
+      1
+    ],
+    "KXCONGRESSMENTION::trump": [
+      4,
+      3
+    ],
+    "KXMAMDANIMENTION::task force": [
+      5,
+      1
+    ],
+    "KXMAMDANIMENTION::free bus / fast and free": [
+      2,
+      0
+    ],
+    "KXMAMDANIMENTION::economy / economic": [
+      30,
+      9
+    ],
+    "KXMAMDANIMENTION::subway / fare evasion": [
+      3,
+      1
+    ],
+    "KXMAMDANIMENTION::maduro / venezuela": [
+      7,
+      0
+    ],
+    "KXWALZMENTION::terrorist / terrorism": [
+      2,
+      0
+    ],
+    "KXWALZMENTION::taxpayer": [
+      2,
+      1
+    ],
+    "KXWALZMENTION::billion": [
+      3,
+      0
+    ],
+    "KXWALZMENTION::race / racism / racist": [
+      4,
+      2
+    ],
+    "KXWALZMENTION::somali / somalia / somalian": [
+      4,
+      2
+    ],
+    "KXWALZMENTION::affordable / affordability": [
+      3,
+      0
+    ],
+    "KXWALZMENTION::republican": [
+      4,
+      2
+    ],
+    "KXWALZMENTION::shirley": [
+      2,
+      0
+    ],
+    "KXWALZMENTION::learing": [
+      2,
+      0
+    ],
+    "KXWALZMENTION::ice / national guard": [
+      4,
+      2
+    ],
+    "KXWALZMENTION::campaign / election": [
+      2,
+      2
+    ],
+    "KXWALZMENTION::trump": [
+      4,
+      4
+    ],
+    "KXWALZMENTION::childcare / child care": [
+      3,
+      1
+    ],
+    "KXMAMDANIMENTION::safe / safety / safer": [
+      2,
+      0
+    ],
+    "KXMAMDANIMENTION::crisis": [
+      21,
+      5
+    ],
+    "KXTRUMPMENTIONB::somali / somalia / somalian": [
+      5,
+      2
+    ],
+    "KXTRUMPMENTIONB::fentanyl / cocaine": [
+      3,
+      1
+    ],
+    "KXWALZMENTION::fraud": [
+      3,
+      3
+    ],
+    "KXHOCHULMENTION::mayor / new york city": [
+      2,
+      2
+    ],
+    "KXHOCHULMENTION::inflation": [
+      2,
+      0
+    ],
+    "KXHOCHULMENTION::affordable / affordability": [
+      4,
+      4
+    ],
+    "KXHOCHULMENTION::ai / artificial intelligence": [
+      2,
+      1
+    ],
+    "KXHOCHULMENTION::congestion": [
+      2,
+      1
+    ],
+    "KXHOCHULMENTION::crime": [
+      2,
+      2
+    ],
+    "KXHOCHULMENTION::economy / economic": [
+      4,
+      4
+    ],
+    "KXHOCHULMENTION::healthcare": [
+      4,
+      3
+    ],
+    "KXHOCHULMENTION::homeless / homelessness": [
+      2,
+      2
+    ],
+    "KXHOCHULMENTION::housing / home": [
+      2,
+      2
+    ],
+    "KXHOCHULMENTION::maduro / venezuela": [
+      3,
+      0
+    ],
+    "KXHOCHULMENTION::upstate / up state": [
+      2,
+      1
+    ],
+    "KXHOCHULMENTION::trump": [
+      5,
+      3
+    ],
+    "KXHOCHULMENTION::subway / mta": [
+      2,
+      2
+    ],
+    "KXHOCHULMENTION::mental health": [
+      3,
+      2
+    ],
+    "KXMAMDANIMENTION::new era": [
+      10,
+      3
+    ],
+    "KXMAMDANIMENTION::governor / hochul": [
+      7,
+      3
+    ],
+    "KXMAMDANIMENTION::inequality / crisis": [
+      4,
+      3
+    ],
+    "KXCONGRESSMENTION::ai / artificial intelligence": [
+      2,
+      1
+    ],
+    "KXCONGRESSMENTION::democracy": [
+      3,
+      1
+    ],
+    "KXSECPRESSMENTION::somali / somalia / somalian": [
+      2,
+      1
+    ],
+    "KXSECPRESSMENTION::learing": [
+      2,
+      0
+    ],
+    "KXVANCEMENTION::ice / national guard": [
+      2,
+      2
+    ],
+    "KXVANCEMENTION::national security": [
+      3,
+      1
+    ],
+    "KXVANCEMENTION::somali / somalia / somalian": [
+      2,
+      2
+    ],
+    "KXVANCEMENTION::greenland": [
+      3,
+      2
+    ],
+    "KXVANCEMENTION::walz": [
+      2,
+      2
+    ],
+    "KXVANCEMENTION::woke / dei": [
+      3,
+      1
+    ],
+    "KXCOLBERTMENTION::greenland": [
+      2,
+      0
+    ],
+    "KXMAMDANIMENTION::home / housing": [
+      22,
+      19
+    ],
+    "KXMAMDANIMENTION::safe / safer / safety": [
+      20,
+      13
+    ],
+    "KXMAMDANIMENTION::transparent / transparency": [
+      3,
+      0
+    ],
+    "KXSTARMERMENTION::venezuela": [
+      2,
+      0
+    ],
+    "KXSTARMERMENTION::greenland": [
+      2,
+      1
+    ],
+    "KXHOCHULMENTION::billion": [
+      3,
+      3
+    ],
+    "KXHOCHULMENTION::buffalo / bills": [
+      2,
+      2
+    ],
+    "KXHOCHULMENTION::ice / national guard": [
+      3,
+      2
+    ],
+    "KXHOCHULMENTION::mamdani": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTIONB::home / housing": [
+      5,
+      3
+    ],
+    "KXTRUMPMENTIONB::greenland": [
+      7,
+      5
+    ],
+    "KXTRUMPMENTIONB::fraud": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTIONB::walz": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTIONB::china / russia": [
+      2,
+      2
+    ],
+    "KXSECPRESSMENTION::terrorist / narcoterrorist": [
+      4,
+      0
+    ],
+    "KXSECPRESSMENTION::ice / national guard": [
+      4,
+      3
+    ],
+    "KXVANCEMENTION::terrorist / narcoterrorist": [
+      2,
+      0
+    ],
+    "KXVANCEMENTION::fraud": [
+      3,
+      3
+    ],
+    "KXKIMMELMENTION::somali / somalia / somalian": [
+      2,
+      0
+    ],
+    "KXKIMMELMENTION::maduro / venezuela": [
+      2,
+      1
+    ],
+    "KXKIMMELMENTION::greenland": [
+      2,
+      0
+    ],
+    "KXMAMDANIMENTION::landlord": [
+      2,
+      0
+    ],
+    "KXSECPRESSMENTION::somalia / somali / somalian": [
+      3,
+      0
+    ],
+    "KXTHEWEEKNIGHTMENTION::ice / national guard": [
+      4,
+      4
+    ],
+    "KXTHEWEEKNIGHTMENTION::protest / protester": [
+      3,
+      1
+    ],
+    "KXMAMDANIMENTION::israel / hamas": [
+      2,
+      0
+    ],
+    "KXMAMDANIMENTION::working people / working class": [
+      11,
+      4
+    ],
+    "KXFTNMENTION::ice / national guard": [
+      2,
+      2
+    ],
+    "KXFTNMENTION::republican": [
+      2,
+      0
+    ],
+    "KXFTNMENTION::trump": [
+      5,
+      3
+    ],
+    "KXFTNMENTION::daycare / day care": [
+      2,
+      0
+    ],
+    "KXCOLBERTMENTION::ice / national guard": [
+      2,
+      1
+    ],
+    "KXLATENIGHTMENTION::canada / canadian": [
+      2,
+      1
+    ],
+    "KXMAMDANIMENTION::nurse": [
+      2,
+      0
+    ],
+    "KXUNMENTION::china": [
+      2,
+      1
+    ],
+    "KXUNMENTION::marco / rubio": [
+      2,
+      0
+    ],
+    "KXUNMENTION::nato / allies": [
+      2,
+      1
+    ],
+    "KXUNMENTION::nuclear": [
+      3,
+      2
+    ],
+    "KXUNMENTION::trump": [
+      2,
+      1
+    ],
+    "KXKIMMELMENTION::golden globe": [
+      2,
+      2
+    ],
+    "KXTRUMPMENTION::credit": [
+      5,
+      2
+    ],
+    "KXTRUMPMENTION::greenland": [
+      9,
+      3
+    ],
+    "KXTRUMPMENTION::home / housing": [
+      4,
+      1
+    ],
+    "KXTRUMPMENTION::somalia / somalian / somali": [
+      2,
+      0
+    ],
+    "KXTHEWEEKNIGHTMENTION::corrupt / corruption": [
+      2,
+      1
+    ],
+    "KXTHEWEEKNIGHTMENTION::mask / masked": [
+      3,
+      1
+    ],
+    "KXFREYMENTION::discriminate / discriminating / discrimination": [
+      2,
+      2
+    ],
+    "KXFREYMENTION::fraud": [
+      2,
+      1
+    ],
+    "KXFREYMENTION::protest / protester": [
+      2,
+      2
+    ],
+    "KXFREYMENTION::republican": [
+      2,
+      0
+    ],
+    "KXFREYMENTION::self defense": [
+      2,
+      1
+    ],
+    "KXFREYMENTION::somali / somalia / somalian": [
+      2,
+      2
+    ],
+    "KXMAMDANIMENTION::subway / mta": [
+      8,
+      0
+    ],
+    "KXTRUMPMENTION::somali / somalia / somalian": [
+      6,
+      1
+    ],
+    "KXTRUMPMENTION::bobby / kennedy": [
+      2,
+      2
+    ],
+    "KXFOXNEWSMENTION::trump": [
+      2,
+      2
+    ],
+    "KXWALZMENTION::investigate / investigating / investigation": [
+      2,
+      1
+    ],
+    "KXWALZMENTION::protest / protester": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTION::fraud": [
+      3,
+      0
+    ],
+    "KXTRUMPMENTIONB::iran": [
+      2,
+      2
+    ],
+    "KXMAMDANIMENTION::mlk / martin luther king": [
+      2,
+      0
+    ],
+    "KXFTNMENTION::fraud": [
+      3,
+      1
+    ],
+    "KXFTNMENTION::protest / protester": [
+      2,
+      1
+    ],
+    "KXFTNMENTION::somali / somalia / somalian": [
+      3,
+      1
+    ],
+    "KXFTNMENTION::walz / governor": [
+      2,
+      2
+    ],
+    "KXFTNMENTION::biden": [
+      2,
+      2
+    ],
+    "KXFTNMENTION::border": [
+      2,
+      2
+    ],
+    "KXFTNMENTION::democrat": [
+      2,
+      2
+    ],
+    "KXMAMDANIMENTION::trump / president": [
+      6,
+      2
+    ],
+    "KXMAMDANIMENTION::race / racism / racist": [
+      2,
+      1
+    ],
+    "KXMAMDANIMENTION::inequality / equality": [
+      3,
+      0
+    ],
+    "KXMAMDANIMENTION::chuck / schumer": [
+      2,
+      0
+    ],
+    "KXMAMDANIMENTION::accountable / accountability": [
+      3,
+      1
+    ],
+    "KXBESSENTMTPMENTION::gdp": [
+      2,
+      1
+    ],
+    "KXBESSENTMTPMENTION::economy / economic": [
+      2,
+      2
+    ],
+    "KXBESSENTMTPMENTION::middle class": [
+      2,
+      1
+    ],
+    "KXBESSENTMTPMENTION::data center": [
+      2,
+      0
+    ],
+    "KXHOCHULMENTION::buffalo / bill": [
+      3,
+      3
+    ],
+    "KXMAMDANIMENTION::afford / affordable / affordability": [
+      12,
+      6
+    ],
+    "KXCONGRESSMENTION::crypto / bitcoin": [
+      2,
+      0
+    ],
+    "KXSECPRESSMENTION::credit": [
+      2,
+      0
+    ],
+    "KXSECPRESSMENTION::davos": [
+      2,
+      1
+    ],
+    "KXSECPRESSMENTION::home / housing": [
+      2,
+      0
+    ],
+    "KXMAMDANIMENTION::hochul / governor": [
+      10,
+      4
+    ],
+    "KXTRUMPMENTIONB::golden age / golden dome": [
+      2,
+      0
+    ],
+    "KXWEFMENTION::china": [
+      3,
+      3
+    ],
+    "KXWEFMENTION::tariff": [
+      2,
+      2
+    ],
+    "KXWEFMENTION::trump": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTIONB::invested / investment": [
+      2,
+      2
+    ],
+    "KXWEFMENTION::democrat": [
+      2,
+      0
+    ],
+    "KXTRUMPMENTIONB::iceland": [
+      2,
+      0
+    ],
+    "KXMAMDANIMENTION::snow / storm": [
+      2,
+      2
+    ],
+    "KXMAMDANIMENTION::blizzard": [
+      3,
+      0
+    ],
+    "KXMAMDANIMENTION::cleanup / clean up": [
+      4,
+      0
+    ],
+    "KXMAMDANIMENTION::snow day": [
+      4,
+      1
+    ],
+    "KXMAMDANIMENTION::remote": [
+      4,
+      2
+    ],
+    "KXMAMDANIMENTION::plow / plowing": [
+      3,
+      1
+    ],
+    "KXTRUMPMENTION::highest inflation": [
+      2,
+      2
+    ],
+    "KXTRUMPMENTION::golden age / golden dome": [
+      2,
+      1
+    ],
+    "KXMAMDANIMENTION::inside / indoors": [
+      5,
+      4
+    ],
+    "KXMAMDANIMENTION::nypd / fdny": [
+      4,
+      2
+    ],
+    "KXGOVERNORMENTION::healthcare": [
+      2,
+      2
+    ],
+    "KXGOVERNORMENTION::ice / national guard": [
+      2,
+      1
+    ],
+    "KXGOVERNORMENTION::inflation": [
+      2,
+      2
+    ],
+    "KXGOVERNORMENTION::trump": [
+      2,
+      1
+    ],
+    "KXTRUMPMENTION::paid agitator / professional agitator": [
+      2,
+      1
+    ],
+    "KXMAMDANIMENTION::budget / deficit": [
+      2,
+      2
+    ],
+    "KXMAMDANIMENTION::billion": [
+      2,
+      2
+    ],
+    "KXMAMDANIMENTION::adams / previous administration": [
+      2,
+      1
+    ]
+  }
+}

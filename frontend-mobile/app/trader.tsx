@@ -3,7 +3,7 @@ import { View, Text, ScrollView, TouchableOpacity, RefreshControl, StyleSheet, A
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter, useFocusEffect } from 'expo-router';
 import * as Haptics from 'expo-haptics';
-import { ChevronRight, Pause, Play, ShieldCheck, Activity as ActivityIcon } from 'lucide-react-native';
+import { ChevronRight, Mic, Pause, Play, ShieldCheck, Activity as ActivityIcon } from 'lucide-react-native';
 import { useAuth } from '@/contexts/AuthContext';
 import {
   pendingTradesApi, ideasApi, jobsApi, accountApi,
@@ -174,6 +174,12 @@ export default function TraderScreen() {
         {/* The agent's own account */}
         <Text style={styles.section}>Agent account</Text>
         <AgentTabView userId={user.id} />
+
+        <TouchableOpacity onPress={() => router.push('/kalshi-mentions')} style={styles.linkRow} activeOpacity={0.7}>
+          <Mic size={16} color="#d97706" />
+          <Text style={styles.linkText}>Kalshi Mentions Tracker · M1</Text>
+          <ChevronRight size={16} color={COLORS.gray400} />
+        </TouchableOpacity>
 
         <TouchableOpacity onPress={() => router.push('/activity')} style={styles.linkRow} activeOpacity={0.7}>
           <ActivityIcon size={16} color={COLORS.gray500} />
