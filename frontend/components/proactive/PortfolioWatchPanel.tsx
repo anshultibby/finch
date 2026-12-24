@@ -214,13 +214,13 @@ export default function PortfolioWatchPanel({ initialTab = 'book' }: { initialTa
 
   return (
     <div className="h-full min-h-0 overflow-y-auto bg-[#fafaf9]">
-      {/* Portfolio Title Header (scrolls naturally so it never eats vertical viewport space) */}
-      <div className="bg-white px-5 sm:px-6 pt-5 pb-3">
+      {/* Portfolio Title + Tabs (scrolls cleanly with page — nothing pinned/sticky) */}
+      <div className="bg-white border-b border-stone-200/80 px-5 sm:px-6 pt-4">
         <div className="max-w-6xl mx-auto">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h1 className="text-[22px] font-bold text-stone-900 tracking-tight">Portfolio &amp; Watch</h1>
-              <p className="text-[13px] text-stone-500 mt-0.5">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+              <h1 className="text-[19px] font-bold text-stone-900 tracking-tight">Portfolio &amp; Watch</h1>
+              <p className="text-[12.5px] text-stone-500">
                 {positions.length > 0 ? `${positions.length} holdings · ` : ''}
                 {stocks.length} watched · {theses.length} {theses.length === 1 ? 'thesis' : 'theses'} · {activeChecks} active {activeChecks === 1 ? 'check' : 'checks'}
               </p>
@@ -229,25 +229,19 @@ export default function PortfolioWatchPanel({ initialTab = 'book' }: { initialTa
               {hasBrokerage && (
                 <button
                   onClick={() => openChatWithPrompt(PORTFOLIO_REVIEW_PROMPT, 'Portfolio health check')}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-800 hover:bg-emerald-100 text-[13px] font-semibold transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 hover:bg-emerald-100 text-[12.5px] font-semibold transition-colors"
                 >
                   <Sparkles className="w-3.5 h-3.5 text-emerald-600" /> Review my book
                 </button>
               )}
               <button
                 onClick={() => setThesisTarget({})}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-stone-900 text-white hover:bg-stone-800 text-[13px] font-semibold transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-stone-900 text-white hover:bg-stone-800 text-[12.5px] font-semibold transition-colors"
               >
                 <Feather className="w-3.5 h-3.5" /> Add thesis
               </button>
             </div>
           </div>
-        </div>
-      </div>
-
-      {/* Slim Sticky Tab Strip */}
-      <div className="sticky top-0 z-10 bg-white/95 backdrop-blur-sm border-b border-stone-200/80 px-5 sm:px-6">
-        <div className="max-w-6xl mx-auto">
           <nav className="flex gap-1 -mb-px overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {TABS.map(({ key, label, icon: Icon }) => {
               const active = tab === key;
