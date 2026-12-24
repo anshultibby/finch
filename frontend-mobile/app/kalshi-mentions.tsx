@@ -44,6 +44,14 @@ export default function KalshiMentionsScreen() {
         }
         setLogged(m);
       }
+      if (user) {
+        setScanning(true);
+        kalshiMentionsApi
+          .scan({ bankroll_dollars: 10000, max_event_risk_pct: 2.0, refresh: false })
+          .then(res => setScanData(res))
+          .catch(() => {})
+          .finally(() => setScanning(false));
+      }
     } finally {
       setLoading(false);
     }

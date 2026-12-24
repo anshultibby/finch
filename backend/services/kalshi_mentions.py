@@ -43,18 +43,21 @@ logger = get_logger(__name__)
 _BACKEND_DIR = Path(__file__).resolve().parents[1]
 _ARTIFACT_DIR = _BACKEND_DIR / "ml" / "kalshi_mentions" / "artifacts"
 
-# Official Kalshi public read hosts (no auth required for GET /markets and /orderbook)
+# Official Kalshi public read hosts (no auth required for GET /markets, /series, /events)
+# Prefer api.elections.kalshi.com first (proven live from Railway) with fallback to external-api-read.
 _DEFAULT_KALSHI_HOSTS = [
     os.getenv("KALSHI_API_BASE_URL", "").strip().rstrip("/"),
-    "https://external-api-read.kalshi.com/trade-api/v2",
     "https://api.elections.kalshi.com/trade-api/v2",
+    "https://external-api-read.kalshi.com/trade-api/v2",
 ]
 KALSHI_READ_HOSTS = [h for h in _DEFAULT_KALSHI_HOSTS if h]
 
 _model_lock = threading.Lock()
 _model_instance: Optional[KalshiMentionsModel] = None
 _scan_cache: Dict[str, Tuple[float, Dict[str, Any]]] = {}
-_SCAN_TTL_SECONDS = 180  # 3 min cache for live L2 orderbook scans
+_SCAN_TTL_SECONDS = 300  # 5 min cache for live scans (protects Kalshi rate limits)
+_series_cache: Optional[Tuple[float, List[str]]] = None
+_SERIES_TTL_SECONDS = 21600  # 6 hours
 
 
 def _now() -> datetime:
@@ -132,70 +135,168 @@ def _pick_to_dict(row: KalshiMentionPick) -> Dict[str, Any]:
     }
 
 
-async def _kalshi_get(client: httpx.AsyncClient, path: str, params: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+def _parse_cents(mkt: Dict[str, Any], cents_key: str, dollars_key: str) -> Optional[int]:
+    """Read Kalshi price in cents from either integer cents field or dollar-string field."""
+    v = mkt.get(cents_key)
+    if v is not None:
+        try:
+            iv = int(round(float(v)))
+            if 0 <= iv <= 100:
+                return iv
+        except Exception:
+            pass
+    dv = mkt.get(dollars_key)
+    if dv is not None:
+        try:
+            iv = int(round(float(dv) * 100.0))
+            if 0 <= iv <= 100:
+                return iv
+        except Exception:
+            pass
+    return None
+
+
+async def _kalshi_get(
+    client: httpx.AsyncClient,
+    path: str,
+    params: Optional[Dict[str, Any]] = None,
+    max_retries: int = 3,
+) -> Dict[str, Any]:
+    """Rate-limit-safe Kalshi GET with 429 exponential backoff and host fallback."""
     last_err: Optional[Exception] = None
     for host in KALSHI_READ_HOSTS:
         url = f"{host}{path}"
-        try:
-            resp = await client.get(url, params=params, timeout=12.0)
-            resp.raise_for_status()
-            return resp.json()
-        except Exception as e:
-            last_err = e
+        for attempt in range(max_retries):
+            try:
+                resp = await client.get(url, params=params, timeout=15.0)
+                if resp.status_code == 429:
+                    retry_after = resp.headers.get("Retry-After")
+                    wait_s = min(4.0, float(retry_after)) if (retry_after and retry_after.replace(".", "", 1).isdigit()) else (0.75 * (2 ** attempt))
+                    logger.warning("Kalshi 429 on %s (attempt %d/%d) — sleeping %.2fs", path, attempt + 1, max_retries, wait_s)
+                    await asyncio.sleep(wait_s)
+                    last_err = httpx.HTTPStatusError("429 Too Many Requests", request=resp.request, response=resp)
+                    continue
+                resp.raise_for_status()
+                return resp.json()
+            except httpx.HTTPStatusError as e:
+                last_err = e
+                if e.response.status_code in (400, 404):
+                    break  # Don't retry client param errors on same host
+                await asyncio.sleep(0.4 * (attempt + 1))
+            except Exception as e:
+                last_err = e
+                await asyncio.sleep(0.4 * (attempt + 1))
     raise RuntimeError(f"Kalshi API unreachable across {len(KALSHI_READ_HOSTS)} hosts: {last_err}")
+
+
+async def _discover_mention_series(client: httpx.AsyncClient) -> List[str]:
+    """Fetch active non-sports Mentions series tickers via GET /series?category=Mentions (cached 6h)."""
+    global _series_cache
+    now_ts = time.time()
+    if _series_cache and _series_cache[0] > now_ts:
+        return _series_cache[1]
+
+    discovered: List[str] = []
+    seen = set()
+    try:
+        data = await _kalshi_get(client, "/series", params={"category": "Mentions"})
+        for s in data.get("series") or []:
+            t = str(s.get("ticker") or "").strip().upper()
+            if t and is_mention_ticker(t) and not is_excluded_mention(t) and t not in seen:
+                seen.add(t)
+                discovered.append(t)
+    except Exception as e:
+        logger.warning("Kalshi /series?category=Mentions lookup failed (will use /markets fallback): %s", e)
+
+    _series_cache = (now_ts + _SERIES_TTL_SECONDS, discovered)
+    return discovered
 
 
 async def _fetch_open_mention_markets(
     client: httpx.AsyncClient,
-    max_pages: int = 8,
     min_hours_to_close: float = 2.0,
     max_hours_to_close: float = 336.0,
 ) -> List[Dict[str, Any]]:
     """
-    Scan open Kalshi events/markets for non-sports Mentions contracts within the pre-event window.
-    Uses /events?status=open&with_nested_markets=true (far more efficient than paginating millions of parlays!).
+    Rate-limit-friendly discovery of open non-sports Mentions markets:
+      1. Paginate GET /markets?status=open&limit=1000&mve_filter=exclude (up to 10 pages,
+         200ms pacing between pages) — skips 90%+ of parlay clutter and includes live
+         yes_bid / yes_ask quotes directly in each market object!
+      2. If /markets is partial or misses series, supplement with targeted queries for
+         discovered Mentions series from GET /series?category=Mentions.
+      3. Never throws on a later-page 429 if we already collected open markets.
     """
     now = _now()
-    found: List[Dict[str, Any]] = []
-    cursor: Optional[str] = None
+    found_by_ticker: Dict[str, Dict[str, Any]] = {}
 
-    for _ in range(max_pages):
+    def _accept_market(m: Dict[str, Any]) -> None:
+        ticker = str(m.get("ticker") or "").strip().upper()
+        ev_ticker = str(m.get("event_ticker") or "-".join(ticker.split("-")[:2])).strip().upper()
+        series_ticker = extract_series(ev_ticker or ticker)
+        if not (is_mention_ticker(series_ticker) or is_mention_ticker(ev_ticker) or is_mention_ticker(ticker)):
+            return
+        if is_excluded_mention(series_ticker) or is_excluded_mention(ev_ticker):
+            return
+        status = str(m.get("status") or "").lower()
+        if status not in ("open", "active", ""):
+            return
+        close_dt = _parse_iso(m.get("close_time") or m.get("expected_expiration_time"))
+        if close_dt:
+            hrs = (close_dt - now).total_seconds() / 3600.0
+            if hrs < min_hours_to_close or hrs > max_hours_to_close:
+                return
+        else:
+            hrs = None
+        m["_event_ticker"] = ev_ticker
+        m["_event_title"] = m.get("title") or ev_ticker
+        m["_hours_to_close"] = round(hrs, 1) if hrs is not None else None
+        found_by_ticker[ticker] = m
+
+    # Primary fast path: GET /markets?status=open&limit=1000&mve_filter=exclude
+    cursor: Optional[str] = None
+    for page in range(10):
         params: Dict[str, Any] = {
             "status": "open",
-            "limit": 200,
-            "with_nested_markets": "true",
+            "limit": 1000,
+            "mve_filter": "exclude",
         }
         if cursor:
             params["cursor"] = cursor
-        data = await _kalshi_get(client, "/events", params=params)
-        events = data.get("events") or []
-        for ev in events:
-            ev_ticker = str(ev.get("event_ticker") or "")
-            series_ticker = str(ev.get("series_ticker") or extract_series(ev_ticker))
-            if not is_mention_ticker(series_ticker) and not is_mention_ticker(ev_ticker):
-                continue
-            if is_excluded_mention(series_ticker) or is_excluded_mention(ev_ticker):
-                continue
-            for m in ev.get("markets") or []:
-                status = str(m.get("status") or "").lower()
-                if status not in ("open", "active", ""):
-                    continue
-                close_dt = _parse_iso(m.get("close_time") or m.get("expected_expiration_time"))
-                if close_dt:
-                    hrs = (close_dt - now).total_seconds() / 3600.0
-                    if hrs < min_hours_to_close or hrs > max_hours_to_close:
-                        continue
-                else:
-                    hrs = None
-                m["_event_ticker"] = ev_ticker or m.get("event_ticker") or ""
-                m["_event_title"] = ev.get("title") or m.get("title") or ""
-                m["_hours_to_close"] = round(hrs, 1) if hrs is not None else None
-                found.append(m)
+        try:
+            data = await _kalshi_get(client, "/markets", params=params)
+        except Exception as e:
+            if page == 0 and not found_by_ticker:
+                logger.warning("Primary /markets?mve_filter=exclude failed (%s), falling back to /series discovery", e)
+                break
+            logger.warning("Stopping /markets pagination on page %d after error (already have %d mentions): %s", page, len(found_by_ticker), e)
+            break
+
+        for m in data.get("markets") or []:
+            _accept_market(m)
+
         cursor = data.get("cursor")
         if not cursor:
             break
+        await asyncio.sleep(0.20)
 
-    return found
+    # Secondary targeted path if primary returned very few markets: query /series?category=Mentions directly
+    if len(found_by_ticker) < 15:
+        series_list = await _discover_mention_series(client)
+        # Prioritize series we have historical priors for, then the rest (cap at 25 requests)
+        model = _get_model()
+        series_list.sort(key=lambda s: model.series_stats.get(s, (0, 0))[0], reverse=True)
+        for s_ticker in series_list[:25]:
+            try:
+                data = await _kalshi_get(client, "/markets", params={"status": "open", "series_ticker": s_ticker, "limit": 200})
+                for m in data.get("markets") or []:
+                    _accept_market(m)
+            except Exception as e:
+                logger.warning("Series query %s skipped: %s", s_ticker, e)
+                if "429" in str(e):
+                    break
+            await asyncio.sleep(0.18)
+
+    return list(found_by_ticker.values())
 
 
 async def _fetch_orderbook_top(client: httpx.AsyncClient, ticker: str) -> Dict[str, Any]:
@@ -314,20 +415,26 @@ async def scan_live_mentions(
             max_hours_to_close=max_hours_to_close,
         )
 
-        # Fetch L2 orderbooks concurrently (capped concurrency = 10) for top 80 markets by volume
+        # Score ALL discovered non-sports Mentions directly from Kalshi's live top-of-book
+        # yes_bid / yes_ask fields (zero extra orderbook API storm!).
         markets.sort(key=lambda m: int(m.get("volume") or 0), reverse=True)
-        shortlist = markets[:80]
-        sem = asyncio.Semaphore(10)
+        shortlist = markets[:200]
 
-        async def _enrich(m: Dict[str, Any]) -> Dict[str, Any]:
+        scored: List[Dict[str, Any]] = []
+        for m in shortlist:
             ticker = str(m.get("ticker") or "")
-            async with sem:
-                ob = await _fetch_orderbook_top(client, ticker)
-            yes_bid = ob.get("yes_bid") if ob.get("yes_bid") is not None else int(m.get("yes_bid") or 0)
-            yes_ask = ob.get("yes_ask") if ob.get("yes_ask") is not None else int(m.get("yes_ask") or 100)
-            if yes_bid <= 0 or yes_ask >= 100 or yes_ask < yes_bid:
-                # Fallback to last_price only for skipped display, marked illiquid
-                lp = int(m.get("last_price") or 50)
+            yes_bid = _parse_cents(m, "yes_bid", "yes_bid_dollars")
+            yes_ask = _parse_cents(m, "yes_ask", "yes_ask_dollars")
+            if yes_bid is None or yes_ask is None or yes_bid <= 0 or yes_ask >= 100 or yes_ask < yes_bid:
+                # Try deriving from no_bid / no_ask if present
+                no_bid = _parse_cents(m, "no_bid", "no_bid_dollars")
+                no_ask = _parse_cents(m, "no_ask", "no_ask_dollars")
+                if no_ask is not None and 1 <= no_ask <= 99:
+                    yes_bid = 100 - no_ask
+                if no_bid is not None and 1 <= no_bid <= 99:
+                    yes_ask = 100 - no_bid
+            if yes_bid is None or yes_ask is None or yes_bid <= 0 or yes_ask >= 100 or yes_ask < yes_bid:
+                lp = _parse_cents(m, "last_price", "last_price_dollars") or 50
                 yes_bid = max(1, lp - 5)
                 yes_ask = min(99, lp + 5)
 
@@ -348,15 +455,30 @@ async def scan_live_mentions(
             row["word_label"] = m.get("yes_sub_title") or score.word_token
             row["volume"] = int(m.get("volume") or 0)
             row["open_interest"] = int(m.get("open_interest") or 0)
-            row["no_ask_depth"] = int(ob.get("no_ask_depth") or 0)
+            row["no_ask_depth"] = 0
             row["close_time"] = m.get("close_time") or m.get("expected_expiration_time")
             row["hours_to_close"] = m.get("_hours_to_close")
-            return row
+            scored.append(row)
 
-        scored = await asyncio.gather(*[_enrich(m) for m in shortlist])
+        # Lightly enrich ONLY the top 8 actionable BUY_NO candidates with L2 orderbook depth
+        # (paced gently, silently ignored if rate-limited so the scan never fails!)
+        top_buy_no = sorted(
+            [r for r in scored if r["signal"] == "BUY_NO"],
+            key=lambda x: x["expected_net_roi_pct"],
+            reverse=True,
+        )[:8]
+        for row in top_buy_no:
+            ob = await _fetch_orderbook_top(client, row["ticker"])
+            if ob.get("no_ask_depth"):
+                row["no_ask_depth"] = int(ob["no_ask_depth"])
+            if ob.get("yes_bid") is not None and ob.get("yes_ask") is not None:
+                row["yes_bid_cents"] = int(ob["yes_bid"])
+                row["no_ask_cents"] = max(1, min(99, 100 - int(ob["yes_bid"])))
+                row["spread_cents"] = max(0, int(ob["yes_ask"]) - int(ob["yes_bid"]))
+            await asyncio.sleep(0.18)
 
     sized = allocate_event_sizing(
-        list(scored),
+        scored,
         bankroll_dollars=bankroll_dollars,
         max_event_risk_pct=max_event_risk_pct,
     )

@@ -79,6 +79,13 @@ export default function KalshiMentionsPanel() {
         }
         setLoggedTickers(openMap);
       }
+      // Auto-load today's top setups immediately (uses 5-min backend cache so it's fast & rate-limit-safe)
+      setScanning(true);
+      kalshiMentionsApi
+        .scan({ bankroll_dollars: 10000, max_event_risk_pct: 2.0, max_spread_cents: 4, refresh: false })
+        .then(res => setScanData(res))
+        .catch(() => {})
+        .finally(() => setScanning(false));
     } catch {
       setError('Could not load Kalshi Mentions Tracker overview.');
     } finally {
