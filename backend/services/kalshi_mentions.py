@@ -254,13 +254,19 @@ async def _discover_mention_series(client: httpx.AsyncClient) -> Tuple[List[Dict
             "volume": vol,
         }
 
-    # Sort by most recently updated first, then volume descending!
-    discovered = sorted(
-        by_ticker.values(),
-        key=lambda x: (x["last_updated_ts"], x["volume"]),
-        reverse=True,
-    )
+    # Split into two pools so high-volume speech/media/politics Mentions series are ALWAYS
+    # queried first (never crowded out by 400+ inactive historical KXEARNINGSMENTION* tickers).
+    speech_series = [s for s in by_ticker.values() if not s["ticker"].startswith(("KXEARNINGS", "KXEARN"))]
+    earnings_series = [s for s in by_ticker.values() if s["ticker"].startswith(("KXEARNINGS", "KXEARN"))]
+
+    speech_series.sort(key=lambda x: (x["volume"], x["last_updated_ts"]), reverse=True)
+    earnings_series.sort(key=lambda x: (x["last_updated_ts"], x["volume"]), reverse=True)
+
+    # Interleave: top 25 active speech/media series first, then top 25 most recently updated earnings series, then rest
+    discovered = speech_series[:25] + earnings_series[:25] + speech_series[25:] + earnings_series[25:]
     meta["series_discovered"] = len(discovered)
+    meta["speech_series_count"] = len(speech_series)
+    meta["earnings_series_count"] = len(earnings_series)
     if discovered:
         _series_cache = (now_ts + _SERIES_TTL_SECONDS, discovered)  # type: ignore[assignment]
     return discovered, meta
@@ -268,15 +274,15 @@ async def _discover_mention_series(client: httpx.AsyncClient) -> Tuple[List[Dict
 
 async def _fetch_open_mention_markets(
     client: httpx.AsyncClient,
-    min_hours_to_close: float = 0.25,
-    max_hours_to_close: float = 2160.0,
+    min_hours_to_close: float = -1.0,
+    max_hours_to_close: float = 87600.0,
 ) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
     """
     Fast, zero-clutter discovery of live open non-sports Mentions markets:
       1. Discover all non-sports Mentions series via GET /series?category=Mentions&include_volume=true
-         (cached 6h) sorted by `last_updated_ts` DESC + volume.
-      2. Query GET /markets?series_ticker={S}&status=open&limit=200 for the most recently active
-         Mentions series (paced at concurrency=3 with 120ms spacing -> ~2s, zero 429s, 100% Mentions!).
+         (cached 6h), prioritizing high-volume speech/media Mentions + recently-updated earnings calls.
+      2. Query GET /markets?series_ticker={S}&status=open&limit=200 paced strictly below Kalshi's
+         public 10 req/s rate limit (concurrency=2, 260ms spacing -> ~6 req/s, zero 429s).
     """
     now = _now()
     found_by_ticker: Dict[str, Dict[str, Any]] = {}
@@ -285,13 +291,14 @@ async def _fetch_open_mention_markets(
     diag: Dict[str, Any] = {
         **s_meta,
         "series_queried": 0,
+        "series_sample": [s["ticker"] for s in series_list[:10]],
         "series_with_open_markets": [],
         "raw_markets_seen": 0,
         "dropped_by_time_window": 0,
         "errors": [],
     }
 
-    sem = asyncio.Semaphore(3)
+    sem = asyncio.Semaphore(2)
     rate_limited = False
 
     async def _query_series(s_info: Dict[str, Any]) -> None:
@@ -318,9 +325,11 @@ async def _fetch_open_mention_markets(
                     ev_ticker = str(m.get("event_ticker") or "-".join(ticker.split("-")[:2])).strip().upper()
                     if not ticker or is_excluded_mention(ev_ticker) or is_excluded_mention(ticker):
                         continue
-                    close_dt = _parse_iso(m.get("close_time") or m.get("expected_expiration_time"))
-                    if close_dt:
-                        hrs = (close_dt - now).total_seconds() / 3600.0
+                    # Kalshi Mentions set close_time far in the future (1-2yr safety buffer)
+                    # and settle early when the speech/call ends — prefer expected_expiration_time!
+                    exp_dt = _parse_iso(m.get("expected_expiration_time")) or _parse_iso(m.get("close_time"))
+                    if exp_dt:
+                        hrs = (exp_dt - now).total_seconds() / 3600.0
                         if hrs < min_hours_to_close or hrs > max_hours_to_close:
                             diag["dropped_by_time_window"] += 1
                             continue
@@ -334,10 +343,10 @@ async def _fetch_open_mention_markets(
                 diag["errors"].append(f"{s_ticker}: {e}")
                 if "429" in str(e):
                     rate_limited = True
-            await asyncio.sleep(0.14)
+            await asyncio.sleep(0.28)
 
-    # Query top 45 most-recently-updated / highest-volume non-sports Mentions series
-    await asyncio.gather(*[_query_series(s) for s in series_list[:45]])
+    # Query top 40 prioritized non-sports Mentions series (25 speech/media + 15 earnings)
+    await asyncio.gather(*[_query_series(s) for s in series_list[:40]])
     return list(found_by_ticker.values()), diag
 
 
@@ -434,8 +443,8 @@ async def scan_live_mentions(
     max_yes_cents: int = 85,
     max_spread_cents: int = 6,
     min_net_roi_pct: float = 4.0,
-    min_hours_to_close: float = 0.25,
-    max_hours_to_close: float = 2160.0,
+    min_hours_to_close: float = -1.0,
+    max_hours_to_close: float = 87600.0,
     include_skips: bool = False,
     refresh: bool = False,
 ) -> Dict[str, Any]:
