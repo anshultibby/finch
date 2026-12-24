@@ -41,7 +41,7 @@ export default function SettingsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#eef2f6]">
+    <div className="min-h-screen bg-[#f5f4f0]">
       <div className="max-w-2xl mx-auto px-6 py-12">
         <h1 className="text-2xl font-bold text-stone-900 mb-1">Settings</h1>
         <p className="text-sm text-stone-500 mb-8">Your mission and how Finch works on your behalf.</p>

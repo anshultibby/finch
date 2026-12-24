@@ -111,7 +111,7 @@ export default function WatchingPanel() {
   const active = jobs.filter(j => j.status !== 'paused').length;
 
   return (
-    <div className="h-full overflow-y-auto bg-[#eef2f6]">
+    <div className="h-full overflow-y-auto bg-[#f5f4f0]">
       <div className={ui.page}>
         <PageHeader title="Watching" subtitle={`${stocks.length} stocks, ${active} active check${active === 1 ? '' : 's'}`} />
 

@@ -1696,7 +1696,7 @@ export default function HomePage() {
   const cleanLosers = movers.losers.filter(isCleanEquity);
 
   return (
-    <div className="flex flex-col h-full bg-[#eef2f6]">
+    <div className="flex flex-col h-full bg-[#f5f4f0]">
       {/* Clean Markets Header — US/India switcher only (Portfolio, Earnings, Watchlist live in Portfolio) */}
       <div className="shrink-0 border-b border-stone-200/80 bg-white px-5">
         <div className="max-w-5xl mx-auto flex items-center justify-between h-12">

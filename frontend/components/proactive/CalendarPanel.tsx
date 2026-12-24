@@ -157,5 +157,5 @@ export default function CalendarPanel({ embedded = false }: { embedded?: boolean
   );
 
   if (embedded) return body;
-  return <div className="h-full overflow-y-auto bg-[#eef2f6]">{body}</div>;
+  return <div className="h-full overflow-y-auto bg-[#f5f4f0]">{body}</div>;
 }

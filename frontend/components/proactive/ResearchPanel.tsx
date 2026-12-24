@@ -55,7 +55,7 @@ export default function ResearchPanel() {
   const focus = mine[0] || 'AAPL';
 
   return (
-    <div className="h-full overflow-y-auto bg-[#eef2f6]">
+    <div className="h-full overflow-y-auto bg-[#f5f4f0]">
       <div className={ui.page}>
         <PageHeader title="Financials" subtitle="Statements, filings, earnings calls" />
 

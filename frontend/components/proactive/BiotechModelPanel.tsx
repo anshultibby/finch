@@ -111,53 +111,51 @@ export default function BiotechModelPanel({ onIdeaLogged }: { onIdeaLogged?: () 
 
   return (
     <div className="space-y-3">
-      {/* 1. Audited OOS Dark Command Hero */}
-      <div className={`${ui.heroDark} p-5`}>
-        <div className="pointer-events-none absolute -top-24 -right-16 h-56 w-56 rounded-full bg-indigo-500/20 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 left-1/3 h-44 w-44 rounded-full bg-violet-500/15 blur-3xl" />
-        <div className="relative flex flex-wrap items-start justify-between gap-2">
+      {/* 1. Audited OOS Editorial Overview Card */}
+      <div className={`${ui.card} border-t-[3px] border-t-indigo-600/80 p-5`}>
+        <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
-                <FlaskConical className="h-4.5 w-4.5" />
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200/80">
+                <FlaskConical className="h-4 w-4" />
               </span>
-              <h3 className="text-[17.5px] font-bold text-white tracking-tight">
+              <h3 className="text-[17.5px] font-bold text-stone-950 tracking-tight">
                 Biotech / FDA Outcome Odds Model
               </h3>
-              <span className="rounded-full bg-indigo-400/15 border border-indigo-400/30 px-2.5 py-0.5 text-[11px] font-bold text-indigo-200">
+              <span className="rounded-full bg-indigo-50 border border-indigo-200/70 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700">
                 0% Drug Overlap OOS
               </span>
             </div>
-            <p className="mt-1.5 text-[12.5px] text-slate-300 max-w-2xl">
+            <p className="mt-1.5 text-[12.5px] text-stone-500 max-w-2xl">
               Trained on {overview.dataset_summary.resolved_trials.toLocaleString()} resolved ClinicalTrials.gov v2 Phase 2/3 trials + {overview.dataset_summary.openfda_applications.toLocaleString()} openFDA applications. Calibrated prior vs live options IV &amp; Kalshi odds.
             </p>
           </div>
         </div>
 
-        <div className="relative mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+        <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
           <Kpi
             label="Completed P3 → FDA"
             value={`${h.completed_p3_fda_auc.toFixed(3)} AUC`}
             sub={`vs ${h.completed_p3_base_auc.toFixed(3)} base · n=${h.completed_p3_test_n}`}
-            tone="text-indigo-300"
+            tone="text-indigo-700"
           />
           <Kpi
             label="P2/3 Trial Completion"
             value={`${h.trial_completion_auc.toFixed(3)} AUC`}
             sub={`BSS +${h.trial_completion_bss_pct}% · ECE ${h.trial_completion_ece.toFixed(3)}`}
-            tone="text-emerald-400"
+            tone="text-emerald-700"
           />
           <Kpi
             label="Novel P3 Program"
             value={`${h.novel_p3_program_auc.toFixed(3)} AUC`}
             sub="Q1 1.8% vs Q5 34.6% hit"
-            tone="text-white"
+            tone="text-stone-950"
           />
           <Kpi
             label="P2 → P3 Advancement"
             value={`${h.phase2_advancement_auc.toFixed(3)} AUC`}
             sub="4-yr drug-disjoint OOS"
-            tone="text-slate-100"
+            tone="text-stone-950"
           />
         </div>
       </div>
@@ -495,10 +493,10 @@ function TrialResultCard({
 
 function Kpi({ label, value, sub, tone }: { label: string; value: string; sub: string; tone?: string }) {
   return (
-    <div className={ui.heroTile}>
-      <div className="text-[11px] font-medium text-slate-400">{label}</div>
-      <div className={`mt-0.5 text-[19px] font-bold tabular-nums ${tone || 'text-white'}`}>{value}</div>
-      <div className="text-[11px] text-slate-400">{sub}</div>
+    <div className={ui.kpiTile}>
+      <div className="text-[11px] font-semibold uppercase tracking-wider text-stone-500">{label}</div>
+      <div className={`mt-1 text-[20px] font-bold tabular-nums ${tone || 'text-stone-950'}`}>{value}</div>
+      <div className="text-[11px] text-stone-500">{sub}</div>
     </div>
   );
 }

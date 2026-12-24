@@ -349,7 +349,7 @@ export default function ProactiveHome() {
   };
 
   return (
-    <div className="h-full overflow-y-auto bg-[#eef2f6]">
+    <div className="h-full overflow-y-auto bg-[#f5f4f0]">
       <div className="max-w-6xl mx-auto px-5 sm:px-6 pt-5 pb-16">
 
         {/* ── Compact Top Header: Greeting + Book + Market Pulse ────────── */}
@@ -388,21 +388,21 @@ export default function ProactiveHome() {
           </div>
 
           {/* Market pulse strip */}
-          <div className="flex flex-wrap items-center gap-2 bg-white border border-slate-200/90 shadow-[0_1px_3px_rgba(15,23,42,0.05)] rounded-xl px-3 py-2 text-[12.5px] text-slate-600 tabular-nums">
+          <div className="flex flex-wrap items-center gap-2 bg-white border border-stone-200/90 shadow-[0_1px_2px_rgba(28,25,23,0.05)] rounded-xl px-3 py-2 text-[12.5px] text-stone-600 tabular-nums">
             {PULSE.map(p => {
               const chg = pulse[p.symbol]?.changesPercentage;
               return (
                 <button
                   key={p.symbol}
                   onClick={() => openStock(p.symbol)}
-                  className="inline-flex items-center gap-1.5 rounded-lg px-2 py-0.5 hover:bg-slate-100 transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-lg px-2 py-0.5 hover:bg-[#f5f4f0] transition-colors"
                 >
-                  <span className="font-semibold text-slate-500">{p.label}</span>
+                  <span className="font-semibold text-stone-500">{p.label}</span>
                   <span className={`font-bold px-1.5 py-0.5 rounded-md text-[11.5px] ${
                     chg == null
-                      ? 'text-slate-400 bg-slate-100'
+                      ? 'text-stone-400 bg-stone-100'
                       : chg >= 0
-                        ? 'text-emerald-700 bg-emerald-50'
+                        ? 'text-emerald-800 bg-emerald-50'
                         : 'text-rose-700 bg-rose-50'
                   }`}>
                     {fmtPct(chg)}
@@ -412,7 +412,7 @@ export default function ProactiveHome() {
             })}
             <button
               onClick={() => navigateTo({ type: 'markets' })}
-              className="sm:pl-2.5 sm:ml-0.5 sm:border-l sm:border-slate-200 inline-flex items-center gap-0.5 font-bold text-slate-800 hover:text-emerald-700 transition-colors"
+              className="sm:pl-2.5 sm:ml-0.5 sm:border-l sm:border-stone-200 inline-flex items-center gap-0.5 font-bold text-stone-800 hover:text-emerald-700 transition-colors"
             >
               Markets <ChevronRight className="w-3.5 h-3.5" />
             </button>
@@ -420,7 +420,7 @@ export default function ProactiveHome() {
         </header>
 
         {/* ── Ask Finch Bar ── */}
-        <div className="flex items-center gap-2.5 bg-white border border-slate-200/90 rounded-2xl pl-4 pr-2.5 py-2.5 shadow-[0_2px_8px_rgba(15,23,42,0.06)] focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-500/15 transition-all">
+        <div className="flex items-center gap-2.5 bg-white border border-stone-200/90 rounded-2xl pl-4 pr-2.5 py-2.5 shadow-[0_1px_3px_rgba(28,25,23,0.06)] focus-within:border-emerald-600 focus-within:ring-2 focus-within:ring-emerald-600/15 transition-all">
           <Sparkles className="w-4 h-4 text-emerald-600 flex-shrink-0" />
           <input
             value={ask}
@@ -509,7 +509,7 @@ export default function ProactiveHome() {
         <div className="mt-5 grid lg:grid-cols-[minmax(0,1fr)_310px] gap-5 items-start">
 
           {/* Left: Your Stocks & Theses */}
-          <section data-testid="today-stocks-panel" className="bg-white border border-slate-200/90 rounded-2xl shadow-[0_1px_3px_rgba(15,23,42,0.06),0_4px_14px_-4px_rgba(15,23,42,0.05)] overflow-hidden">
+          <section data-testid="today-stocks-panel" className="bg-white border border-stone-200/90 rounded-2xl shadow-[0_1px_2px_rgba(28,25,23,0.05),0_4px_12px_-4px_rgba(28,25,23,0.06)] overflow-hidden">
             <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3 border-b border-stone-100">
               <div className="flex items-center gap-1.5 flex-wrap">
                 <h2 className="text-[15px] font-bold text-stone-900 mr-1.5">Your stocks</h2>
@@ -754,7 +754,7 @@ export default function ProactiveHome() {
             )}
 
             {/* Upcoming earnings for your stocks */}
-            <div className="bg-white border border-slate-200/90 rounded-2xl shadow-[0_1px_3px_rgba(15,23,42,0.06),0_4px_14px_-4px_rgba(15,23,42,0.05)] overflow-hidden">
+            <div className="bg-white border border-stone-200/90 rounded-2xl shadow-[0_1px_2px_rgba(28,25,23,0.05),0_4px_12px_-4px_rgba(28,25,23,0.06)] overflow-hidden">
               <div className="flex items-center justify-between px-4 py-3 border-b border-stone-100">
                 <span className="text-[13.5px] font-bold text-stone-900 flex items-center gap-1.5">
                   <CalendarDays className="w-3.5 h-3.5 text-stone-500" />
@@ -800,7 +800,7 @@ export default function ProactiveHome() {
 
             {/* First-thesis nudge card — only shown when the user has 0 theses (when theses exist, they are already inline in Your stocks) */}
             {theses.length === 0 && (
-              <div className="bg-white border border-slate-200/90 rounded-2xl shadow-[0_1px_3px_rgba(15,23,42,0.06),0_4px_14px_-4px_rgba(15,23,42,0.05)] overflow-hidden">
+              <div className="bg-white border border-stone-200/90 rounded-2xl shadow-[0_1px_2px_rgba(28,25,23,0.05),0_4px_12px_-4px_rgba(28,25,23,0.06)] overflow-hidden">
                 <div className="flex items-center justify-between px-4 py-3 border-b border-stone-100">
                   <span className="text-[13.5px] font-bold text-stone-900 flex items-center gap-1.5">
                     <Feather className="w-3.5 h-3.5 text-emerald-600" />
@@ -823,7 +823,7 @@ export default function ProactiveHome() {
             )}
 
             {/* Active checks & check-ins */}
-            <div className="bg-white border border-slate-200/90 rounded-2xl shadow-[0_1px_3px_rgba(15,23,42,0.06),0_4px_14px_-4px_rgba(15,23,42,0.05)] overflow-hidden">
+            <div className="bg-white border border-stone-200/90 rounded-2xl shadow-[0_1px_2px_rgba(28,25,23,0.05),0_4px_12px_-4px_rgba(28,25,23,0.06)] overflow-hidden">
               <div className="flex items-center justify-between px-4 py-3 border-b border-stone-100">
                 <span className="text-[13.5px] font-bold text-stone-900 flex items-center gap-1.5">
                   <Clock className="w-3.5 h-3.5 text-stone-500" />

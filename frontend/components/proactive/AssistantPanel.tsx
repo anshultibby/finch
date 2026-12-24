@@ -42,7 +42,7 @@ export default function AssistantPanel() {
   const submit = () => { const q = ask.trim(); if (q) { openChatWithPrompt(q); setAsk(''); } };
 
   return (
-    <div className="h-full overflow-y-auto bg-[#eef2f6]">
+    <div className="h-full overflow-y-auto bg-[#f5f4f0]">
       <div className={ui.page}>
         <PageHeader title="Ask Finch" subtitle="Your analyst — it takes a stance"
           actions={<button onClick={startNewChat} className="px-3.5 py-2 rounded-xl bg-gray-900 text-white text-[13px] font-semibold hover:bg-gray-800">New chat</button>} />

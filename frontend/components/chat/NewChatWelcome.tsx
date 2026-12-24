@@ -168,7 +168,7 @@ export default function NewChatWelcome({ onSendMessage, disabled = false, prefil
   const canSend = (message.trim() || images.length > 0 || files.length > 0) && !disabled && !uploading;
 
   return (
-    <div className="flex flex-col h-full overflow-y-auto items-center justify-center px-5 py-10 bg-[#eef2f6]">
+    <div className="flex flex-col h-full overflow-y-auto items-center justify-center px-5 py-10 bg-[#f5f4f0]">
       <div className="w-full max-w-2xl">
         <div className="text-center mb-6">
           <h1 className="text-[28px] font-bold text-stone-900 tracking-tight">Ask Finch</h1>

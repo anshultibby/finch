@@ -48,18 +48,18 @@ function EquityCurveSvg({ points }: { points: CatalystEquityPoint[] }) {
   if (!pathData) return null;
 
   return (
-    <div className="relative mt-3 rounded-xl border border-white/10 bg-white/[0.04] p-3">
+    <div className="mt-3 rounded-xl border border-stone-200/80 bg-[#f8f7f4] p-3">
       <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2 text-[11.5px]">
-        <span className="font-semibold text-slate-300">
+        <span className="font-semibold text-stone-600">
           Walk-forward OOS weekly active index ({pathData.first.week_end.slice(0, 7)} → {pathData.last.week_end.slice(0, 7)})
         </span>
         <div className="flex items-center gap-3 tabular-nums">
-          <span className="flex items-center gap-1.5 font-semibold text-emerald-400">
-            <span className="h-2 w-2 rounded-full bg-emerald-400" />
+          <span className="flex items-center gap-1.5 font-semibold text-emerald-700">
+            <span className="h-2 w-2 rounded-full bg-emerald-600" />
             Model B2: {pathData.last.strategy_index.toFixed(0)}
           </span>
-          <span className="flex items-center gap-1.5 font-medium text-slate-400">
-            <span className="h-2 w-2 rounded-full bg-slate-400" />
+          <span className="flex items-center gap-1.5 font-medium text-stone-500">
+            <span className="h-2 w-2 rounded-full bg-stone-400" />
             Matched SPY: {pathData.last.spy_index.toFixed(0)}
           </span>
         </div>
@@ -70,12 +70,12 @@ function EquityCurveSvg({ points }: { points: CatalystEquityPoint[] }) {
           x2={pathData.w - 8}
           y1={pathData.baseY}
           y2={pathData.baseY}
-          stroke="rgba(148,163,184,0.28)"
+          stroke="#d6d3d1"
           strokeDasharray="3 3"
           strokeWidth={1}
         />
-        <path d={pathData.spy} fill="none" stroke="#94a3b8" strokeWidth={1.75} />
-        <path d={pathData.strat} fill="none" stroke="#34d399" strokeWidth={2.5} />
+        <path d={pathData.spy} fill="none" stroke="#a8a29e" strokeWidth={1.75} />
+        <path d={pathData.strat} fill="none" stroke="#059669" strokeWidth={2.25} />
       </svg>
     </div>
   );
@@ -195,23 +195,22 @@ export default function CatalystModelPanel() {
 
   return (
     <div className="space-y-3">
-      {/* 1. Audited Dark Command Hero */}
-      <div className={`${ui.heroDark} p-5`}>
-        <div className="pointer-events-none absolute -top-24 -right-16 h-56 w-56 rounded-full bg-emerald-500/20 blur-3xl" />
-        <div className="relative flex flex-wrap items-start justify-between gap-3">
+      {/* 1. Audited Editorial Model Card */}
+      <div className={`${ui.card} border-t-[3px] border-t-emerald-600/80 p-5`}>
+        <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-                <TrendingUp className="h-4.5 w-4.5" />
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200/80">
+                <TrendingUp className="h-4 w-4" />
               </span>
-              <h3 className="text-[17.5px] font-bold text-white tracking-tight">
+              <h3 className="text-[17.5px] font-bold text-stone-950 tracking-tight">
                 Catalyst Drift · Model B2
               </h3>
-              <span className="rounded-full bg-emerald-400/15 border border-emerald-400/30 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300">
+              <span className="rounded-full bg-emerald-50 border border-emerald-200/70 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">
                 Trained &amp; Audited OOS
               </span>
             </div>
-            <p className="mt-1.5 text-[12.5px] text-slate-300 max-w-2xl">
+            <p className="mt-1.5 text-[12.5px] text-stone-500 max-w-2xl">
               Calibrated gradient-boosted post-earnings drift model (14-quarter purged walk-forward, 2023Q3–2026Q4, pessimistic -1.5×/+3.0× ATR stop-before-target vs SPY).
             </p>
           </div>
@@ -220,10 +219,10 @@ export default function CatalystModelPanel() {
           <div
             className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[12px] font-semibold tabular-nums border ${
               regime.spy_uptrend === true
-                ? 'bg-emerald-400/15 border-emerald-400/30 text-emerald-300'
+                ? 'bg-emerald-50 border-emerald-200/80 text-emerald-800'
                 : regime.spy_uptrend === false
-                  ? 'bg-amber-400/15 border-amber-400/30 text-amber-300'
-                  : 'bg-white/10 border-white/15 text-slate-200'
+                  ? 'bg-amber-50 border-amber-200/80 text-amber-800'
+                  : 'bg-[#f5f4f0] border-stone-200 text-stone-600'
             }`}
           >
             <Activity className="h-3.5 w-3.5" />
@@ -237,12 +236,12 @@ export default function CatalystModelPanel() {
         </div>
 
         {/* Hero KPI strip */}
-        <div className="relative mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+        <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
           <MetricBox
             label="Small-Liquid Alpha"
             value="+2.00%"
             sub="$2M–$25M/d · p=0.020"
-            tone="text-emerald-400"
+            tone="text-emerald-700"
           />
           <MetricBox
             label="Small-Liquid +2R Hit"
@@ -253,18 +252,18 @@ export default function CatalystModelPanel() {
             label="All Tiers OOS Alpha"
             value={fmtPct(scorecard.scorecard?.avg_alpha_pct)}
             sub={`n=${scorecard.scorecard?.scored ?? 322} · Sharpe 0.94`}
-            tone="text-emerald-400"
+            tone="text-emerald-700"
           />
           <MetricBox
             label="Naive Beats Baseline"
             value="-0.42%"
             sub="Why filtering matters"
-            tone="text-rose-400"
+            tone="text-rose-600"
           />
         </div>
 
         {/* Capacity gap strip */}
-        <div className="relative mt-3 grid grid-cols-3 gap-2 rounded-xl border border-white/10 bg-white/[0.04] p-2.5 text-[11.5px]">
+        <div className="mt-3 grid grid-cols-3 gap-2 rounded-xl border border-stone-200/80 bg-[#f8f7f4] p-2.5 text-[11.5px]">
           <TierChip label="Small ($2–25M/d)" alpha={smallTier?.avg_alpha_pct} n={smallTier?.scored} highlight />
           <TierChip label="Mid ($25–150M/d)" alpha={midTier?.avg_alpha_pct} n={midTier?.scored} />
           <TierChip label="Large/Mega (>$150M)" alpha={largeTier?.avg_alpha_pct} n={largeTier?.scored} />
@@ -551,10 +550,10 @@ function MetricBox({
   tone?: string;
 }) {
   return (
-    <div className={ui.heroTile}>
-      <div className="text-[11px] font-medium text-slate-400">{label}</div>
-      <div className={`mt-0.5 text-[19px] font-bold tabular-nums ${tone || 'text-white'}`}>{value}</div>
-      <div className="text-[11px] text-slate-400">{sub}</div>
+    <div className={ui.kpiTile}>
+      <div className="text-[11px] font-semibold uppercase tracking-wider text-stone-500">{label}</div>
+      <div className={`mt-1 text-[20px] font-bold tabular-nums ${tone || 'text-stone-950'}`}>{value}</div>
+      <div className="text-[11px] text-stone-500">{sub}</div>
     </div>
   );
 }
@@ -571,13 +570,13 @@ function TierChip({
   highlight?: boolean;
 }) {
   return (
-    <div className={`rounded-lg px-2.5 py-1.5 ${highlight ? 'bg-emerald-400/15 border border-emerald-400/30' : 'bg-white/[0.06] border border-white/10'}`}>
-      <div className="text-[10.5px] font-medium text-slate-300 truncate">{label}</div>
+    <div className={`rounded-lg px-2.5 py-1.5 ${highlight ? 'bg-emerald-50 border border-emerald-200/80' : 'bg-white border border-stone-200/80'}`}>
+      <div className="text-[10.5px] font-medium text-stone-500 truncate">{label}</div>
       <div className="mt-0.5 flex items-baseline gap-1.5 tabular-nums">
-        <span className={`text-[13.5px] font-bold ${(alpha ?? 0) > 0.2 ? 'text-emerald-300' : 'text-slate-200'}`}>
+        <span className={`text-[13.5px] font-bold ${(alpha ?? 0) > 0.2 ? 'text-emerald-700' : 'text-stone-700'}`}>
           {alpha != null ? `${alpha >= 0 ? '+' : ''}${alpha.toFixed(2)}%` : '—'}
         </span>
-        {n != null && <span className="text-[10.5px] text-slate-400">n={n}</span>}
+        {n != null && <span className="text-[10.5px] text-stone-400">n={n}</span>}
       </div>
     </div>
   );
