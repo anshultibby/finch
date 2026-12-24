@@ -120,13 +120,15 @@ export const CHECK_TEMPLATES: { label: string; name: string; message: string; re
   },
 ];
 
-/** Shared card/list styling so every view reads as one system. */
+/** Shared card/list styling so every view reads as one cohesive high-contrast system. */
 export const ui = {
   page: 'max-w-3xl mx-auto px-5 py-7',
-  card: 'bg-white border border-stone-200/80 rounded-2xl',
-  section: 'text-[15px] font-bold text-stone-900 mt-7 mb-2.5',
-  row: 'w-full flex items-center gap-3 px-4 py-3 text-left border-t first:border-t-0 border-stone-100 hover:bg-stone-50 transition-colors',
+  card: 'bg-white border border-slate-200/90 rounded-2xl shadow-[0_1px_3px_rgba(15,23,42,0.06),0_4px_14px_-4px_rgba(15,23,42,0.05)]',
+  heroDark: 'relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0f172a] via-[#131e33] to-[#182742] text-white border border-slate-800 shadow-[0_10px_30px_-12px_rgba(15,23,42,0.45)]',
+  heroTile: 'rounded-xl bg-white/[0.07] border border-white/10 p-3 backdrop-blur-sm',
+  section: 'text-[13px] font-bold uppercase tracking-wider text-slate-500 mt-7 mb-2.5',
+  row: 'w-full flex items-center gap-3 px-4 py-3 text-left border-t first:border-t-0 border-slate-100 hover:bg-slate-50/90 transition-colors',
   chip: 'px-3 py-1.5 rounded-full text-[13px] font-medium border transition-colors',
   chipOn: 'bg-emerald-50 border-emerald-300 text-emerald-700',
-  chipOff: 'bg-white border-stone-200 text-stone-700 hover:border-stone-300',
+  chipOff: 'bg-white border-slate-200 text-slate-700 hover:border-slate-300',
 };

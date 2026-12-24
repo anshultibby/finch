@@ -213,36 +213,48 @@ export default function PortfolioWatchPanel({ initialTab = 'book' }: { initialTa
   const activeChecks = jobs.filter(j => j.status !== 'paused').length;
 
   return (
-    <div className="h-full min-h-0 overflow-y-auto bg-[#fafaf9]">
-      {/* Portfolio Title + Tabs (scrolls cleanly with page — nothing pinned/sticky) */}
-      <div className="bg-white border-b border-stone-200/80 px-5 sm:px-6 pt-4">
+    <div className="h-full min-h-0 overflow-y-auto bg-[#eef2f6]">
+      {/* Portfolio Title + Segmented Tabs (scrolls cleanly with page — nothing sticky) */}
+      <div className="bg-white border-b border-slate-200/90 shadow-[0_1px_3px_rgba(15,23,42,0.04)] px-5 sm:px-6 py-4">
         <div className="max-w-6xl mx-auto">
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
-            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-              <h1 className="text-[19px] font-bold text-stone-900 tracking-tight">Portfolio &amp; Watch</h1>
-              <p className="text-[12.5px] text-stone-500">
-                {positions.length > 0 ? `${positions.length} holdings · ` : ''}
-                {stocks.length} watched · {theses.length} {theses.length === 1 ? 'thesis' : 'theses'} · {activeChecks} active {activeChecks === 1 ? 'check' : 'checks'}
-              </p>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <h1 className="text-[20px] font-bold text-slate-900 tracking-tight">Portfolio &amp; Watch</h1>
+              <div className="flex flex-wrap items-center gap-1.5 text-[11.5px] font-semibold">
+                {positions.length > 0 && (
+                  <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/70">
+                    {positions.length} holdings
+                  </span>
+                )}
+                <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                  {stocks.length} watched
+                </span>
+                <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                  {theses.length} {theses.length === 1 ? 'thesis' : 'theses'}
+                </span>
+                <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                  {activeChecks} active {activeChecks === 1 ? 'check' : 'checks'}
+                </span>
+              </div>
             </div>
             <div className="flex items-center gap-2">
               {hasBrokerage && (
                 <button
                   onClick={() => openChatWithPrompt(PORTFOLIO_REVIEW_PROMPT, 'Portfolio health check')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 hover:bg-emerald-100 text-[12.5px] font-semibold transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200/80 text-emerald-800 hover:bg-emerald-100 text-[12.5px] font-semibold transition-colors"
                 >
                   <Sparkles className="w-3.5 h-3.5 text-emerald-600" /> Review my book
                 </button>
               )}
               <button
                 onClick={() => setThesisTarget({})}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-stone-900 text-white hover:bg-stone-800 text-[12.5px] font-semibold transition-colors"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-900 text-white hover:bg-slate-800 shadow-sm text-[12.5px] font-semibold transition-colors"
               >
-                <Feather className="w-3.5 h-3.5" /> Add thesis
+                <Feather className="w-3.5 h-3.5 text-emerald-400" /> Add thesis
               </button>
             </div>
           </div>
-          <nav className="flex gap-1 -mb-px overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <nav className="mt-3.5 inline-flex flex-wrap items-center gap-1 rounded-xl bg-slate-100/95 p-1 border border-slate-200/80">
             {TABS.map(({ key, label, icon: Icon }) => {
               const active = tab === key;
               const badge = key === 'trading' && pendingTrades.length > 0;
@@ -251,13 +263,13 @@ export default function PortfolioWatchPanel({ initialTab = 'book' }: { initialTa
                   key={key}
                   data-testid={`portfolio-tab-${key}`}
                   onClick={() => { setTab(key); setShowRawJobs(false); }}
-                  className={`flex items-center gap-1.5 whitespace-nowrap px-3.5 py-2.5 text-[13.5px] font-semibold border-b-2 transition-colors ${
+                  className={`flex items-center gap-1.5 whitespace-nowrap px-3.5 py-1.5 rounded-lg text-[13px] font-semibold transition-all ${
                     active
-                      ? 'border-stone-900 text-stone-900'
-                      : 'border-transparent text-stone-500 hover:text-stone-800'
+                      ? 'bg-slate-900 text-white shadow-sm'
+                      : 'text-slate-600 hover:text-slate-900 hover:bg-white/80'
                   }`}
                 >
-                  <Icon className={`w-3.5 h-3.5 ${active ? 'text-emerald-600' : 'text-stone-400'}`} />
+                  <Icon className={`w-3.5 h-3.5 ${active ? 'text-emerald-400' : 'text-slate-400'}`} />
                   <span>{label}</span>
                   {badge && (
                     <span className="ml-0.5 px-1.5 py-0.2 rounded-full bg-emerald-500 text-white text-[10.5px] font-bold">
@@ -321,31 +333,32 @@ export default function PortfolioWatchPanel({ initialTab = 'book' }: { initialTa
                   </div>
                 ) : hasBrokerage && portfolio ? (
                   <div className="space-y-3">
-                    <div className={`${ui.card} p-5 grid grid-cols-2 sm:grid-cols-4 gap-4`}>
-                      <div>
-                        <div className="text-[12px] text-stone-500">Total Value</div>
-                        <div className="text-[22px] font-bold text-stone-900 tabular-nums mt-0.5">{fmtUsd(totals.value)}</div>
-                        <div className="text-[11.5px] text-stone-400">{portfolio.account_count || 1} account{(portfolio.account_count || 1) === 1 ? '' : 's'}</div>
+                    <div className={`${ui.heroDark} p-5 grid grid-cols-2 sm:grid-cols-4 gap-3`}>
+                      <div className="pointer-events-none absolute -top-20 -right-20 h-48 w-48 rounded-full bg-emerald-500/15 blur-3xl" />
+                      <div className={ui.heroTile}>
+                        <div className="text-[11.5px] font-medium text-slate-400">Total Value</div>
+                        <div className="text-[22px] font-bold text-white tabular-nums mt-0.5">{fmtUsd(totals.value)}</div>
+                        <div className="text-[11px] text-slate-400">{portfolio.account_count || 1} account{(portfolio.account_count || 1) === 1 ? '' : 's'}</div>
                       </div>
-                      <div>
-                        <div className="text-[12px] text-stone-500">Total Gain / Loss</div>
-                        <div className={`text-[20px] font-bold tabular-nums mt-0.5 ${totals.gl >= 0 ? 'text-emerald-600' : 'text-rose-500'}`}>
+                      <div className={ui.heroTile}>
+                        <div className="text-[11.5px] font-medium text-slate-400">Total Gain / Loss</div>
+                        <div className={`text-[20px] font-bold tabular-nums mt-0.5 ${totals.gl >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
                           {totals.gl >= 0 ? '+' : ''}{fmtUsd(totals.gl)}
                         </div>
-                        <div className={`text-[12px] font-semibold tabular-nums ${totals.glPct >= 0 ? 'text-emerald-600' : 'text-rose-500'}`}>
+                        <div className={`text-[12px] font-semibold tabular-nums ${totals.glPct >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
                           {fmtPct(totals.glPct)}
                         </div>
                       </div>
-                      <div>
-                        <div className="text-[12px] text-stone-500">Positions</div>
-                        <div className="text-[20px] font-bold text-stone-900 tabular-nums mt-0.5">{positions.length}</div>
-                        <div className="text-[11.5px] text-stone-400">
+                      <div className={ui.heroTile}>
+                        <div className="text-[11.5px] font-medium text-slate-400">Positions</div>
+                        <div className="text-[20px] font-bold text-white tabular-nums mt-0.5">{positions.length}</div>
+                        <div className="text-[11px] text-slate-400">
                           {positions.filter(p => thesisBySymbol.has(p.symbol.toUpperCase())).length} with thesis
                         </div>
                       </div>
-                      <div>
-                        <div className="text-[12px] text-stone-500">Cost Basis</div>
-                        <div className="text-[20px] font-bold text-stone-900 tabular-nums mt-0.5">{fmtUsd(totals.cost)}</div>
+                      <div className={ui.heroTile}>
+                        <div className="text-[11.5px] font-medium text-slate-400">Cost Basis</div>
+                        <div className="text-[20px] font-bold text-slate-100 tabular-nums mt-0.5">{fmtUsd(totals.cost)}</div>
                       </div>
                     </div>
 

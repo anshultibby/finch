@@ -94,24 +94,25 @@ export default function TradeAutopsyPanel() {
 
   return (
     <div className="space-y-3">
-      {/* Main Autopsy Summary Card */}
-      <div className={`${ui.card} p-4 sm:p-5`}>
-        <div className="flex flex-wrap items-start justify-between gap-3">
+      {/* Main Autopsy Dark Command Hero */}
+      <div className={`${ui.heroDark} p-5`}>
+        <div className="pointer-events-none absolute -top-24 -right-16 h-56 w-56 rounded-full bg-rose-500/15 blur-3xl" />
+        <div className="relative flex flex-wrap items-start justify-between gap-3">
           <div>
-            <div className="flex items-center gap-2">
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-gray-900 text-white">
-                <Shield className="h-4 w-4" />
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-rose-500/20 text-rose-300 border border-rose-400/30">
+                <Shield className="h-4.5 w-4.5" />
               </span>
-              <h3 className="text-[15.5px] font-bold text-gray-900">
+              <h3 className="text-[17.5px] font-bold text-white tracking-tight">
                 60-Second Brokerage Trade Autopsy
               </h3>
               {data?.broker && (
-                <span className="rounded-full bg-stone-100 px-2 py-0.5 text-[11px] font-semibold uppercase text-stone-600">
+                <span className="rounded-full bg-white/10 border border-white/15 px-2.5 py-0.5 text-[11px] font-bold uppercase text-slate-200">
                   {data.broker}
                 </span>
               )}
             </div>
-            <p className="mt-1 text-[12.5px] text-stone-500">
+            <p className="mt-1.5 text-[12.5px] text-slate-300 max-w-2xl">
               FIFO round-trip reconstruction + exact-window SPY alpha + 6 quantified behavioral leak detectors on your real fills.
             </p>
           </div>
@@ -120,14 +121,14 @@ export default function TradeAutopsyPanel() {
             <select
               value={source}
               onChange={e => setSource(e.target.value as 'auto' | 'db')}
-              className="rounded-full border border-stone-200 bg-white px-3 py-1.5 text-[12px] font-semibold text-stone-700"
+              className="rounded-xl border border-white/15 bg-white/[0.08] px-3 py-1.5 text-[12px] font-semibold text-white focus:outline-none"
             >
-              <option value="auto">Connected broker (auto)</option>
-              <option value="db">Full SnapTrade DB history</option>
+              <option value="auto" className="text-slate-900">Connected broker (auto)</option>
+              <option value="db" className="text-slate-900">Full SnapTrade DB history</option>
             </select>
             <button
               onClick={() => load(source, true)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white px-3 py-1.5 text-[12px] font-semibold text-gray-900 hover:bg-stone-50"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.08] px-3 py-1.5 text-[12px] font-semibold text-white hover:bg-white/[0.15] transition-colors"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               Refresh
@@ -135,42 +136,44 @@ export default function TradeAutopsyPanel() {
           </div>
         </div>
 
-        {error && <div className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-[12.5px] text-red-700">{error}</div>}
+        {error && <div className="relative mt-3 rounded-xl bg-rose-500/20 border border-rose-400/30 px-3 py-2 text-[12.5px] text-rose-200">{error}</div>}
 
         {!hasClosed ? (
-          <div className="mt-4 rounded-xl border border-stone-100 bg-stone-50/70 p-4 text-[13px] text-stone-600">
-            No closed BUY→SELL round-trips found in this broker source yet. Connect SnapTrade or switch to <strong>Full SnapTrade DB history</strong> above if your historical fills live in your synced brokerage ledger.
+          <div className="relative mt-4 rounded-xl border border-white/10 bg-white/[0.06] p-4 text-[13px] text-slate-300">
+            No closed BUY→SELL round-trips found in this broker source yet. Connect SnapTrade or switch to <strong className="text-white">Full SnapTrade DB history</strong> above if your historical fills live in your synced brokerage ledger.
           </div>
         ) : s && (
-          <>
-            {/* KPI strip */}
-            <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <StatTile
-                label="Realized P&L"
-                value={fmtSignedUsd(s.total_realized_pnl_dollars)}
-                sub={`${s.closed_trade_count} closed · ${s.open_lot_count} open`}
-                tone={s.total_realized_pnl_dollars >= 0 ? 'text-emerald-600' : 'text-red-600'}
-              />
-              <StatTile
-                label="Total SPY Alpha $"
-                value={fmtSignedUsd(s.total_alpha_dollars)}
-                sub={`${fmtPct(s.avg_alpha_pct)} avg/trade`}
-                tone={s.total_alpha_dollars >= 0 ? 'text-emerald-600' : 'text-red-600'}
-              />
-              <StatTile
-                label="Win Rate / PF"
-                value={`${s.win_rate_pct.toFixed(1)}%`}
-                sub={`PF ${s.profit_factor != null ? s.profit_factor.toFixed(2) : '—'} · avg ${s.avg_holding_days.toFixed(1)}d`}
-              />
-              <StatTile
-                label="Median Size"
-                value={fmtUsd(s.median_position_size)}
-                sub={`${s.unique_symbols_closed} tickers traded`}
-              />
-            </div>
+          <div className="relative mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+            <StatTile
+              label="Realized P&L"
+              value={fmtSignedUsd(s.total_realized_pnl_dollars)}
+              sub={`${s.closed_trade_count} closed · ${s.open_lot_count} open`}
+              tone={s.total_realized_pnl_dollars >= 0 ? 'text-emerald-400' : 'text-rose-400'}
+            />
+            <StatTile
+              label="Total SPY Alpha $"
+              value={fmtSignedUsd(s.total_alpha_dollars)}
+              sub={`${fmtPct(s.avg_alpha_pct)} avg/trade`}
+              tone={s.total_alpha_dollars >= 0 ? 'text-emerald-400' : 'text-rose-400'}
+            />
+            <StatTile
+              label="Win Rate / PF"
+              value={`${s.win_rate_pct.toFixed(1)}%`}
+              sub={`PF ${s.profit_factor != null ? s.profit_factor.toFixed(2) : '—'} · avg ${s.avg_holding_days.toFixed(1)}d`}
+            />
+            <StatTile
+              label="Median Size"
+              value={fmtUsd(s.median_position_size)}
+              sub={`${s.unique_symbols_closed} tickers traded`}
+            />
+          </div>
+        )}
+      </div>
 
-            {/* Top Dollar Leaks */}
-            <div className="mt-5">
+      {/* Leaks & Personal Edge White Elevated Breakdown Card */}
+      {hasClosed && s && data && (
+        <div className={`${ui.card} p-4 sm:p-5`}>
+          <div>
               <div className="flex items-center justify-between">
                 <span className="text-[12px] font-bold uppercase tracking-wider text-stone-500">
                   Top Dollar Leaks
@@ -269,9 +272,8 @@ export default function TradeAutopsyPanel() {
                 </div>
               </div>
             )}
-          </>
-        )}
-      </div>
+        </div>
+      )}
 
       {/* Interactive Pre-Trade Mistake Guard */}
       <div className={`${ui.card} p-4 sm:p-5`}>
@@ -365,10 +367,10 @@ export default function TradeAutopsyPanel() {
 
 function StatTile({ label, value, sub, tone }: { label: string; value: string; sub: string; tone?: string }) {
   return (
-    <div className="rounded-xl border border-stone-100 bg-stone-50/50 p-3">
-      <div className="text-[11px] font-medium text-stone-500">{label}</div>
-      <div className={`mt-0.5 text-[18px] font-bold tabular-nums ${tone || 'text-gray-900'}`}>{value}</div>
-      <div className="text-[11px] text-stone-400">{sub}</div>
+    <div className={ui.heroTile}>
+      <div className="text-[11px] font-medium text-slate-400">{label}</div>
+      <div className={`mt-0.5 text-[19px] font-bold tabular-nums ${tone || 'text-white'}`}>{value}</div>
+      <div className="text-[11px] text-slate-400">{sub}</div>
     </div>
   );
 }

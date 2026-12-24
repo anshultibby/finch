@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
-import { ShieldCheck, Pause, Play, Loader2, ChevronRight } from 'lucide-react';
+import { ShieldCheck, Pause, Play, Loader2, ChevronRight, Mic, TrendingUp, FlaskConical, Shield, LayoutGrid } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useNavigation } from '@/contexts/NavigationContext';
 import {
@@ -76,26 +76,38 @@ export default function TraderPanel({ embedded = false }: { embedded?: boolean }
       <div className={embedded ? 'max-w-6xl mx-auto px-5 sm:px-6 py-5' : 'max-w-6xl mx-auto px-5 sm:px-6 py-6 pb-16'}>
         {!embedded && <PageHeader title="Trader" subtitle={requireApproval === false ? 'Unattended trading is on' : 'Nothing executes without you'} />}
 
-        {/* Compact Safety & Pending Status Strip (expands only when approvals are waiting) */}
-        <div className={`${ui.card} flex flex-wrap items-center gap-3 px-4 py-3`}>
-          <ShieldCheck className={`w-4 h-4 flex-shrink-0 ${running.length > 0 ? 'text-emerald-600' : 'text-stone-400'}`} />
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 flex-1 min-w-0 text-[13px]">
-            <span className="font-bold text-gray-900">
+        {/* Compact Safety & Pending Status Strip */}
+        <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200/90 bg-white/90 px-4 py-2.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+          <span className={`inline-flex h-7 w-7 items-center justify-center rounded-lg flex-shrink-0 ${
+            running.length > 0 ? 'bg-emerald-500/15 text-emerald-700' : 'bg-slate-100 text-slate-500'
+          }`}>
+            <ShieldCheck className="w-4 h-4" />
+          </span>
+          <div className="flex flex-wrap items-center gap-2 flex-1 min-w-0 text-[12.5px]">
+            <span className="font-bold text-slate-900">
               {running.length > 0 ? `${running.length} automation${running.length > 1 ? 's' : ''} running` : paused.length > 0 ? 'Automations paused' : 'Manual approval mode'}
             </span>
-            <span className="text-stone-300">·</span>
             <button onClick={() => { window.location.href = '/settings'; }}
-              className={`hover:underline ${requireApproval === false ? 'text-red-600 font-semibold' : 'text-stone-500'}`}>
+              className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11.5px] font-semibold transition-colors ${
+                requireApproval === false
+                  ? 'bg-rose-50 text-rose-700 border border-rose-200/80 hover:bg-rose-100'
+                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200/80'
+              }`}>
               {requireApproval === false ? 'Unattended trading ON' : 'Nothing executes without you'}
             </button>
-            <span className="text-stone-300">·</span>
-            <span className={live.length > 0 ? 'font-bold text-emerald-700' : 'text-stone-400'}>
+            <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11.5px] font-semibold ${
+              live.length > 0 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/80' : 'text-slate-400'
+            }`}>
               {live.length > 0 ? `${live.length} trade${live.length > 1 ? 's' : ''} waiting` : '0 pending approvals'}
             </span>
           </div>
           {(running.length > 0 || paused.length > 0) && (
             <button onClick={toggleAll} disabled={toggling}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-bold ${running.length > 0 ? 'bg-red-50 text-red-600 hover:bg-red-100' : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'}`}>
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[12px] font-bold transition-colors ${
+                running.length > 0
+                  ? 'bg-rose-50 text-rose-700 border border-rose-200/80 hover:bg-rose-100'
+                  : 'bg-emerald-50 text-emerald-700 border border-emerald-200/80 hover:bg-emerald-100'
+              }`}>
               {toggling ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : running.length > 0 ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
               {running.length > 0 ? 'Pause all' : 'Resume'}
             </button>
@@ -119,27 +131,32 @@ export default function TraderPanel({ embedded = false }: { embedded?: boolean }
         )}
 
         {/* Trained Models & Personal Edge Hub */}
-        <div className="mt-5 mb-3 flex flex-wrap items-center justify-between gap-2">
-          <div className="inline-flex flex-wrap gap-1 rounded-xl border border-stone-200/80 bg-white p-1 shadow-2xs">
+        <div className="mt-4 mb-3.5 flex flex-wrap items-center justify-between gap-2">
+          <div className="inline-flex flex-wrap gap-1 rounded-2xl border border-slate-200/90 bg-slate-200/65 p-1">
             {[
-              { key: 'kalshi' as const, label: 'Kalshi Mentions · M1' },
-              { key: 'catalyst' as const, label: 'Catalyst Drift · B2' },
-              { key: 'biotech' as const, label: 'Biotech / FDA' },
-              { key: 'autopsy' as const, label: 'Trade Autopsy' },
-              { key: 'all' as const, label: 'All Engines' },
-            ].map(t => (
-              <button
-                key={t.key}
-                onClick={() => setEngineTab(t.key)}
-                className={`rounded-lg px-3 py-1.5 text-[12.5px] font-semibold transition ${
-                  engineTab === t.key
-                    ? 'bg-gray-900 text-white shadow-xs'
-                    : 'text-stone-600 hover:bg-stone-100 hover:text-gray-900'
-                }`}
-              >
-                {t.label}
-              </button>
-            ))}
+              { key: 'kalshi' as const, label: 'Kalshi Mentions · M1', icon: Mic, accent: 'text-amber-400', idleAccent: 'text-amber-600' },
+              { key: 'catalyst' as const, label: 'Catalyst Drift · B2', icon: TrendingUp, accent: 'text-emerald-400', idleAccent: 'text-emerald-600' },
+              { key: 'biotech' as const, label: 'Biotech / FDA', icon: FlaskConical, accent: 'text-indigo-400', idleAccent: 'text-indigo-600' },
+              { key: 'autopsy' as const, label: 'Trade Autopsy', icon: Shield, accent: 'text-rose-400', idleAccent: 'text-rose-600' },
+              { key: 'all' as const, label: 'All Engines', icon: LayoutGrid, accent: 'text-sky-400', idleAccent: 'text-slate-500' },
+            ].map(t => {
+              const Icon = t.icon;
+              const active = engineTab === t.key;
+              return (
+                <button
+                  key={t.key}
+                  onClick={() => setEngineTab(t.key)}
+                  className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-[12.5px] font-semibold transition-all ${
+                    active
+                      ? 'bg-slate-900 text-white shadow-sm'
+                      : 'text-slate-600 hover:bg-white/80 hover:text-slate-900'
+                  }`}
+                >
+                  <Icon className={`h-3.5 w-3.5 ${active ? t.accent : t.idleAccent}`} />
+                  {t.label}
+                </button>
+              );
+            })}
           </div>
         </div>
         <div className="space-y-4">
@@ -212,7 +229,7 @@ export default function TraderPanel({ embedded = false }: { embedded?: boolean }
   );
 
   if (embedded) return body;
-  return <div className="h-full overflow-y-auto bg-[#fafaf9]">{body}</div>;
+  return <div className="h-full overflow-y-auto bg-[#eef2f6]">{body}</div>;
 }
 
 function Stat({ label, value, tone }: { label: string; value: string; tone?: string }) {

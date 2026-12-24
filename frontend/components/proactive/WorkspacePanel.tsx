@@ -26,7 +26,7 @@ export default function WorkspacePanel({
   const current = TABS.find(t => t.key === tab) || TABS[0];
 
   return (
-    <div className="h-full flex flex-col bg-[#fafaf9] overflow-hidden">
+    <div className="h-full flex flex-col bg-[#eef2f6] overflow-hidden">
       <div className="shrink-0 bg-white border-b border-stone-200/80 px-5 sm:px-6 pt-5">
         <div className="max-w-5xl mx-auto">
           <div className="mb-4">

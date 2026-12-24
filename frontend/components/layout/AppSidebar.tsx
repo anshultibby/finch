@@ -242,29 +242,32 @@ const AppSidebar = forwardRef<AppSidebarRef, AppSidebarProps>(({
 
   return (
     <>
-      {/* Desktop sidebar */}
-      <div className={`hidden md:flex h-full bg-gray-50 border-r border-gray-200 flex-col flex-shrink-0 transition-all duration-200 ${expanded ? 'w-52' : 'w-14'}`}>
+      {/* Desktop obsidian navigation rail */}
+      <div className={`hidden md:flex h-full bg-[#0d131f] text-slate-200 border-r border-slate-800/80 flex-col flex-shrink-0 transition-all duration-200 ${expanded ? 'w-56' : 'w-14'}`}>
         {/* Header */}
-        <div className={`group/header flex items-center py-3 px-3 flex-shrink-0 ${expanded ? 'justify-between' : 'justify-center'}`}>
+        <div className={`group/header flex items-center py-3.5 px-3 flex-shrink-0 ${expanded ? 'justify-between' : 'justify-center'}`}>
           {expanded ? (
             <>
-              <FinchLogo size={22} />
+              <div className="flex items-center gap-2">
+                <FinchLogo size={24} />
+                <span className="font-bold text-white tracking-tight text-[15px]">Finch</span>
+              </div>
               <div className="flex items-center gap-1.5">
                 {!creditsLoading && (
                   <button
                     onClick={openCreditsModal}
-                    className="flex items-center gap-1 px-2 py-1 rounded-full border border-gray-200 hover:bg-gray-100 transition-colors"
+                    className="flex items-center gap-1 px-2 py-1 rounded-full bg-amber-400/10 border border-amber-400/20 hover:bg-amber-400/15 transition-colors"
                     title="Credits"
                   >
-                    <svg className="w-3.5 h-3.5 text-amber-500" viewBox="0 0 16 16" fill="currentColor">
+                    <svg className="w-3.5 h-3.5 text-amber-400" viewBox="0 0 16 16" fill="currentColor">
                       <path d="M6 0L7.2 4.8 12 6 7.2 7.2 6 12 4.8 7.2 0 6 4.8 4.8z" />
                       <path d="M12 9l.7 2.3L15 12l-2.3.7L12 15l-.7-2.3L9 12l2.3-.7z" />
                     </svg>
-                    <span className="text-xs font-medium text-gray-700">{credits.toLocaleString()}</span>
+                    <span className="text-xs font-semibold text-amber-300 tabular-nums">{credits.toLocaleString()}</span>
                   </button>
                 )}
                 <button onClick={() => setExpanded(false)}
-                  className="p-1.5 rounded-lg hover:bg-gray-200 text-gray-600 hover:text-gray-900 transition-colors"
+                  className="p-1.5 rounded-lg hover:bg-white/[0.08] text-slate-400 hover:text-white transition-colors"
                   title="Collapse">
                   <svg className="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <rect x="3" y="3" width="18" height="18" rx="2" strokeWidth={1.8} />
@@ -274,11 +277,11 @@ const AppSidebar = forwardRef<AppSidebarRef, AppSidebarProps>(({
               </div>
             </>
           ) : (
-            <button onClick={() => setExpanded(true)} className="relative w-[22px] h-[22px] group/logo">
+            <button onClick={() => setExpanded(true)} className="relative w-[24px] h-[24px] group/logo">
               <span className="absolute inset-0 flex items-center justify-center group-hover/logo:opacity-0 transition-opacity">
-                <FinchLogo size={22} />
+                <FinchLogo size={24} />
               </span>
-              <span className="absolute inset-0 flex items-center justify-center opacity-0 group-hover/logo:opacity-100 transition-opacity text-gray-600">
+              <span className="absolute inset-0 flex items-center justify-center opacity-0 group-hover/logo:opacity-100 transition-opacity text-slate-300">
                 <svg className="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <rect x="3" y="3" width="18" height="18" rx="2" strokeWidth={1.8} />
                   <path strokeLinecap="round" strokeWidth={1.8} d="M9 3v18" />
@@ -290,31 +293,33 @@ const AppSidebar = forwardRef<AppSidebarRef, AppSidebarProps>(({
 
         {/* Main nav */}
         <div className="flex-1 flex flex-col min-h-0">
-          <div className="px-2 space-y-0.5 flex-shrink-0">
+          <div className="px-2.5 space-y-0.5 flex-shrink-0">
             {/* New Chat */}
             <button
               onClick={onNewChat}
               data-testid="nav-new-chat"
-              className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13.5px] transition-colors mb-1 ${
+              className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-[13.5px] transition-all mb-2 ${
                 currentView.type === 'chat' && !currentChatId
-                  ? 'bg-emerald-600 text-white shadow-sm'
-                  : 'bg-gray-900 text-white hover:bg-gray-800 shadow-sm'
+                  ? 'bg-emerald-400 text-slate-950 shadow-md shadow-emerald-500/20'
+                  : 'bg-emerald-500 text-slate-950 hover:bg-emerald-400 shadow-sm shadow-emerald-500/15'
               } ${expanded ? '' : 'justify-center'}`}
               title={!expanded ? 'New chat' : undefined}
             >
-              <SquarePen className="w-[16px] h-[16px] flex-shrink-0" strokeWidth={2} />
-              {expanded && <span className="font-semibold">New chat</span>}
+              <SquarePen className="w-[16px] h-[16px] flex-shrink-0" strokeWidth={2.2} />
+              {expanded && <span className="font-bold">New chat</span>}
             </button>
 
             {navItems.map(item => {
               const active = viewMatch(currentView, item.view);
               return (
                 <button key={item.id} data-testid={`nav-${item.id}`} onClick={() => onNavigate(item.view)}
-                  className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13.5px] transition-colors ${
-                    active ? 'bg-white shadow-sm border border-gray-200/90 text-gray-900 font-semibold' : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900 font-medium'
+                  className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-[13.5px] transition-all ${
+                    active
+                      ? 'bg-white/[0.11] text-white font-semibold ring-1 ring-white/[0.1] shadow-sm'
+                      : 'text-slate-400 hover:bg-white/[0.06] hover:text-slate-100 font-medium'
                   } ${expanded ? '' : 'justify-center'}`}
                   title={!expanded ? item.label : undefined}>
-                  <span className={active ? 'text-emerald-600' : 'text-gray-400'}>{item.icon}</span>
+                  <span className={active ? 'text-emerald-400' : 'text-slate-500'}>{item.icon}</span>
                   {expanded && <span>{item.label}</span>}
                 </button>
               );
@@ -325,37 +330,37 @@ const AppSidebar = forwardRef<AppSidebarRef, AppSidebarProps>(({
             {pendingTrades.length > 0 && (
               <button
                 onClick={() => onNavigate({ type: 'portfolio', tab: 'trading' })}
-                className={`w-full flex items-center gap-2 px-2.5 py-2 rounded-lg bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 transition-colors mt-1 ${expanded ? '' : 'justify-center'}`}
+                className={`w-full flex items-center gap-2 px-2.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-400/30 hover:bg-emerald-500/25 transition-colors mt-1.5 ${expanded ? '' : 'justify-center'}`}
                 title={!expanded ? `${pendingTrades.length} trade${pendingTrades.length > 1 ? 's' : ''} waiting for approval` : undefined}
               >
                 <span className="relative flex h-2 w-2 flex-shrink-0">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
                 </span>
                 {expanded ? (
                   <>
-                    <span className="text-xs font-bold text-emerald-800">
+                    <span className="text-xs font-bold text-emerald-300">
                       {pendingTrades.length} trade{pendingTrades.length > 1 ? 's' : ''} waiting
                     </span>
                     {pendingExpiryLabel && (
-                      <span className="ml-auto text-[11px] font-semibold text-emerald-600 tabular-nums">{pendingExpiryLabel}</span>
+                      <span className="ml-auto text-[11px] font-semibold text-emerald-400 tabular-nums">{pendingExpiryLabel}</span>
                     )}
                   </>
                 ) : (
-                  <span className="text-[11px] font-bold text-emerald-800">{pendingTrades.length}</span>
+                  <span className="text-[11px] font-bold text-emerald-300">{pendingTrades.length}</span>
                 )}
               </button>
             )}
           </div>
 
           {/* Divider */}
-          <div className="mx-3 my-2 border-t border-gray-200 flex-shrink-0" />
+          <div className="mx-3 my-2.5 border-t border-white/[0.08] flex-shrink-0" />
 
           {/* Chats section — scrollable with search */}
           {expanded && (
             <div className="flex flex-col min-h-0 flex-1 pb-2">
               <button onClick={() => setChatsCollapsed(c => !c)}
-                className="w-full flex items-center justify-between px-3 py-1.5 text-[13px] font-semibold text-stone-500 hover:text-stone-800 transition-colors flex-shrink-0">
+                className="w-full flex items-center justify-between px-3.5 py-1.5 text-[11.5px] font-bold uppercase tracking-wider text-slate-500 hover:text-slate-300 transition-colors flex-shrink-0">
                 <span>Chats</span>
                 <svg className={`w-3 h-3 transition-transform ${chatsCollapsed ? '' : 'rotate-90'}`}
                   fill="currentColor" viewBox="0 0 20 20">
@@ -365,9 +370,9 @@ const AppSidebar = forwardRef<AppSidebarRef, AppSidebarProps>(({
               {!chatsCollapsed && (
                 <>
                   {/* Search input */}
-                  <div className="px-2 mb-1 flex-shrink-0">
+                  <div className="px-2.5 mb-1.5 flex-shrink-0">
                     <div className="relative">
-                      <svg className="absolute left-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <svg className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                       </svg>
                       <input
@@ -375,12 +380,12 @@ const AppSidebar = forwardRef<AppSidebarRef, AppSidebarProps>(({
                         value={searchQuery}
                         onChange={e => setSearchQuery(e.target.value)}
                         placeholder="Search chats..."
-                        className="w-full pl-7 pr-7 py-1.5 text-xs rounded-md border border-gray-200 bg-white focus:outline-none focus:ring-1 focus:ring-gray-300 focus:border-gray-300 placeholder-gray-400"
+                        className="w-full pl-8 pr-7 py-1.5 text-xs rounded-lg border border-white/10 bg-white/[0.05] text-slate-200 focus:outline-none focus:ring-1 focus:ring-emerald-400/40 focus:border-emerald-400/40 placeholder-slate-500"
                       />
                       {searchQuery && (
                         <button
                           onClick={() => setSearchQuery('')}
-                          className="absolute right-1.5 top-1/2 -translate-y-1/2 p-0.5 rounded hover:bg-gray-100 text-gray-400 hover:text-gray-600"
+                          className="absolute right-1.5 top-1/2 -translate-y-1/2 p-0.5 rounded hover:bg-white/10 text-slate-400 hover:text-white"
                         >
                           <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -393,16 +398,16 @@ const AppSidebar = forwardRef<AppSidebarRef, AppSidebarProps>(({
                   <div
                     ref={chatListRef}
                     onScroll={handleChatListScroll}
-                    className="overflow-y-auto min-h-0 flex-1 px-2 space-y-0.5"
+                    className="overflow-y-auto min-h-0 flex-1 px-2.5 space-y-0.5"
                   >
                     {isCreatingChat && (
-                      <div className="flex items-center gap-2.5 px-2 py-2 rounded-lg bg-blue-50/50 border border-blue-100">
-                        <div className="w-4 h-4 border-2 border-blue-300 border-t-blue-600 rounded-full animate-spin flex-shrink-0" />
-                        <span className="text-xs text-blue-600">Creating chat...</span>
+                      <div className="flex items-center gap-2.5 px-2 py-2 rounded-lg bg-emerald-500/10 border border-emerald-400/20">
+                        <div className="w-4 h-4 border-2 border-emerald-400/40 border-t-emerald-400 rounded-full animate-spin flex-shrink-0" />
+                        <span className="text-xs text-emerald-300">Creating chat...</span>
                       </div>
                     )}
                     {chats.length === 0 && !isCreatingChat && !isLoading && (
-                      <div className="px-2 py-2 text-xs text-gray-400">
+                      <div className="px-2 py-2 text-xs text-slate-500">
                         {searchQuery ? 'No matching chats' : 'No chats yet'}
                       </div>
                     )}
@@ -411,15 +416,15 @@ const AppSidebar = forwardRef<AppSidebarRef, AppSidebarProps>(({
                       const isChatStreaming = chat.chat_id === currentChatId && isStreamingChat;
                       return (
                         <div key={chat.chat_id}
-                          className={`group relative flex items-center gap-1 rounded-lg text-sm transition-colors ${
-                            isActive ? 'bg-white shadow-sm border border-gray-200 text-gray-900 font-medium' : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
+                          className={`group relative flex items-center gap-1 rounded-lg text-[13px] transition-colors ${
+                            isActive ? 'bg-white/[0.11] text-white font-medium ring-1 ring-white/10' : 'text-slate-400 hover:bg-white/[0.06] hover:text-slate-100'
                           }`}>
                           <button onClick={() => onSelectChat(chat.chat_id)}
-                            className="flex items-center gap-2.5 pl-2 pr-1 py-1.5 flex-1 min-w-0 text-left">
+                            className="flex items-center gap-2 pl-2.5 pr-1 py-1.5 flex-1 min-w-0 text-left">
                             {isChatStreaming && (
                               <span className="relative flex-shrink-0 w-2 h-2">
                                 <span className="absolute inset-0 rounded-full bg-emerald-400 animate-ping opacity-75" />
-                                <span className="relative block w-2 h-2 rounded-full bg-emerald-500" />
+                                <span className="relative block w-2 h-2 rounded-full bg-emerald-400" />
                               </span>
                             )}
                             <span className="truncate flex-1">{chat.title || 'New Chat'}</span>
@@ -432,14 +437,14 @@ const AppSidebar = forwardRef<AppSidebarRef, AppSidebarProps>(({
                             onRenamed={handleRenamed}
                             onDeleted={handleDeleted}
                             onShareChange={handleShareChange}
-                            buttonClassName={`mr-1 ${isActive ? '' : 'opacity-0 group-hover:opacity-100'}`}
+                            buttonClassName={`mr-1 text-slate-400 hover:text-white ${isActive ? '' : 'opacity-0 group-hover:opacity-100'}`}
                           />
                         </div>
                       );
                     })}
                     {isLoadingMore && (
                       <div className="flex justify-center py-2">
-                        <div className="w-4 h-4 border-2 border-gray-300 border-t-gray-600 rounded-full animate-spin" />
+                        <div className="w-4 h-4 border-2 border-slate-700 border-t-emerald-400 rounded-full animate-spin" />
                       </div>
                     )}
                   </div>
@@ -450,10 +455,10 @@ const AppSidebar = forwardRef<AppSidebarRef, AppSidebarProps>(({
 
           {/* Automation runs — one transcript per run, collapsed by default */}
           {expanded && (
-            <div className="flex flex-col flex-shrink-0 border-t border-gray-200 pt-1 pb-2">
+            <div className="flex flex-col flex-shrink-0 border-t border-white/[0.08] pt-1.5 pb-2">
               <button onClick={toggleRuns}
                 aria-expanded={!runsCollapsed}
-                className="w-full flex items-center justify-between px-3 py-1.5 text-[13px] font-semibold text-stone-500 hover:text-stone-800 transition-colors flex-shrink-0">
+                className="w-full flex items-center justify-between px-3.5 py-1.5 text-[11.5px] font-bold uppercase tracking-wider text-slate-500 hover:text-slate-300 transition-colors flex-shrink-0">
                 <span>Automation runs</span>
                 <svg className={`w-3 h-3 transition-transform ${runsCollapsed ? '' : 'rotate-90'}`}
                   fill="currentColor" viewBox="0 0 20 20">
@@ -461,25 +466,25 @@ const AppSidebar = forwardRef<AppSidebarRef, AppSidebarProps>(({
                 </svg>
               </button>
               {!runsCollapsed && (
-                <div className="overflow-y-auto max-h-56 px-2 space-y-0.5">
+                <div className="overflow-y-auto max-h-56 px-2.5 space-y-0.5">
                   {runsLoading && runs.length === 0 && (
                     <div className="flex justify-center py-3">
-                      <div className="w-4 h-4 border-2 border-gray-300 border-t-gray-600 rounded-full animate-spin" />
+                      <div className="w-4 h-4 border-2 border-slate-700 border-t-emerald-400 rounded-full animate-spin" />
                     </div>
                   )}
                   {!runsLoading && runs.length === 0 && (
-                    <div className="px-2 py-2 text-xs text-gray-400">No runs yet</div>
+                    <div className="px-2 py-2 text-xs text-slate-500">No runs yet</div>
                   )}
                   {runs.map(run => {
                     const isActive = run.chat_id === currentChatId && currentView.type === 'chat';
                     return (
                       <button key={run.chat_id} onClick={() => onSelectChat(run.chat_id)}
                         title={`${run.title || 'Automation'} — ${exactTime(run.updated_at)}`}
-                        className={`w-full text-left rounded-lg px-2 py-1.5 transition-colors ${
-                          isActive ? 'bg-white shadow-sm border border-gray-200 text-gray-900' : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
+                        className={`w-full text-left rounded-lg px-2.5 py-1.5 transition-colors ${
+                          isActive ? 'bg-white/[0.11] text-white ring-1 ring-white/10' : 'text-slate-400 hover:bg-white/[0.06] hover:text-slate-100'
                         }`}>
-                        <span className="block truncate text-sm">{run.title || 'Automation'}</span>
-                        <span className="block truncate text-[11px] text-gray-400">
+                        <span className="block truncate text-[13px]">{run.title || 'Automation'}</span>
+                        <span className="block truncate text-[11px] text-slate-500">
                           {runTimestamp(run.updated_at)}
                         </span>
                       </button>
@@ -492,8 +497,8 @@ const AppSidebar = forwardRef<AppSidebarRef, AppSidebarProps>(({
         </div>
 
         {/* Profile */}
-        <div className={`flex-shrink-0 border-t border-gray-200 px-2 py-2 ${expanded ? '' : 'flex justify-center'}`}>
-          <ProfileDropdown collapsed={!expanded} />
+        <div className={`flex-shrink-0 border-t border-white/[0.08] px-2.5 py-2.5 ${expanded ? '' : 'flex justify-center'}`}>
+          <ProfileDropdown collapsed={!expanded} dark />
         </div>
       </div>
 

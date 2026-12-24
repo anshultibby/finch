@@ -117,7 +117,7 @@ export default function ScreenerPanel() {
   const sameDraft = (d: Draft) => JSON.stringify(d) === JSON.stringify(draft);
 
   return (
-    <div className="h-full overflow-y-auto bg-[#fafaf9]">
+    <div className="h-full overflow-y-auto bg-[#eef2f6]">
       <div className={ui.page}>
         <PageHeader title="Screener" subtitle="Describe it, or set exact filters" />
 

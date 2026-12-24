@@ -431,24 +431,26 @@ export default function KalshiMentionsPanel() {
 
   return (
     <div className="space-y-4">
-      {/* 1. Clean Hero Bar */}
-      <div className={`${ui.card} p-5`}>
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-start gap-3 min-w-0">
-            <span className="inline-flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-700 border border-amber-200/80">
+      {/* 1. Dark Command Hero Bar */}
+      <div className={`${ui.heroDark} p-5`}>
+        <div className="pointer-events-none absolute -top-24 -right-20 h-56 w-56 rounded-full bg-amber-400/15 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 left-1/4 h-48 w-48 rounded-full bg-emerald-400/10 blur-3xl" />
+        <div className="relative flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-start gap-3.5 min-w-0">
+            <span className="inline-flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-amber-400/15 text-amber-300 border border-amber-400/30 shadow-inner">
               <Mic className="h-5 w-5" />
             </span>
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-[17px] font-bold text-stone-900 tracking-tight">Kalshi Mentions · Model M1</h2>
+                <h2 className="text-[18px] font-bold text-white tracking-tight">Kalshi Mentions · Model M1</h2>
                 {h && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200/80 px-2.5 py-0.5 text-[11.5px] font-bold text-emerald-700">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-400/15 border border-emerald-400/30 px-2.5 py-0.5 text-[11.5px] font-bold text-emerald-300">
                     +{h.oos_net_roi_pct.toFixed(1)}% OOS · Sharpe {h.oos_sharpe.toFixed(2)}
                   </span>
                 )}
               </div>
-              <p className="text-[13px] text-stone-500 mt-0.5">
-                Finds overpriced pre-event <strong>YES</strong> buzzwords in speeches, interviews &amp; earnings calls so you can <strong>Buy NO</strong> with event-capped sizing.
+              <p className="text-[13px] text-slate-300 mt-1 max-w-2xl">
+                Finds overpriced pre-event <strong className="text-white">YES</strong> buzzwords in speeches, interviews &amp; earnings calls so you can <strong className="text-emerald-300">Buy NO</strong> with event-capped sizing.
               </p>
             </div>
           </div>
@@ -456,9 +458,9 @@ export default function KalshiMentionsPanel() {
           <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => setShowAudit(v => !v)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3 py-2 text-[12.5px] font-semibold text-stone-700 hover:bg-stone-50"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.07] px-3 py-2 text-[12.5px] font-semibold text-slate-100 hover:bg-white/[0.13] transition-colors"
             >
-              <Award className="h-3.5 w-3.5 text-amber-600" />
+              <Award className="h-3.5 w-3.5 text-amber-300" />
               {showAudit ? 'Hide audit' : 'Model proof'}
               {showAudit ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
             </button>
@@ -469,45 +471,64 @@ export default function KalshiMentionsPanel() {
                   'Kalshi Mentions brief',
                 )
               }
-              className="inline-flex items-center gap-1.5 rounded-xl bg-amber-50 border border-amber-200/80 px-3.5 py-2 text-[12.5px] font-bold text-amber-900 hover:bg-amber-100"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-amber-400 px-3.5 py-2 text-[12.5px] font-bold text-slate-950 hover:bg-amber-300 shadow-sm shadow-amber-400/20 transition-colors"
             >
-              <Sparkles className="h-3.5 w-3.5 text-amber-600" /> Ask Finch
+              <Sparkles className="h-3.5 w-3.5" /> Ask Finch
             </button>
           </div>
         </div>
 
-        {/* Collapsible Audited Walk-Forward Proof (kept clean & out of the way until opened) */}
-        {showAudit && h && (
-          <div className="mt-4 pt-4 border-t border-stone-100 space-y-4">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5">
-              <StatChip label="OOS Net ROI (True Ask)" value={`+${h.oos_net_roi_pct.toFixed(1)}%`} sub={`+${h.oos_plus_1c_roi_pct.toFixed(1)}% w/ +1¢ slip · ${h.oos_events} events`} tone="emerald" />
-              <StatChip label="OOS Sharpe / Event t" value={`${h.oos_sharpe.toFixed(2)} / +${h.oos_event_t_stat.toFixed(2)}`} sub={`Win ${h.oos_win_rate_pct.toFixed(1)}% vs ${h.oos_avg_no_ask_cents.toFixed(0)}¢ NO ask`} tone="neutral" />
-              <StatChip label="OOS Pre-Close CLV" value={`+${h.oos_avg_clv_drift_cents.toFixed(1)}¢`} sub={`Liquid Vol≥5k: +${h.oos_liquid_5k_roi_pct.toFixed(1)}%`} tone="emerald" />
-              <StatChip label="Built-in Guardrails" value={`Sports ${h.sports_control_roi_pct >= 0 ? '+' : ''}${h.sports_control_roi_pct.toFixed(1)}%`} sub="Auto-excludes 3h sports, multi-week *SAY* & Fed" tone="muted" />
+        {/* Always-visible Luminous Hero KPI Strip */}
+        {h && (
+          <div className="relative mt-4 grid grid-cols-2 md:grid-cols-4 gap-2.5">
+            <div className={ui.heroTile}>
+              <div className="text-[11px] font-medium text-slate-400">OOS Net ROI (True Ask)</div>
+              <div className="mt-0.5 text-[20px] font-bold tabular-nums text-emerald-400">+{h.oos_net_roi_pct.toFixed(1)}%</div>
+              <div className="text-[11px] text-slate-400">+{h.oos_plus_1c_roi_pct.toFixed(1)}% w/ +1¢ slip · {h.oos_events} events</div>
             </div>
+            <div className={ui.heroTile}>
+              <div className="text-[11px] font-medium text-slate-400">OOS Sharpe / Event t</div>
+              <div className="mt-0.5 text-[20px] font-bold tabular-nums text-white">{h.oos_sharpe.toFixed(2)} <span className="text-slate-400 text-[15px]">/ +{h.oos_event_t_stat.toFixed(2)}</span></div>
+              <div className="text-[11px] text-slate-400">Win {h.oos_win_rate_pct.toFixed(1)}% vs {h.oos_avg_no_ask_cents.toFixed(0)}¢ NO ask</div>
+            </div>
+            <div className={ui.heroTile}>
+              <div className="text-[11px] font-medium text-slate-400">Pre-Close CLV Drift</div>
+              <div className="mt-0.5 text-[20px] font-bold tabular-nums text-amber-300">+{h.oos_avg_clv_drift_cents.toFixed(1)}¢</div>
+              <div className="text-[11px] text-slate-400">Vol≥5k liquid: +{h.oos_liquid_5k_roi_pct.toFixed(1)}% ROI</div>
+            </div>
+            <div className={ui.heroTile}>
+              <div className="text-[11px] font-medium text-slate-400">Auto-Exclusions</div>
+              <div className="mt-0.5 text-[18px] font-bold tabular-nums text-slate-200">Sports · SAY · Fed</div>
+              <div className="text-[11px] text-slate-400">Sports control: {h.sports_control_roi_pct >= 0 ? '+' : ''}{h.sports_control_roi_pct.toFixed(1)}% ROI</div>
+            </div>
+          </div>
+        )}
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="rounded-xl bg-stone-50/80 border border-stone-100 p-3.5">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-stone-400 mb-2">Walk-Forward ROI by Speaker Category</div>
+        {/* Collapsible Audited Walk-Forward Proof */}
+        {showAudit && h && (
+          <div className="relative mt-4 pt-4 border-t border-white/10 space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              <div className="rounded-xl bg-white/[0.05] border border-white/10 p-3.5">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Walk-Forward ROI by Speaker Category</div>
                 <div className="space-y-1.5">
                   {(overview.scorecard?.buckets || []).map(b => (
                     <div key={b.label} className="flex items-center justify-between text-[12.5px]">
-                      <span className="text-stone-700 font-medium">{b.label} <span className="text-stone-400">({b.events} ev)</span></span>
-                      <span className={`font-bold tabular-nums ${b.net_roi_pct >= 0 ? 'text-emerald-700' : 'text-red-600'}`}>
+                      <span className="text-slate-200 font-medium">{b.label} <span className="text-slate-400">({b.events} ev)</span></span>
+                      <span className={`font-bold tabular-nums ${b.net_roi_pct >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
                         {b.net_roi_pct >= 0 ? '+' : ''}{b.net_roi_pct.toFixed(1)}% · CLV {b.avg_clv_drift_cents >= 0 ? '+' : ''}{b.avg_clv_drift_cents.toFixed(1)}¢
                       </span>
                     </div>
                   ))}
                 </div>
               </div>
-              <div className="rounded-xl bg-stone-50/80 border border-stone-100 p-3.5">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-stone-400 mb-2">Empirical Calibration (≥12h Pre-Event)</div>
+              <div className="rounded-xl bg-white/[0.05] border border-white/10 p-3.5">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Empirical Calibration (≥12h Pre-Event)</div>
                 <div className="space-y-1.5">
                   {(overview.scorecard?.calibration || []).map(c => (
                     <div key={c.yes_band} className="flex items-center justify-between text-[12.5px]">
-                      <span className="text-stone-700 font-medium">YES {c.yes_band}¢ <span className="text-stone-400">(n={c.n_markets})</span></span>
-                      <span className="tabular-nums text-stone-600">
-                        actual {c.actual_yes_pct.toFixed(1)}% → <strong className="text-emerald-700">+{c.no_edge_pp.toFixed(1)}pp NO</strong>
+                      <span className="text-slate-200 font-medium">YES {c.yes_band}¢ <span className="text-slate-400">(n={c.n_markets})</span></span>
+                      <span className="tabular-nums text-slate-300">
+                        actual {c.actual_yes_pct.toFixed(1)}% → <strong className="text-emerald-400">+{c.no_edge_pp.toFixed(1)}pp NO</strong>
                       </span>
                     </div>
                   ))}

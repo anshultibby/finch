@@ -8,9 +8,10 @@ import SettingsModal from './SettingsModal';
 
 interface ProfileDropdownProps {
   collapsed?: boolean;
+  dark?: boolean;
 }
 
-export default function ProfileDropdown({ collapsed = false }: ProfileDropdownProps) {
+export default function ProfileDropdown({ collapsed = false, dark = false }: ProfileDropdownProps) {
   const { user, signOut } = useAuth();
   const { credits, loading: creditsLoading, openModal: openCreditsModal } = useCredits();
   const [isOpen, setIsOpen] = useState(false);
@@ -45,17 +46,19 @@ export default function ProfileDropdown({ collapsed = false }: ProfileDropdownPr
     <div className="relative w-full" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className={`flex items-center gap-2 rounded-lg hover:bg-gray-100 transition-colors w-full ${collapsed ? 'justify-center p-1.5' : 'px-2 py-1.5'}`}
+        className={`flex items-center gap-2 rounded-lg transition-colors w-full ${
+          dark ? 'hover:bg-white/[0.08]' : 'hover:bg-gray-100'
+        } ${collapsed ? 'justify-center p-1.5' : 'px-2 py-1.5'}`}
         title={collapsed ? user.email || 'Profile' : undefined}
       >
-        <div className="w-6 h-6 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white text-xs font-semibold flex-shrink-0">
+        <div className="w-6 h-6 rounded-full bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-slate-950 text-xs font-bold flex-shrink-0 shadow-sm">
           {getInitials(user.email || '')}
         </div>
         {!collapsed && (
           <>
-            <span className="text-sm text-gray-700 truncate flex-1 text-left">{user.email?.split('@')[0]}</span>
+            <span className={`text-sm truncate flex-1 text-left font-medium ${dark ? 'text-slate-200' : 'text-gray-700'}`}>{user.email?.split('@')[0]}</span>
             <svg
-              className={`w-3 h-3 text-gray-500 transition-transform flex-shrink-0 ${isOpen ? 'rotate-180' : ''}`}
+              className={`w-3 h-3 transition-transform flex-shrink-0 ${dark ? 'text-slate-400' : 'text-gray-500'} ${isOpen ? 'rotate-180' : ''}`}
               fill="none" stroke="currentColor" viewBox="0 0 24 24"
             >
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
