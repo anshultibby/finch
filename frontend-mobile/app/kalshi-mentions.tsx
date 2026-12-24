@@ -1,7 +1,8 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
+  Linking,
   RefreshControl,
   ScrollView,
   StyleSheet,
@@ -11,23 +12,63 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect } from 'expo-router';
-import { Activity, BookmarkPlus, Check, Mic, RefreshCw, ShieldAlert, ShieldCheck, Trash2 } from 'lucide-react-native';
+import {
+  BookmarkPlus,
+  Check,
+  Clock,
+  ExternalLink,
+  Mic,
+  RefreshCw,
+  ShieldAlert,
+  ShieldCheck,
+  Trash2,
+} from 'lucide-react-native';
 import { useAuth } from '@/contexts/AuthContext';
 import { kalshiMentionsApi } from '@/lib/api';
 import { COLORS } from '@/lib/constants';
 import ScreenHeader from '@/components/ui/ScreenHeader';
 import SignInPrompt from '@/components/SignInPrompt';
 
+type StrategyPreset = 'balanced' | 'high_alpha' | 'steady';
+
+const PRESETS: Record<StrategyPreset, { label: string; badge: string; minYes: number; maxYes: number; minRoi: number }> = {
+  balanced: { label: 'Balanced', badge: '+29.6%', minYes: 15, maxYes: 85, minRoi: 4.0 },
+  high_alpha: { label: 'High-Alpha', badge: 'Big ROI', minYes: 35, maxYes: 85, minRoi: 6.0 },
+  steady: { label: 'Steady', badge: '84% win', minYes: 15, maxYes: 35, minRoi: 2.5 },
+};
+
 export default function KalshiMentionsScreen() {
   const { user } = useAuth();
   const [overview, setOverview] = useState<any>(null);
   const [picksData, setPicksData] = useState<any>(null);
   const [scanData, setScanData] = useState<any>(null);
+  const [preset, setPreset] = useState<StrategyPreset>('balanced');
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [scanning, setScanning] = useState(false);
   const [clvRefreshing, setClvRefreshing] = useState(false);
   const [logged, setLogged] = useState<Record<string, boolean>>({});
+
+  const runScan = useCallback(async (pKey: StrategyPreset, force = false) => {
+    const cfg = PRESETS[pKey];
+    setScanning(true);
+    try {
+      const res = await kalshiMentionsApi.scan({
+        bankroll_dollars: 10000,
+        max_event_risk_pct: 2.0,
+        min_yes_cents: cfg.minYes,
+        max_yes_cents: cfg.maxYes,
+        max_spread_cents: 4,
+        min_net_roi_pct: cfg.minRoi,
+        refresh: force,
+      });
+      setScanData(res);
+    } catch (e: any) {
+      if (force) Alert.alert('Scan issue', e?.response?.data?.detail || 'Try again in a few seconds.');
+    } finally {
+      setScanning(false);
+    }
+  }, []);
 
   const load = useCallback(async () => {
     try {
@@ -45,17 +86,12 @@ export default function KalshiMentionsScreen() {
         setLogged(m);
       }
       if (user) {
-        setScanning(true);
-        kalshiMentionsApi
-          .scan({ bankroll_dollars: 10000, max_event_risk_pct: 2.0, refresh: false })
-          .then(res => setScanData(res))
-          .catch(() => {})
-          .finally(() => setScanning(false));
+        runScan(preset, false);
       }
     } finally {
       setLoading(false);
     }
-  }, [user]);
+  }, [user, preset, runScan]);
 
   useFocusEffect(useCallback(() => { load(); }, [load]));
 
@@ -64,18 +100,6 @@ export default function KalshiMentionsScreen() {
     await load();
     setRefreshing(false);
   }, [load]);
-
-  const handleScan = async () => {
-    setScanning(true);
-    try {
-      const res = await kalshiMentionsApi.scan({ bankroll_dollars: 10000, max_event_risk_pct: 2.0, refresh: true });
-      setScanData(res);
-    } catch (e: any) {
-      Alert.alert('Scan failed', e?.response?.data?.detail || 'Could not reach Kalshi L2 orderbooks.');
-    } finally {
-      setScanning(false);
-    }
-  };
 
   const handleTrack = async (sig: any) => {
     try {
@@ -128,13 +152,33 @@ export default function KalshiMentionsScreen() {
     ]);
   };
 
+  const eventGroups = useMemo(() => {
+    const map = new Map<string, any>();
+    for (const s of scanData?.signals || []) {
+      let g = map.get(s.event_ticker);
+      if (!g) {
+        g = {
+          event_ticker: s.event_ticker,
+          series: s.series,
+          bucket: s.bucket,
+          title: s.title,
+          hours_to_close: s.hours_to_close,
+          signals: [],
+        };
+        map.set(s.event_ticker, g);
+      }
+      g.signals.push(s);
+    }
+    return Array.from(map.values());
+  }, [scanData]);
+
   if (!user) {
     return (
       <SafeAreaView style={styles.safe} edges={['top']}>
         <ScreenHeader title="Kalshi Mentions · M1" />
         <SignInPrompt
           title="Track Kalshi Mentions edges"
-          description="Sign in to scan live pre-event non-sports Mentions orderbooks and monitor live CLV decay."
+          description="Sign in to scan live pre-event non-sports Mentions order books and monitor live CLV."
         />
       </SafeAreaView>
     );
@@ -146,7 +190,7 @@ export default function KalshiMentionsScreen() {
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
-      <ScreenHeader title="Kalshi Mentions · M1" subtitle="Engine 3 · Pre-event short-YES tracker" />
+      <ScreenHeader title="Kalshi Mentions · M1" subtitle="Fade overpriced YES buzzwords pre-event" />
       <ScrollView
         contentContainerStyle={styles.scroll}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={COLORS.gray400} />}
@@ -157,70 +201,108 @@ export default function KalshiMentionsScreen() {
           </View>
         ) : (
           <>
-            {/* Audited OOS Scorecard */}
-            <View style={styles.card}>
-              <View style={styles.row}>
-                <Mic size={16} color="#d97706" />
-                <Text style={styles.cardTitle}>Audited 7-Shard Walk-Forward OOS</Text>
-              </View>
-              <Text style={styles.sub}>
-                Non-sports finite-time speeches, briefings &amp; earnings. Excludes 3h sports broadcasts &amp; vetoes high-hit words.
-              </Text>
-              {h && (
-                <View style={styles.statGrid}>
-                  <MiniStat label="OOS Net ROI" value={`+${h.oos_net_roi_pct.toFixed(1)}%`} color={COLORS.emerald} />
-                  <MiniStat label="OOS Sharpe" value={h.oos_sharpe.toFixed(2)} />
-                  <MiniStat label="OOS CLV" value={`+${h.oos_avg_clv_drift_cents.toFixed(1)}¢`} color={COLORS.emerald} />
-                  <MiniStat label="Sports Ctrl" value={`${h.sports_control_roi_pct.toFixed(1)}%`} color={COLORS.gray500} />
-                </View>
-              )}
-            </View>
-
-            {/* Live Scanner */}
+            {/* Compact Strategy Preset Bar */}
             <View style={styles.card}>
               <View style={styles.between}>
-                <Text style={styles.cardTitle}>Live L2 Orderbook Scanner</Text>
-                <TouchableOpacity onPress={handleScan} disabled={scanning} style={styles.primaryBtn} activeOpacity={0.8}>
-                  {scanning ? <ActivityIndicator size="small" color="#fff" /> : <Activity size={13} color="#fff" />}
-                  <Text style={styles.primaryBtnText}>{scanning ? 'Scanning…' : 'Scan'}</Text>
+                <View style={styles.row}>
+                  <Mic size={16} color="#d97706" />
+                  <Text style={styles.cardTitle}>Live Setups</Text>
+                </View>
+                <TouchableOpacity onPress={() => runScan(preset, true)} disabled={scanning} style={styles.primaryBtn}>
+                  {scanning ? <ActivityIndicator size="small" color="#fff" /> : <RefreshCw size={12} color="#fff" />}
+                  <Text style={styles.primaryBtnText}>{scanning ? 'Scanning…' : 'Rescan'}</Text>
                 </TouchableOpacity>
               </View>
-              {scanData && (
-                <View style={{ marginTop: 10 }}>
-                  <Text style={styles.sub}>
-                    {scanData.actionable_count} BUY NO setups across {scanData.unique_events_actionable} events (checked {scanData.orderbooks_checked} L2 books)
-                  </Text>
-                  {(scanData.signals || []).slice(0, 12).map((sig: any) => {
-                    const isTracked = !!logged[sig.ticker];
-                    return (
-                      <View key={sig.ticker} style={styles.signalRow}>
-                        <View style={{ flex: 1 }}>
-                          <Text style={styles.sigWord}>NO · {sig.word_label}</Text>
-                          <Text style={styles.sigMeta}>
-                            Ask {sig.no_ask_cents}¢ (spr {sig.spread_cents}¢) · Model {(sig.blended_no_prob * 100).toFixed(0)}% · ROI +{sig.expected_net_roi_pct.toFixed(1)}%
-                          </Text>
-                          <Text style={styles.sigMeta}>
-                            Size {sig.suggested_contracts}c (${sig.suggested_risk_dollars.toFixed(0)}) · {sig.bucket}
-                          </Text>
-                        </View>
-                        <TouchableOpacity
-                          onPress={() => handleTrack(sig)}
-                          disabled={isTracked}
-                          style={[styles.trackBtn, isTracked && styles.trackBtnDone]}
-                        >
-                          {isTracked ? <Check size={13} color={COLORS.emerald} /> : <BookmarkPlus size={13} color="#fff" />}
-                          <Text style={[styles.trackBtnText, isTracked && { color: COLORS.emerald }]}>
-                            {isTracked ? 'Tracked' : 'Track'}
-                          </Text>
-                        </TouchableOpacity>
-                      </View>
-                    );
-                  })}
-                </View>
+
+              <View style={styles.presetRow}>
+                {(['balanced', 'high_alpha', 'steady'] as StrategyPreset[]).map(k => {
+                  const active = preset === k;
+                  return (
+                    <TouchableOpacity
+                      key={k}
+                      onPress={() => { setPreset(k); runScan(k, false); }}
+                      style={[styles.presetBtn, active && styles.presetBtnActive]}
+                    >
+                      <Text style={[styles.presetLabel, active && { color: '#fff' }]}>{PRESETS[k].label}</Text>
+                      <Text style={[styles.presetBadge, active && { color: '#6ee7b7' }]}>{PRESETS[k].badge}</Text>
+                    </TouchableOpacity>
+                  );
+                })}
+              </View>
+
+              {h && (
+                <Text style={styles.sub}>
+                  Audited OOS: +{h.oos_net_roi_pct.toFixed(1)}% ROI · Sharpe {h.oos_sharpe.toFixed(2)} · CLV +{h.oos_avg_clv_drift_cents.toFixed(1)}¢
+                </Text>
               )}
             </View>
 
-            {/* CLV Kill-Switch & Tracked Picks */}
+            {/* Event-Grouped Signal Cards */}
+            {eventGroups.map(g => (
+              <View key={g.event_ticker} style={styles.card}>
+                <View style={styles.between}>
+                  <View style={{ flex: 1 }}>
+                    <View style={styles.row}>
+                      <Text style={styles.bucketPill}>{g.bucket}</Text>
+                      {g.hours_to_close != null && (
+                        <View style={styles.row}>
+                          <Clock size={11} color={COLORS.gray400} />
+                          <Text style={styles.smallMeta}>
+                            {g.hours_to_close < 24 ? `${Math.round(g.hours_to_close)}h` : `${Math.round(g.hours_to_close / 24)}d`}
+                          </Text>
+                        </View>
+                      )}
+                    </View>
+                    <Text style={styles.eventTitle} numberOfLines={2}>{g.title}</Text>
+                  </View>
+                  <TouchableOpacity
+                    onPress={() => Linking.openURL(`https://kalshi.com/markets/${g.series.toLowerCase()}/${g.event_ticker.toLowerCase()}`)}
+                    style={styles.ghostBtn}
+                  >
+                    <Text style={styles.ghostBtnText}>Kalshi</Text>
+                    <ExternalLink size={11} color={COLORS.gray700} />
+                  </TouchableOpacity>
+                </View>
+
+                {g.signals.map((sig: any) => {
+                  const isTracked = !!logged[sig.ticker];
+                  return (
+                    <View key={sig.ticker} style={styles.signalRow}>
+                      <View style={{ flex: 1 }}>
+                        <Text style={styles.sigWord}>BUY NO · &ldquo;{sig.word_label}&rdquo;</Text>
+                        <Text style={styles.sigMeta}>
+                          Pay {sig.no_ask_cents}¢ → Win $1 · Est. ROI +{sig.expected_net_roi_pct.toFixed(1)}%
+                        </Text>
+                        <Text style={styles.sigMeta}>
+                          Size {sig.suggested_contracts}c (${sig.suggested_risk_dollars.toFixed(0)}) · spr {sig.spread_cents}¢
+                        </Text>
+                      </View>
+                      <TouchableOpacity
+                        onPress={() => handleTrack(sig)}
+                        disabled={isTracked}
+                        style={[styles.trackBtn, isTracked && styles.trackBtnDone]}
+                      >
+                        {isTracked ? <Check size={13} color={COLORS.emerald} /> : <BookmarkPlus size={13} color="#fff" />}
+                        <Text style={[styles.trackBtnText, isTracked && { color: COLORS.emerald }]}>
+                          {isTracked ? 'Tracked' : 'Track'}
+                        </Text>
+                      </TouchableOpacity>
+                    </View>
+                  );
+                })}
+              </View>
+            ))}
+
+            {scanData && !scanning && eventGroups.length === 0 && (
+              <View style={styles.card}>
+                <Text style={styles.cardTitle}>No clean BUY NO setups right now</Text>
+                <Text style={styles.sub}>
+                  Checked {scanData.total_open_non_sports_mentions} open non-sports Mentions. Try switching presets or rescanning before upcoming speeches.
+                </Text>
+              </View>
+            )}
+
+            {/* CLV Edge Health & Tracked Picks */}
             <View style={styles.card}>
               <View style={styles.between}>
                 <View style={styles.row}>
@@ -229,16 +311,16 @@ export default function KalshiMentionsScreen() {
                   ) : (
                     <ShieldCheck size={16} color={COLORS.emerald} />
                   )}
-                  <Text style={styles.cardTitle}>CLV Monitor &amp; Picks</Text>
+                  <Text style={styles.cardTitle}>Edge Health &amp; Picks</Text>
                 </View>
                 <TouchableOpacity onPress={handleRefreshClv} disabled={clvRefreshing} style={styles.ghostBtn}>
-                  <RefreshCw size={13} color={COLORS.gray700} />
+                  <RefreshCw size={12} color={COLORS.gray700} />
                   <Text style={styles.ghostBtnText}>{clvRefreshing ? 'Updating…' : 'Refresh CLV'}</Text>
                 </TouchableOpacity>
               </View>
               {ks && (
-                <Text style={[styles.sub, { marginTop: 4 }]}>
-                  <Text style={{ fontWeight: '700' }}>{ks.label}:</Text> {ks.message}
+                <Text style={[styles.sub, { marginTop: 6 }]}>
+                  <Text style={{ fontWeight: '700', color: COLORS.gray900 }}>{ks.label}:</Text> {ks.message}
                 </Text>
               )}
               {summary && (
@@ -260,10 +342,10 @@ export default function KalshiMentionsScreen() {
                 <View key={p.id} style={styles.signalRow}>
                   <View style={{ flex: 1 }}>
                     <Text style={styles.sigWord}>
-                      [{p.status === 'open' ? 'OPEN' : p.result === 'no' ? 'WON' : 'LOST'}] {p.word_label}
+                      [{p.status === 'open' ? 'OPEN' : p.result === 'no' ? 'WON' : 'LOST'}] &ldquo;{p.word_label}&rdquo;
                     </Text>
                     <Text style={styles.sigMeta}>
-                      {p.ticker} · {p.entry_no_ask_cents}¢ × {p.contracts} (${p.risk_dollars.toFixed(0)})
+                      {p.entry_no_ask_cents}¢ × {p.contracts} (${p.risk_dollars.toFixed(0)})
                       {p.clv_cents != null ? ` · CLV ${p.clv_cents >= 0 ? '+' : ''}${p.clv_cents.toFixed(1)}¢` : ''}
                     </Text>
                   </View>
@@ -272,11 +354,6 @@ export default function KalshiMentionsScreen() {
                   </TouchableOpacity>
                 </View>
               ))}
-              {(!picksData?.picks || picksData.picks.length === 0) && (
-                <Text style={[styles.sub, { marginTop: 8 }]}>
-                  No tracked picks yet. Tap Scan above to log your first Kalshi Mentions NO setup.
-                </Text>
-              )}
             </View>
           </>
         )}
@@ -301,15 +378,23 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   between: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   cardTitle: { fontFamily: 'DMSans-Bold', fontSize: 14.5, color: COLORS.gray900 },
-  sub: { fontFamily: 'DMSans', fontSize: 12.5, color: COLORS.gray500, marginTop: 4, lineHeight: 17 },
+  eventTitle: { fontFamily: 'DMSans-Bold', fontSize: 13.5, color: COLORS.gray900, marginTop: 4 },
+  bucketPill: { fontFamily: 'DMSans-Bold', fontSize: 10.5, color: COLORS.gray700, backgroundColor: '#f5f5f4', paddingHorizontal: 8, paddingVertical: 2, borderRadius: 999, overflow: 'hidden' },
+  smallMeta: { fontFamily: 'DMSans', fontSize: 11, color: COLORS.gray400 },
+  sub: { fontFamily: 'DMSans', fontSize: 12, color: COLORS.gray500, marginTop: 6, lineHeight: 17 },
+  presetRow: { flexDirection: 'row', gap: 8, marginTop: 10 },
+  presetBtn: { flex: 1, borderRadius: 12, borderWidth: 1, borderColor: COLORS.gray200, backgroundColor: '#fafaf9', paddingVertical: 8, paddingHorizontal: 10 },
+  presetBtnActive: { backgroundColor: '#111827', borderColor: '#111827' },
+  presetLabel: { fontFamily: 'DMSans-Bold', fontSize: 12, color: COLORS.gray900 },
+  presetBadge: { fontFamily: 'DMSans-Bold', fontSize: 10.5, color: COLORS.emerald, marginTop: 1 },
   statGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 10 },
   statBox: { flex: 1, minWidth: 90, backgroundColor: '#fafaf9', borderRadius: 10, padding: 8, borderWidth: 1, borderColor: COLORS.gray100 },
   statLabel: { fontFamily: 'DMSans-Medium', fontSize: 10.5, color: COLORS.gray500 },
   statVal: { fontFamily: 'DMSans-Bold', fontSize: 15, color: COLORS.gray900, marginTop: 2, fontVariant: ['tabular-nums'] },
-  primaryBtn: { flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: '#111827', paddingHorizontal: 12, paddingVertical: 7, borderRadius: 999 },
+  primaryBtn: { flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: '#111827', paddingHorizontal: 11, paddingVertical: 6, borderRadius: 999 },
   primaryBtnText: { fontFamily: 'DMSans-Bold', fontSize: 12, color: '#fff' },
-  ghostBtn: { flexDirection: 'row', alignItems: 'center', gap: 5, borderWidth: 1, borderColor: COLORS.gray200, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 999 },
-  ghostBtnText: { fontFamily: 'DMSans-Medium', fontSize: 12, color: COLORS.gray700 },
+  ghostBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, borderWidth: 1, borderColor: COLORS.gray200, paddingHorizontal: 9, paddingVertical: 5, borderRadius: 999 },
+  ghostBtnText: { fontFamily: 'DMSans-Medium', fontSize: 11.5, color: COLORS.gray700 },
   signalRow: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingTop: 10, marginTop: 10, borderTopWidth: 1, borderTopColor: COLORS.gray100 },
   sigWord: { fontFamily: 'DMSans-Bold', fontSize: 13.5, color: COLORS.gray900 },
   sigMeta: { fontFamily: 'DMSans', fontSize: 11.5, color: COLORS.gray500, marginTop: 2, fontVariant: ['tabular-nums'] },

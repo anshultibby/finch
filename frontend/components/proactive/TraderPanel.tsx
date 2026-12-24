@@ -34,7 +34,7 @@ export default function TraderPanel({ embedded = false }: { embedded?: boolean }
   const [events, setEvents] = useState<AgentEvent[]>([]);
   const [requireApproval, setRequireApproval] = useState<boolean | null>(null);
   const [toggling, setToggling] = useState(false);
-  const [engineTab, setEngineTab] = useState<'all' | 'catalyst' | 'biotech' | 'kalshi' | 'autopsy'>('all');
+  const [engineTab, setEngineTab] = useState<'kalshi' | 'catalyst' | 'biotech' | 'autopsy' | 'all'>('kalshi');
 
   const load = useCallback(async () => {
     if (!user) return;
@@ -76,70 +76,76 @@ export default function TraderPanel({ embedded = false }: { embedded?: boolean }
       <div className={embedded ? 'max-w-6xl mx-auto px-5 sm:px-6 py-5' : 'max-w-6xl mx-auto px-5 sm:px-6 py-6 pb-16'}>
         {!embedded && <PageHeader title="Trader" subtitle={requireApproval === false ? 'Unattended trading is on' : 'Nothing executes without you'} />}
 
-        {/* Kill switch */}
-        <div className={`${ui.card} flex items-center gap-3.5 p-4`}>
-          <ShieldCheck className={`w-5 h-5 ${running.length > 0 ? 'text-emerald-600' : 'text-stone-400'}`} />
-          <div className="flex-1">
-            <div className="text-[15px] font-bold text-gray-900">
-              {running.length > 0 ? `${running.length} automation${running.length > 1 ? 's' : ''} running` : paused.length > 0 ? 'Everything paused' : 'No automations yet'}
-            </div>
+        {/* Compact Safety & Pending Status Strip (expands only when approvals are waiting) */}
+        <div className={`${ui.card} flex flex-wrap items-center gap-3 px-4 py-3`}>
+          <ShieldCheck className={`w-4 h-4 flex-shrink-0 ${running.length > 0 ? 'text-emerald-600' : 'text-stone-400'}`} />
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 flex-1 min-w-0 text-[13px]">
+            <span className="font-bold text-gray-900">
+              {running.length > 0 ? `${running.length} automation${running.length > 1 ? 's' : ''} running` : paused.length > 0 ? 'Automations paused' : 'Manual approval mode'}
+            </span>
+            <span className="text-stone-300">·</span>
             <button onClick={() => { window.location.href = '/settings'; }}
-              className={`text-[12.5px] hover:underline ${requireApproval === false ? 'text-red-600' : 'text-stone-500'}`}>
-              {requireApproval === false ? 'Approvals are OFF — Finch can trade without asking' : 'Approval required for every trade'}
+              className={`hover:underline ${requireApproval === false ? 'text-red-600 font-semibold' : 'text-stone-500'}`}>
+              {requireApproval === false ? 'Unattended trading ON' : 'Nothing executes without you'}
             </button>
+            <span className="text-stone-300">·</span>
+            <span className={live.length > 0 ? 'font-bold text-emerald-700' : 'text-stone-400'}>
+              {live.length > 0 ? `${live.length} trade${live.length > 1 ? 's' : ''} waiting` : '0 pending approvals'}
+            </span>
           </div>
           {(running.length > 0 || paused.length > 0) && (
             <button onClick={toggleAll} disabled={toggling}
-              className={`flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[13px] font-bold ${running.length > 0 ? 'bg-red-50 text-red-600 hover:bg-red-100' : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'}`}>
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-bold ${running.length > 0 ? 'bg-red-50 text-red-600 hover:bg-red-100' : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'}`}>
               {toggling ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : running.length > 0 ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
               {running.length > 0 ? 'Pause all' : 'Resume'}
             </button>
           )}
         </div>
 
-        {/* Approvals */}
-        <div className={ui.section}>Waiting on you</div>
-        {live.length === 0 ? (
-          <p className="text-[14px] text-stone-500">No trades waiting. When Finch wants to act, it&apos;ll ask here first — and ping you.</p>
-        ) : (
-          <div className="space-y-3">
-            {live.map(t => (
-              <ApprovalCard key={t.id} trade={t} onDecided={(id, status) => {
-                setDecided(d => ({ ...d, [id]: status }));
-                invalidatePendingTrades();
-                refreshPending();
-              }} />
-            ))}
+        {/* Approvals — only shown prominently when trades are actually waiting */}
+        {live.length > 0 && (
+          <div className="mt-4">
+            <div className="text-[12px] font-bold uppercase tracking-wider text-emerald-700 mb-2">Waiting on you</div>
+            <div className="space-y-3">
+              {live.map(t => (
+                <ApprovalCard key={t.id} trade={t} onDecided={(id, status) => {
+                  setDecided(d => ({ ...d, [id]: status }));
+                  invalidatePendingTrades();
+                  refreshPending();
+                }} />
+              ))}
+            </div>
           </div>
         )}
 
         {/* Trained Models & Personal Edge Hub */}
-        <div className={ui.section}>Trained models &amp; edge</div>
-        <div className="mb-3 inline-flex flex-wrap gap-1.5 rounded-xl border border-stone-200/80 bg-white p-1">
-          {[
-            { key: 'all' as const, label: 'All Engines' },
-            { key: 'catalyst' as const, label: 'Catalyst Drift · Model B2' },
-            { key: 'biotech' as const, label: 'Biotech / FDA Odds' },
-            { key: 'kalshi' as const, label: 'Kalshi Mentions · M1' },
-            { key: 'autopsy' as const, label: 'Trade Autopsy & Guard' },
-          ].map(t => (
-            <button
-              key={t.key}
-              onClick={() => setEngineTab(t.key)}
-              className={`rounded-lg px-3 py-1.5 text-[12.5px] font-semibold transition ${
-                engineTab === t.key
-                  ? 'bg-gray-900 text-white shadow-sm'
-                  : 'text-stone-600 hover:bg-stone-100 hover:text-gray-900'
-              }`}
-            >
-              {t.label}
-            </button>
-          ))}
+        <div className="mt-5 mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="inline-flex flex-wrap gap-1 rounded-xl border border-stone-200/80 bg-white p-1 shadow-2xs">
+            {[
+              { key: 'kalshi' as const, label: 'Kalshi Mentions · M1' },
+              { key: 'catalyst' as const, label: 'Catalyst Drift · B2' },
+              { key: 'biotech' as const, label: 'Biotech / FDA' },
+              { key: 'autopsy' as const, label: 'Trade Autopsy' },
+              { key: 'all' as const, label: 'All Engines' },
+            ].map(t => (
+              <button
+                key={t.key}
+                onClick={() => setEngineTab(t.key)}
+                className={`rounded-lg px-3 py-1.5 text-[12.5px] font-semibold transition ${
+                  engineTab === t.key
+                    ? 'bg-gray-900 text-white shadow-xs'
+                    : 'text-stone-600 hover:bg-stone-100 hover:text-gray-900'
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
         </div>
         <div className="space-y-4">
+          {(engineTab === 'all' || engineTab === 'kalshi') && <KalshiMentionsPanel />}
           {(engineTab === 'all' || engineTab === 'catalyst') && <CatalystModelPanel />}
           {(engineTab === 'all' || engineTab === 'biotech') && <BiotechModelPanel onIdeaLogged={load} />}
-          {(engineTab === 'all' || engineTab === 'kalshi') && <KalshiMentionsPanel />}
           {(engineTab === 'all' || engineTab === 'autopsy') && <TradeAutopsyPanel />}
         </div>
 
