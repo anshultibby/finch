@@ -39,16 +39,26 @@ async def get_mentions_overview():
         raise HTTPException(status_code=500, detail="Failed to load Kalshi mentions overview")
 
 
+@router.get("/live-preview")
+async def live_preview_mentions():
+    """Public read-only cached preview of live Kalshi non-sports Mentions setups & scan diagnostics."""
+    try:
+        return await kalshi_mentions.scan_live_mentions(include_skips=True, refresh=False)
+    except Exception as e:
+        logger.error(f"Kalshi mentions live preview failed: {e}", exc_info=True)
+        raise HTTPException(status_code=502, detail=f"Kalshi live preview failed: {e}")
+
+
 @router.get("/scan")
 async def scan_mentions(
     bankroll_dollars: float = Query(default=10_000.0, ge=100.0, le=10_000_000.0),
     max_event_risk_pct: float = Query(default=2.0, ge=0.25, le=10.0),
     min_yes_cents: int = Query(default=15, ge=1, le=90),
     max_yes_cents: int = Query(default=85, ge=10, le=99),
-    max_spread_cents: int = Query(default=4, ge=1, le=20),
+    max_spread_cents: int = Query(default=6, ge=1, le=20),
     min_net_roi_pct: float = Query(default=4.0, ge=-5.0, le=50.0),
-    min_hours_to_close: float = Query(default=2.0, ge=0.5, le=168.0),
-    max_hours_to_close: float = Query(default=336.0, ge=6.0, le=720.0),
+    min_hours_to_close: float = Query(default=0.25, ge=0.1, le=168.0),
+    max_hours_to_close: float = Query(default=2160.0, ge=6.0, le=8760.0),
     include_skips: bool = Query(default=False),
     refresh: bool = Query(default=False),
     user_id: str = Depends(get_current_user_id),

@@ -147,7 +147,7 @@ export default function KalshiMentionsPanel() {
   const [preset, setPreset] = useState<StrategyPreset>('balanced');
   const [bankroll, setBankroll] = useState('10000');
   const [maxEventRiskPct, setMaxEventRiskPct] = useState('2.0');
-  const [maxSpread, setMaxSpread] = useState('4');
+  const [maxSpread, setMaxSpread] = useState('6');
   const [showSettings, setShowSettings] = useState(false);
   const [showAudit, setShowAudit] = useState(false);
   const [showSkipped, setShowSkipped] = useState(false);
@@ -173,7 +173,7 @@ export default function KalshiMentionsPanel() {
     }) => {
       const pKey = opts?.presetOverride ?? preset;
       const pCfg = PRESETS[pKey];
-      const spr = opts?.spreadOverride ?? Math.max(1, Math.min(15, Number(maxSpread) || 4));
+      const spr = opts?.spreadOverride ?? Math.max(1, Math.min(15, Number(maxSpread) || 6));
       setScanning(true);
       setError(null);
       try {
@@ -223,7 +223,7 @@ export default function KalshiMentionsPanel() {
           max_event_risk_pct: 2.0,
           min_yes_cents: pCfg.minYes,
           max_yes_cents: pCfg.maxYes,
-          max_spread_cents: 4,
+          max_spread_cents: 6,
           min_net_roi_pct: pCfg.minRoi,
           include_skips: true,
           refresh: false,

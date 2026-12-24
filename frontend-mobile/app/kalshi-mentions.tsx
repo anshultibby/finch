@@ -58,7 +58,7 @@ export default function KalshiMentionsScreen() {
         max_event_risk_pct: 2.0,
         min_yes_cents: cfg.minYes,
         max_yes_cents: cfg.maxYes,
-        max_spread_cents: 4,
+        max_spread_cents: 6,
         min_net_roi_pct: cfg.minRoi,
         refresh: force,
       });

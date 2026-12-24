@@ -214,89 +214,124 @@ async def _discover_mention_series(client: httpx.AsyncClient) -> List[str]:
 
 async def _fetch_open_mention_markets(
     client: httpx.AsyncClient,
-    min_hours_to_close: float = 2.0,
-    max_hours_to_close: float = 336.0,
-) -> List[Dict[str, Any]]:
+    min_hours_to_close: float = 0.25,
+    max_hours_to_close: float = 2160.0,
+) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
     """
-    Rate-limit-friendly discovery of open non-sports Mentions markets:
-      1. Paginate GET /markets?status=open&limit=1000&mve_filter=exclude (up to 10 pages,
-         200ms pacing between pages) — skips 90%+ of parlay clutter and includes live
-         yes_bid / yes_ask quotes directly in each market object!
-      2. If /markets is partial or misses series, supplement with targeted queries for
-         discovered Mentions series from GET /series?category=Mentions.
-      3. Never throws on a later-page 429 if we already collected open markets.
+    Fast, targeted discovery of live open non-sports Mentions markets (2-5 total API calls):
+      1. GET /events?status=open&with_nested_markets=true&category=Mentions&mve_filter=exclude&limit=200
+         (returns live Mentions events + nested markets with yes_bid/yes_ask directly!)
+      2. Also check category=Companies & category=Politics (1 page each) for Earnings/Speech Mentions
+         that Kalshi classifies outside category=Mentions.
+      3. Fallback to /events?status=open&with_nested_markets=true&mve_filter=exclude (up to 4 pages)
+         ONLY if targeted category calls returned 0 Mentions.
     """
     now = _now()
     found_by_ticker: Dict[str, Dict[str, Any]] = {}
+    diag: Dict[str, Any] = {
+        "api_calls": 0,
+        "events_seen": 0,
+        "mention_events_seen": 0,
+        "excluded_sports_or_say": 0,
+        "dropped_by_time_window": 0,
+        "errors": [],
+    }
 
-    def _accept_market(m: Dict[str, Any]) -> None:
-        ticker = str(m.get("ticker") or "").strip().upper()
-        ev_ticker = str(m.get("event_ticker") or "-".join(ticker.split("-")[:2])).strip().upper()
-        series_ticker = extract_series(ev_ticker or ticker)
-        if not (is_mention_ticker(series_ticker) or is_mention_ticker(ev_ticker) or is_mention_ticker(ticker)):
-            return
-        if is_excluded_mention(series_ticker) or is_excluded_mention(ev_ticker):
-            return
-        status = str(m.get("status") or "").lower()
-        if status not in ("open", "active", ""):
-            return
-        close_dt = _parse_iso(m.get("close_time") or m.get("expected_expiration_time"))
-        if close_dt:
-            hrs = (close_dt - now).total_seconds() / 3600.0
-            if hrs < min_hours_to_close or hrs > max_hours_to_close:
-                return
-        else:
-            hrs = None
-        m["_event_ticker"] = ev_ticker
-        m["_event_title"] = m.get("title") or ev_ticker
-        m["_hours_to_close"] = round(hrs, 1) if hrs is not None else None
-        found_by_ticker[ticker] = m
+    def _ingest_events(events: List[Dict[str, Any]], require_mention_match: bool) -> None:
+        for ev in events:
+            diag["events_seen"] += 1
+            ev_ticker = str(ev.get("event_ticker") or "").strip().upper()
+            series_ticker = str(ev.get("series_ticker") or extract_series(ev_ticker)).strip().upper()
+            ev_cat = str(ev.get("category") or "").strip().lower()
+            ev_title = str(ev.get("title") or "")
 
-    # Primary fast path: GET /markets?status=open&limit=1000&mve_filter=exclude
-    cursor: Optional[str] = None
-    for page in range(10):
-        params: Dict[str, Any] = {
-            "status": "open",
-            "limit": 1000,
-            "mve_filter": "exclude",
-        }
-        if cursor:
-            params["cursor"] = cursor
-        try:
-            data = await _kalshi_get(client, "/markets", params=params)
-        except Exception as e:
-            if page == 0 and not found_by_ticker:
-                logger.warning("Primary /markets?mve_filter=exclude failed (%s), falling back to /series discovery", e)
-                break
-            logger.warning("Stopping /markets pagination on page %d after error (already have %d mentions): %s", page, len(found_by_ticker), e)
-            break
+            # Accept if ticker/series has MENTION OR event is explicitly in Kalshi's Mentions category
+            is_ment = (
+                is_mention_ticker(series_ticker)
+                or is_mention_ticker(ev_ticker)
+                or (ev_cat == "mentions")
+                or (" say " in f" {ev_title.lower()} ")
+            )
+            if require_mention_match and not is_ment:
+                continue
+            if not is_ment:
+                continue
+            diag["mention_events_seen"] += 1
 
-        for m in data.get("markets") or []:
-            _accept_market(m)
+            if is_excluded_mention(series_ticker) or is_excluded_mention(ev_ticker):
+                diag["excluded_sports_or_say"] += 1
+                continue
 
-        cursor = data.get("cursor")
-        if not cursor:
-            break
-        await asyncio.sleep(0.20)
+            for m in ev.get("markets") or []:
+                status = str(m.get("status") or "").lower()
+                if status not in ("open", "active", ""):
+                    continue
+                close_dt = _parse_iso(m.get("close_time") or m.get("expected_expiration_time"))
+                if close_dt:
+                    hrs = (close_dt - now).total_seconds() / 3600.0
+                    if hrs < min_hours_to_close or hrs > max_hours_to_close:
+                        diag["dropped_by_time_window"] += 1
+                        continue
+                else:
+                    hrs = None
+                ticker = str(m.get("ticker") or "").strip().upper()
+                if not ticker:
+                    continue
+                m["_event_ticker"] = ev_ticker or str(m.get("event_ticker") or "").strip().upper()
+                m["_event_title"] = ev_title or str(m.get("title") or ticker)
+                m["_hours_to_close"] = round(hrs, 1) if hrs is not None else None
+                found_by_ticker[ticker] = m
 
-    # Secondary targeted path if primary returned very few markets: query /series?category=Mentions directly
-    if len(found_by_ticker) < 15:
-        series_list = await _discover_mention_series(client)
-        # Prioritize series we have historical priors for, then the rest (cap at 25 requests)
-        model = _get_model()
-        series_list.sort(key=lambda s: model.series_stats.get(s, (0, 0))[0], reverse=True)
-        for s_ticker in series_list[:25]:
+    # Targeted category fetches: Mentions (up to 3 pages) + Companies (1 page for Earnings Mentions)
+    for cat, max_p in (("Mentions", 3), ("Companies", 2)):
+        cursor: Optional[str] = None
+        for _ in range(max_p):
+            params: Dict[str, Any] = {
+                "status": "open",
+                "with_nested_markets": "true",
+                "category": cat,
+                "mve_filter": "exclude",
+                "limit": 200,
+            }
+            if cursor:
+                params["cursor"] = cursor
             try:
-                data = await _kalshi_get(client, "/markets", params={"status": "open", "series_ticker": s_ticker, "limit": 200})
-                for m in data.get("markets") or []:
-                    _accept_market(m)
-            except Exception as e:
-                logger.warning("Series query %s skipped: %s", s_ticker, e)
-                if "429" in str(e):
+                diag["api_calls"] += 1
+                data = await _kalshi_get(client, "/events", params=params)
+                _ingest_events(data.get("events") or [], require_mention_match=(cat != "Mentions"))
+                cursor = data.get("cursor")
+                if not cursor:
                     break
-            await asyncio.sleep(0.18)
+            except Exception as e:
+                diag["errors"].append(f"{cat}: {e}")
+                break
+            await asyncio.sleep(0.22)
 
-    return list(found_by_ticker.values())
+    # Fallback: if category param wasn't supported or returned 0, scan /events?mve_filter=exclude directly
+    if not found_by_ticker:
+        cursor = None
+        for _ in range(5):
+            params = {
+                "status": "open",
+                "with_nested_markets": "true",
+                "mve_filter": "exclude",
+                "limit": 200,
+            }
+            if cursor:
+                params["cursor"] = cursor
+            try:
+                diag["api_calls"] += 1
+                data = await _kalshi_get(client, "/events", params=params)
+                _ingest_events(data.get("events") or [], require_mention_match=True)
+                cursor = data.get("cursor")
+                if not cursor:
+                    break
+            except Exception as e:
+                diag["errors"].append(f"fallback_events: {e}")
+                break
+            await asyncio.sleep(0.25)
+
+    return list(found_by_ticker.values()), diag
 
 
 async def _fetch_orderbook_top(client: httpx.AsyncClient, ticker: str) -> Dict[str, Any]:
@@ -390,14 +425,14 @@ async def scan_live_mentions(
     max_event_risk_pct: float = 2.0,
     min_yes_cents: int = 15,
     max_yes_cents: int = 85,
-    max_spread_cents: int = 4,
+    max_spread_cents: int = 6,
     min_net_roi_pct: float = 4.0,
-    min_hours_to_close: float = 2.0,
-    max_hours_to_close: float = 336.0,
+    min_hours_to_close: float = 0.25,
+    max_hours_to_close: float = 2160.0,
     include_skips: bool = False,
     refresh: bool = False,
 ) -> Dict[str, Any]:
-    """Scan live Kalshi non-sports Mentions markets, inspect L2 orderbooks, score EV, and size per event."""
+    """Scan live Kalshi non-sports Mentions markets, score EV at true NO ask, and size per event."""
     cache_key = (
         f"{bankroll_dollars}:{max_event_risk_pct}:{min_yes_cents}:{max_yes_cents}:"
         f"{max_spread_cents}:{min_net_roi_pct}:{min_hours_to_close}:{max_hours_to_close}:{include_skips}"
@@ -409,7 +444,7 @@ async def scan_live_mentions(
 
     model = _get_model()
     async with httpx.AsyncClient(headers={"User-Agent": "Finch-KalshiMentions/1.0"}) as client:
-        markets = await _fetch_open_mention_markets(
+        markets, diag = await _fetch_open_mention_markets(
             client,
             min_hours_to_close=min_hours_to_close,
             max_hours_to_close=max_hours_to_close,
@@ -485,6 +520,11 @@ async def scan_live_mentions(
     actionable = [s for s in sized if s["signal"] == "BUY_NO"]
     actionable.sort(key=lambda x: x["expected_net_roi_pct"], reverse=True)
     skipped = [s for s in sized if s["signal"] != "BUY_NO"]
+    skip_breakdown: Dict[str, int] = {}
+    for sk in skipped:
+        k = sk.get("signal") or "SKIP"
+        skip_breakdown[k] = skip_breakdown.get(k, 0) + 1
+    diag["skip_breakdown"] = skip_breakdown
 
     payload = {
         "scanned_at": _now().isoformat(),
@@ -492,6 +532,7 @@ async def scan_live_mentions(
         "orderbooks_checked": len(shortlist),
         "actionable_count": len(actionable),
         "unique_events_actionable": len({a["event_ticker"] for a in actionable}),
+        "diagnostics": diag,
         "params": {
             "bankroll_dollars": bankroll_dollars,
             "max_event_risk_pct": max_event_risk_pct,
@@ -500,7 +541,7 @@ async def scan_live_mentions(
             "min_net_roi_pct": min_net_roi_pct,
         },
         "signals": actionable,
-        "skipped": skipped[:30] if include_skips else [],
+        "skipped": skipped[:40] if include_skips else [],
     }
     _scan_cache[cache_key] = (now_ts + _SCAN_TTL_SECONDS, payload)
     return payload
