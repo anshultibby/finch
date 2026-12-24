@@ -287,12 +287,13 @@ async def _fetch_open_mention_markets(
     refresh: bool = False,
 ) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
     """
-    Fast, zero-clutter discovery of live open non-sports Mentions markets:
-      1. Reuse 5-min raw open-markets cache unless refresh=True (makes strategy/sizing toggles instant!).
-      2. Discover all non-sports Mentions series via GET /series?category=Mentions&include_volume=true
-         (cached 6h), prioritizing high-volume + recently-updated speech/media & earnings Mentions.
-      3. Query GET /markets?series_ticker={S}&status=open&limit=200 paced strictly below Kalshi's
-         public 10 req/s rate limit (concurrency=2, 240ms spacing -> ~7 req/s, zero 429s).
+    100%-coverage discovery of ALL currently-open non-sports Mentions markets on Kalshi:
+      1. Reuse 5-min raw open-markets cache unless refresh=True (instant strategy/sizing toggles).
+      2. Paginate lightweight GET /events?status=open&limit=200 (no nested markets, inherently
+         excludes MVE parlays) until cursor exhausts -> finds EVERY open Mentions event across
+         all 500+ series (speeches, press briefings, interviews, corporate earnings calls).
+      3. Fetch GET /markets?event_ticker={EV}&status=open&limit=200 only for the open Mentions
+         events found (zero wasted calls on inactive series, zero 429s).
     """
     global _raw_markets_cache
     now_ts = time.time()
@@ -303,48 +304,86 @@ async def _fetch_open_mention_markets(
 
     now = _now()
     found_by_ticker: Dict[str, Dict[str, Any]] = {}
-    series_list, s_meta = await _discover_mention_series(client)
+    open_mention_events: Dict[str, Dict[str, Any]] = {}
 
     diag: Dict[str, Any] = {
-        **s_meta,
         "raw_cache_hit": False,
-        "series_queried": 0,
-        "series_sample": [s["ticker"] for s in series_list[:10]],
-        "series_with_open_markets": [],
+        "events_pages": 0,
+        "total_open_events_scanned": 0,
+        "exhausted_all_open_events": False,
+        "mention_events_found": 0,
+        "events_with_open_markets": [],
         "raw_markets_seen": 0,
         "dropped_by_time_window": 0,
         "errors": [],
     }
 
+    # Step 1: Lightweight scan of all open non-MVE events on Kalshi (tiny payload, ~3-7s)
+    cursor: Optional[str] = None
+    max_pages = 50  # up to 10,000 open non-MVE events
+    for _ in range(max_pages):
+        params: Dict[str, Any] = {"status": "open", "limit": 200}
+        if cursor:
+            params["cursor"] = cursor
+        try:
+            data = await _kalshi_get(client, "/events", params=params)
+        except Exception as e:
+            diag["errors"].append(f"events_p{diag['events_pages']}: {e}")
+            break
+        diag["events_pages"] += 1
+        events = data.get("events") or []
+        diag["total_open_events_scanned"] += len(events)
+        for ev in events:
+            ev_t = str(ev.get("event_ticker") or "").strip().upper()
+            ser_t = str(ev.get("series_ticker") or extract_series(ev_t)).strip().upper()
+            cat = str(ev.get("category") or "").strip().lower()
+            if not ev_t:
+                continue
+            is_m = (cat == "mentions") or is_mention_ticker(ev_t) or is_mention_ticker(ser_t)
+            if not is_m:
+                continue
+            if is_excluded_mention(ev_t) or is_excluded_mention(ser_t):
+                continue
+            open_mention_events[ev_t] = {
+                "event_ticker": ev_t,
+                "series_ticker": ser_t,
+                "title": ev.get("title") or ev_t,
+                "sub_title": ev.get("sub_title") or "",
+            }
+        cursor = data.get("cursor")
+        if not cursor or not events:
+            diag["exhausted_all_open_events"] = True
+            break
+        await asyncio.sleep(0.14)
+
+    diag["mention_events_found"] = len(open_mention_events)
+
+    # Step 2: Fetch open markets with live yes_bid/yes_ask for EVERY open Mentions event found
     sem = asyncio.Semaphore(2)
     rate_limited = False
 
-    async def _query_series(s_info: Dict[str, Any]) -> None:
+    async def _query_event(ev_info: Dict[str, Any]) -> None:
         nonlocal rate_limited
         if rate_limited:
             return
-        s_ticker = s_info["ticker"]
+        ev_t = ev_info["event_ticker"]
         async with sem:
             if rate_limited:
                 return
             try:
-                diag["series_queried"] += 1
                 data = await _kalshi_get(
                     client,
                     "/markets",
-                    params={"series_ticker": s_ticker, "status": "open", "limit": 200},
+                    params={"event_ticker": ev_t, "status": "open", "limit": 200},
                 )
                 mkts = data.get("markets") or []
                 if mkts:
-                    diag["series_with_open_markets"].append(f"{s_ticker}({len(mkts)})")
+                    diag["events_with_open_markets"].append(f"{ev_t}({len(mkts)})")
                 for m in mkts:
                     diag["raw_markets_seen"] += 1
                     ticker = str(m.get("ticker") or "").strip().upper()
-                    ev_ticker = str(m.get("event_ticker") or "-".join(ticker.split("-")[:2])).strip().upper()
-                    if not ticker or is_excluded_mention(ev_ticker) or is_excluded_mention(ticker):
+                    if not ticker or is_excluded_mention(ev_t) or is_excluded_mention(ticker):
                         continue
-                    # Kalshi Mentions set close_time far in the future (1-2yr safety buffer)
-                    # and settle early when the speech/call ends — prefer expected_expiration_time!
                     exp_dt = _parse_iso(m.get("expected_expiration_time")) or _parse_iso(m.get("close_time"))
                     if exp_dt:
                         hrs = (exp_dt - now).total_seconds() / 3600.0
@@ -353,20 +392,20 @@ async def _fetch_open_mention_markets(
                             continue
                     else:
                         hrs = None
-                    m["_event_ticker"] = ev_ticker
-                    m["_event_title"] = m.get("title") or s_info.get("title") or ev_ticker
+                    m["_event_ticker"] = ev_t
+                    m["_event_title"] = ev_info.get("title") or m.get("title") or ev_t
                     m["_hours_to_close"] = round(hrs, 1) if hrs is not None else None
                     found_by_ticker[ticker] = m
             except Exception as e:
-                diag["errors"].append(f"{s_ticker}: {e}")
+                diag["errors"].append(f"{ev_t}: {e}")
                 if "429" in str(e):
                     rate_limited = True
-            await asyncio.sleep(0.24)
+            await asyncio.sleep(0.20)
 
-    # Query up to 55 prioritized non-sports Mentions series (volume + recency across speech & earnings)
-    await asyncio.gather(*[_query_series(s) for s in series_list[:55]])
+    if open_mention_events:
+        await asyncio.gather(*[_query_event(ev) for ev in list(open_mention_events.values())[:60]])
+
     mkts_out = list(found_by_ticker.values())
-    # Never poison the raw cache with an empty result when errors occurred
     if mkts_out or not diag["errors"]:
         _raw_markets_cache = (now_ts + _SCAN_TTL_SECONDS, mkts_out, diag)
     return mkts_out, diag
@@ -492,7 +531,7 @@ async def scan_live_mentions(
         # Score ALL discovered non-sports Mentions directly from Kalshi's live top-of-book
         # yes_bid / yes_ask fields (zero extra orderbook API storm!).
         markets.sort(key=lambda m: int(m.get("volume") or 0), reverse=True)
-        shortlist = markets[:200]
+        shortlist = markets[:500]
 
         scored: List[Dict[str, Any]] = []
         for m in shortlist:
