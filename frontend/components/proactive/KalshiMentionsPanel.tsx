@@ -112,11 +112,23 @@ function kalshiMarketUrl(series: string, eventTicker: string): string {
   return `https://kalshi.com/markets/${encodeURIComponent(s)}/${encodeURIComponent(ev)}`;
 }
 
-function formatHours(hrs: number | null | undefined): string {
-  if (hrs == null) return 'Upcoming';
-  if (hrs < 24) return `${Math.max(1, Math.round(hrs))}h left`;
-  const days = Math.round(hrs / 24);
-  return `${days}d left`;
+function formatEventDate(closeTime: string | null | undefined, hrs: number | null | undefined): string {
+  const rel =
+    hrs == null
+      ? ''
+      : hrs < 24
+        ? `${Math.max(1, Math.round(hrs))}h left`
+        : `${Math.round(hrs / 24)}d left`;
+  if (closeTime) {
+    try {
+      const d = new Date(closeTime);
+      if (!Number.isNaN(d.getTime())) {
+        const label = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        return rel ? `${label} · ${rel}` : label;
+      }
+    } catch { /* fallback below */ }
+  }
+  return rel || 'Upcoming';
 }
 
 interface EventGroup {
@@ -124,6 +136,7 @@ interface EventGroup {
   series: string;
   bucket: string;
   title: string;
+  close_time: string | null;
   hours_to_close: number | null;
   total_risk: number;
   max_roi: number;
@@ -145,6 +158,7 @@ export default function KalshiMentionsPanel() {
 
   // Controls & drawers
   const [preset, setPreset] = useState<StrategyPreset>('balanced');
+  const [sortBy, setSortBy] = useState<'soonest' | 'roi'>('soonest');
   const [bankroll, setBankroll] = useState('10000');
   const [maxEventRiskPct, setMaxEventRiskPct] = useState('2.0');
   const [maxSpread, setMaxSpread] = useState('6');
@@ -392,6 +406,7 @@ export default function KalshiMentionsPanel() {
           series: s.series,
           bucket: s.bucket,
           title: s.title,
+          close_time: s.close_time ?? null,
           hours_to_close: s.hours_to_close,
           total_risk: 0,
           max_roi: s.expected_net_roi_pct,
@@ -402,9 +417,24 @@ export default function KalshiMentionsPanel() {
       g.signals.push(s);
       g.total_risk += s.suggested_risk_dollars || 0;
       g.max_roi = Math.max(g.max_roi, s.expected_net_roi_pct);
+      if (s.hours_to_close != null && (g.hours_to_close == null || s.hours_to_close < g.hours_to_close)) {
+        g.hours_to_close = s.hours_to_close;
+        g.close_time = s.close_time ?? g.close_time;
+      }
     }
-    return Array.from(byEvent.values()).sort((a, b) => b.max_roi - a.max_roi);
-  }, [scanData]);
+    const groups = Array.from(byEvent.values());
+    for (const g of groups) {
+      g.signals.sort((a, b) => b.expected_net_roi_pct - a.expected_net_roi_pct);
+    }
+    if (sortBy === 'soonest') {
+      return groups.sort((a, b) => {
+        const ha = a.hours_to_close ?? Number.POSITIVE_INFINITY;
+        const hb = b.hours_to_close ?? Number.POSITIVE_INFINITY;
+        return ha !== hb ? ha - hb : b.max_roi - a.max_roi;
+      });
+    }
+    return groups.sort((a, b) => b.max_roi - a.max_roi);
+  }, [scanData, sortBy]);
 
   const filteredPicks = useMemo(() => {
     const all = picksData?.picks || [];
@@ -554,7 +584,31 @@ export default function KalshiMentionsPanel() {
                       : 'Ready to scan open Kalshi Mentions'}
                 </p>
               </div>
-              <div className="flex items-center gap-1.5">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <div className="inline-flex rounded-xl border border-stone-200 bg-[#f5f4f0] p-0.5 text-[11.5px] font-semibold">
+                  <button
+                    type="button"
+                    onClick={() => setSortBy('soonest')}
+                    className={`rounded-lg px-2.5 py-1 transition ${
+                      sortBy === 'soonest'
+                        ? 'bg-white text-stone-950 shadow-sm'
+                        : 'text-stone-500 hover:text-stone-800'
+                    }`}
+                  >
+                    Soonest
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSortBy('roi')}
+                    className={`rounded-lg px-2.5 py-1 transition ${
+                      sortBy === 'roi'
+                        ? 'bg-white text-stone-950 shadow-sm'
+                        : 'text-stone-500 hover:text-stone-800'
+                    }`}
+                  >
+                    Highest ROI
+                  </button>
+                </div>
                 <button
                   onClick={() => setShowSettings(v => !v)}
                   className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-[12px] font-semibold transition ${
@@ -682,8 +736,8 @@ export default function KalshiMentionsPanel() {
                           <span className="rounded-full bg-white border border-stone-200 px-2 py-0.5 text-[10.5px] font-bold text-stone-700">
                             {group.bucket}
                           </span>
-                          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-stone-500">
-                            <Clock className="h-3 w-3" /> {formatHours(group.hours_to_close)}
+                          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-stone-600">
+                            <Clock className="h-3 w-3 text-amber-600" /> {formatEventDate(group.close_time, group.hours_to_close)}
                           </span>
                           <span className="text-[11px] font-mono text-stone-400">{group.event_ticker}</span>
                         </div>

@@ -304,36 +304,64 @@ async def _background_full_series_sweep() -> None:
             open_series_tags: List[str] = []
             errors: List[str] = []
 
-            for s_info in series_list:
+            sem = asyncio.Semaphore(3)
+            completed = 0
+
+            async def _sweep_one(s_info: Dict[str, Any]) -> None:
+                nonlocal completed
+                global _raw_markets_cache
                 s_ticker = s_info["ticker"]
-                try:
-                    data = await _kalshi_get(
-                        client,
-                        "/markets",
-                        params={"series_ticker": s_ticker, "status": "open", "limit": 200},
-                    )
-                    mkts = data.get("markets") or []
-                    if mkts:
-                        active_found[s_ticker] = s_info
-                        open_series_tags.append(f"{s_ticker}({len(mkts)})")
-                    for m in mkts:
-                        ticker = str(m.get("ticker") or "").strip().upper()
-                        ev_ticker = str(m.get("event_ticker") or "-".join(ticker.split("-")[:2])).strip().upper()
-                        if not ticker or is_excluded_mention(ev_ticker) or is_excluded_mention(ticker):
-                            continue
-                        exp_dt = _parse_iso(m.get("expected_expiration_time")) or _parse_iso(m.get("close_time"))
-                        hrs = (exp_dt - now).total_seconds() / 3600.0 if exp_dt else None
-                        if hrs is not None and hrs < -1.0:
-                            continue
-                        m["_event_ticker"] = ev_ticker
-                        m["_event_title"] = m.get("title") or s_info.get("title") or ev_ticker
-                        m["_hours_to_close"] = round(hrs, 1) if hrs is not None else None
-                        found_by_ticker[ticker] = m
-                except Exception as e:
-                    errors.append(f"{s_ticker}: {e}")
-                    if "429" in str(e):
-                        await asyncio.sleep(2.0)
-                await asyncio.sleep(0.26)
+                async with sem:
+                    try:
+                        data = await _kalshi_get(
+                            client,
+                            "/markets",
+                            params={"series_ticker": s_ticker, "status": "open", "limit": 200},
+                        )
+                        mkts = data.get("markets") or []
+                        if mkts:
+                            active_found[s_ticker] = s_info
+                            _known_active_series[s_ticker] = s_info
+                            open_series_tags.append(f"{s_ticker}({len(mkts)})")
+                        for m in mkts:
+                            ticker = str(m.get("ticker") or "").strip().upper()
+                            ev_ticker = str(m.get("event_ticker") or "-".join(ticker.split("-")[:2])).strip().upper()
+                            if not ticker or is_excluded_mention(ev_ticker) or is_excluded_mention(ticker):
+                                continue
+                            exp_dt = _parse_iso(m.get("expected_expiration_time")) or _parse_iso(m.get("close_time"))
+                            hrs = (exp_dt - now).total_seconds() / 3600.0 if exp_dt else None
+                            if hrs is not None and hrs < -1.0:
+                                continue
+                            m["_event_ticker"] = ev_ticker
+                            m["_event_title"] = m.get("title") or s_info.get("title") or ev_ticker
+                            m["_hours_to_close"] = round(hrs, 1) if hrs is not None else None
+                            found_by_ticker[ticker] = m
+                    except Exception as e:
+                        errors.append(f"{s_ticker}: {e}")
+                        if "429" in str(e):
+                            await asyncio.sleep(1.5)
+                    completed += 1
+                    # Publish incremental progress every 60 series so newly discovered events appear quickly
+                    if completed % 60 == 0 and found_by_ticker:
+                        mkts_so_far = list(found_by_ticker.values())
+                        _raw_markets_cache = (
+                            time.time() + _SCAN_TTL_SECONDS,
+                            mkts_so_far,
+                            {
+                                **s_meta,
+                                "raw_cache_hit": False,
+                                "full_sweep_complete": False,
+                                "series_queried": completed,
+                                "series_with_open_markets": list(open_series_tags),
+                                "raw_markets_seen": len(mkts_so_far),
+                                "dropped_by_time_window": 0,
+                                "errors": errors[:5],
+                            },
+                        )
+                        _scan_cache.clear()
+                    await asyncio.sleep(0.38)
+
+            await asyncio.gather(*[_sweep_one(s) for s in series_list])
 
             if active_found:
                 _known_active_series.clear()
@@ -632,7 +660,7 @@ async def scan_live_mentions(
             row["volume"] = int(m.get("volume") or 0)
             row["open_interest"] = int(m.get("open_interest") or 0)
             row["no_ask_depth"] = 0
-            row["close_time"] = m.get("close_time") or m.get("expected_expiration_time")
+            row["close_time"] = m.get("expected_expiration_time") or m.get("close_time")
             row["hours_to_close"] = m.get("_hours_to_close")
             scored.append(row)
 
@@ -640,8 +668,10 @@ async def scan_live_mentions(
         # (paced gently, silently ignored if rate-limited so the scan never fails!)
         top_buy_no = sorted(
             [r for r in scored if r["signal"] == "BUY_NO"],
-            key=lambda x: x["expected_net_roi_pct"],
-            reverse=True,
+            key=lambda x: (
+                x["hours_to_close"] if x["hours_to_close"] is not None else 1e9,
+                -x["expected_net_roi_pct"],
+            ),
         )[:8]
         for row in top_buy_no:
             ob = await _fetch_orderbook_top(client, row["ticker"])
@@ -659,8 +689,20 @@ async def scan_live_mentions(
         max_event_risk_pct=max_event_risk_pct,
     )
     actionable = [s for s in sized if s["signal"] == "BUY_NO"]
-    actionable.sort(key=lambda x: x["expected_net_roi_pct"], reverse=True)
+    # Default sort: soonest upcoming event first, then highest net ROI within same event/day
+    actionable.sort(
+        key=lambda x: (
+            x["hours_to_close"] if x["hours_to_close"] is not None else 1e9,
+            -x["expected_net_roi_pct"],
+        )
+    )
     skipped = [s for s in sized if s["signal"] != "BUY_NO"]
+    skipped.sort(
+        key=lambda x: (
+            x["hours_to_close"] if x["hours_to_close"] is not None else 1e9,
+            -x["expected_net_roi_pct"],
+        )
+    )
     skip_breakdown: Dict[str, int] = {}
     for sk in skipped:
         k = sk.get("signal") or "SKIP"
@@ -682,7 +724,7 @@ async def scan_live_mentions(
             "min_net_roi_pct": min_net_roi_pct,
         },
         "signals": actionable,
-        "skipped": skipped[:40] if include_skips else [],
+        "skipped": skipped[:80] if include_skips else [],
     }
     if markets or not diag.get("errors"):
         _scan_cache[cache_key] = (now_ts + _SCAN_TTL_SECONDS, payload)
