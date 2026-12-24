@@ -213,11 +213,11 @@ export default function PortfolioWatchPanel({ initialTab = 'book' }: { initialTa
   const activeChecks = jobs.filter(j => j.status !== 'paused').length;
 
   return (
-    <div className="h-full flex flex-col bg-[#fafaf9] overflow-hidden">
-      {/* Unified Portfolio Header + Tabs */}
-      <div className="shrink-0 bg-white border-b border-stone-200/80 px-5 sm:px-6 pt-5">
-        <div className="max-w-4xl mx-auto">
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+    <div className="h-full min-h-0 overflow-y-auto bg-[#fafaf9]">
+      {/* Portfolio Title Header (scrolls naturally so it never eats vertical viewport space) */}
+      <div className="bg-white px-5 sm:px-6 pt-5 pb-3">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h1 className="text-[22px] font-bold text-stone-900 tracking-tight">Portfolio &amp; Watch</h1>
               <p className="text-[13px] text-stone-500 mt-0.5">
@@ -242,7 +242,12 @@ export default function PortfolioWatchPanel({ initialTab = 'book' }: { initialTa
               </button>
             </div>
           </div>
+        </div>
+      </div>
 
+      {/* Slim Sticky Tab Strip */}
+      <div className="sticky top-0 z-10 bg-white/95 backdrop-blur-sm border-b border-stone-200/80 px-5 sm:px-6">
+        <div className="max-w-6xl mx-auto">
           <nav className="flex gap-1 -mb-px overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {TABS.map(({ key, label, icon: Icon }) => {
               const active = tab === key;
@@ -274,21 +279,21 @@ export default function PortfolioWatchPanel({ initialTab = 'book' }: { initialTa
 
       {/* Tab Body */}
       {tab === 'checks' && showRawJobs ? (
-        <div className="flex-1 flex flex-col min-h-0">
+        <div className="min-h-[600px] flex flex-col">
           <div className="shrink-0 bg-stone-50 border-b border-stone-200 px-5 py-2 flex items-center justify-between">
             <span className="text-[12.5px] font-semibold text-stone-600">All scheduled automations (advanced view)</span>
             <button onClick={() => setShowRawJobs(false)} className="text-[12.5px] font-bold text-emerald-700 hover:underline">
               ← Back to Checks &amp; Briefs
             </button>
           </div>
-          <div className="flex-1 min-h-0 overflow-hidden">
+          <div className="flex-1">
             <JobsPanel />
           </div>
         </div>
       ) : (
-        <div className="flex-1 overflow-y-auto">
+        <div className="pb-12">
           {tab === 'book' && (
-            <div className="max-w-4xl mx-auto px-5 sm:px-6 py-6 space-y-7">
+            <div className="max-w-6xl mx-auto px-5 sm:px-6 py-6 space-y-7">
               {/* Brokerage Holdings */}
               <section>
                 <div className="flex items-center justify-between mb-2.5">

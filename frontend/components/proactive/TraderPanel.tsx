@@ -73,7 +73,7 @@ export default function TraderPanel({ embedded = false }: { embedded?: boolean }
   };
 
   const body = (
-      <div className={embedded ? 'max-w-4xl mx-auto px-5 sm:px-6 py-6' : ui.page}>
+      <div className={embedded ? 'max-w-6xl mx-auto px-5 sm:px-6 py-5' : 'max-w-6xl mx-auto px-5 sm:px-6 py-6 pb-16'}>
         {!embedded && <PageHeader title="Trader" subtitle={requireApproval === false ? 'Unattended trading is on' : 'Nothing executes without you'} />}
 
         {/* Kill switch */}

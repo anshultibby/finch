@@ -330,8 +330,10 @@ export default function KalshiMentionsPanel() {
         )}
       </div>
 
+      {/* 2 + 3. Responsive 2-Column Workspace: Live Scanner (left) + CLV Tracker (right) */}
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
       {/* 2. Live Pre-Event L2 Orderbook Scanner */}
-      <div className={`${ui.card} p-4 sm:p-5`}>
+      <div className={`${ui.card} p-4 sm:p-5 xl:col-span-7`}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <div className="text-[14px] font-bold text-gray-900">Live Pre-Event L2 Orderbook Scanner</div>
@@ -456,7 +458,7 @@ export default function KalshiMentionsPanel() {
       </div>
 
       {/* 3. Personal CLV Decay Monitor & Tracked Picks Ledger */}
-      <div className={`${ui.card} p-4 sm:p-5`}>
+      <div className={`${ui.card} p-4 sm:p-5 xl:col-span-5`}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <div className="text-[14px] font-bold text-gray-900">CLV Decay Monitor &amp; Tracked Picks</div>
@@ -611,6 +613,7 @@ export default function KalshiMentionsPanel() {
             No tracked Kalshi Mentions picks yet. Run a live scan above or log any ticker to begin tracking live CLV drift and settlement P&amp;L.
           </p>
         )}
+      </div>
       </div>
     </div>
   );
